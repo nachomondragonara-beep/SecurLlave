@@ -1,2013 +1,740 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SecurLlave | Bóveda Digital de Llaves Zero-Knowledge y Cerrajería en Madrid</title>
-    <meta name="description" content="Quedarte fuera de casa ya no cuesta 200€. Custodia digital de llaves Zero-Knowledge, entrega urgente en Punto Neutral en 30 min y cerrajería moderna en Madrid.">
-    
-    <!-- Favicon SVG exacto SecurLlave -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020D24'/%3E%3Cpath d='M32 8L12 16v14h8a4 4 0 1 1 0 4h-8v2c0 12 8.5 21.5 20 24 11.5-2.5 20-12 20-24v-2h-8a4 4 0 1 1 0-4h8V16L32 8z' fill='none' stroke='%230B74FF' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='25' r='6.5' fill='none' stroke='%23FFFFFF' stroke-width='3.5'/%3E%3Cpath d='M32 31.5V56M32 42h6.5M32 48h6.5' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='square'/%3E%3C/svg%3E">
-
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        vault: {
-                            950: '#020D24',
-                            900: '#061530',
-                            850: '#081A3B',
-                            800: '#0B1F44',
-                            700: '#0E244D',
-                            600: '#163266',
-                        },
-                        electric: {
-                            400: '#3894FF',
-                            500: '#0B74FF',
-                            600: '#2563EB',
-                            700: '#1D4ED8',
-                        },
-                        emerald: {
-                            400: '#34D399',
-                            500: '#10B981',
-                            600: '#059669',
-                        }
-                    },
-                    boxShadow: {
-                        'vault': '0 20px 50px -12px rgba(0, 0, 0, 0.55)',
-                        'electric': '0 0 30px rgba(11, 116, 255, 0.35)',
-                        'electric-lg': '0 10px 40px -5px rgba(11, 116, 255, 0.45)',
-                        'emerald-glow': '0 0 24px rgba(16, 185, 129, 0.28)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #020D24;
-            color: #FFFFFF;
-        }
-        .bg-vault-grid {
-            background-image: 
-                linear-gradient(to right, rgba(11, 116, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(11, 116, 255, 0.05) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-        .glass-header {
-            background: rgba(2, 13, 36, 0.84);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .hover-lift {
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-8px);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #020D24; }
-        ::-webkit-scrollbar-thumb { background: #163266; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #0B74FF; }
-    </style>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerrajero de confianza en Madrid Norte | SecurLlave</title>
+  <meta name="description" content="Cerrajero verificado en Madrid Norte con precio cerrado antes de salir. Portazo desde 89 €, IVA incluido. WhatsApp o llama al 633 654 734.">
+  <link rel="canonical" href="https://securllave.com/">
+  <meta name="theme-color" content="#020D24">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="SecurLlave">
+  <meta property="og:title" content="Cerrajero de confianza. Precio cerrado antes de salir.">
+  <meta property="og:description" content="Red de cerrajeros verificados en Madrid Norte. Precio cerrado con IVA antes de que salga nadie. WhatsApp o 633 654 734.">
+  <meta property="og:url" content="https://securllave.com/">
+  <meta property="og:image" content="https://securllave.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cerrajero de confianza. Precio cerrado antes de salir.">
+  <meta name="twitter:description" content="Red de cerrajeros verificados en Madrid Norte. Precio cerrado con IVA antes de que salga nadie.">
+  <meta name="twitter:image" content="https://securllave.com/assets/og.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Locksmith", "LocalBusiness"],
+    "name": "SecurLlave",
+    "slogan": "Cerrajero de confianza. Precio cerrado antes de salir.",
+    "description": "Red de cerrajeros de barrio verificados en Madrid Norte. Precio cerrado con IVA antes de que salga el cerrajero. Custodia de copia de llave con entrega en un punto neutral.",
+    "url": "https://securllave.com",
+    "image": "https://securllave.com/assets/og.png",
+    "telephone": "+34633654734",
+    "email": "info@securllave.com",
+    "currenciesAccepted": "EUR",
+    "priceRange": "89-199 EUR",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Comunidad de Madrid",
+      "addressCountry": "ES"
+    },
+    "areaServed": [
+      {"@type": "AdministrativeArea", "name": "Sanchinarro"},
+      {"@type": "AdministrativeArea", "name": "Hortaleza"},
+      {"@type": "AdministrativeArea", "name": "Las Tablas"},
+      {"@type": "AdministrativeArea", "name": "Barrio del Pilar"},
+      {"@type": "City", "name": "Alcobendas"},
+      {"@type": "City", "name": "San Sebastián de los Reyes"},
+      {"@type": "AdministrativeArea", "name": "La Moraleja"}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Apertura con precio cerrado, IVA incluido",
+      "itemListElement": [
+        {"@type": "Offer", "name": "Portazo, día laborable", "price": "89", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Portazo, noche", "price": "129", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Portazo, fin de semana o festivo", "price": "139", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Llave echada, día laborable", "price": "129", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Llave echada, noche, fin de semana o festivo", "price": "169", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta blindada, día laborable", "price": "159", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta blindada, noche, fin de semana o festivo", "price": "199", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Custodia de llave, hasta 2 llaves", "price": "29", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Custodia de llave, hasta 5 llaves", "price": "59", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Envío urgente de llave a punto neutral", "price": "24.90", "priceCurrency": "EUR"}
+      ]
+    }
+  }
+  </script>
 </head>
-<body class="antialiased selection:bg-electric-500 selection:text-white overflow-x-hidden">
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="SecurLlave, inicio">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 6L10 14.5V29.5H19.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22.5" cy="29.5" r="3" stroke="#0B74FF" stroke-width="3.2"/>
+          <path d="M32 6L54 14.5V29.5H44.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="41.5" cy="29.5" r="3" stroke="#0B74FF" stroke-width="3.2"/>
+          <path d="M10.5 36C12 46.5 19.5 54.5 28 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M53.5 36C52 46.5 44.5 54.5 36 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="32" cy="23.5" r="6.5" stroke="#FFFFFF" stroke-width="4"/>
+          <path d="M32 30V58" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="square"/>
+          <path d="M32 41.5H39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
+          <path d="M32 48.5H39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
+        </svg>
+        <span>
+          <span class="brand-name">SecurLlave</span>
+          <span class="brand-tag">Precio cerrado</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Principal">
+        <a href="#fuera">Urgencia</a>
+        <a href="#custodia">Custodia</a>
+        <a href="#precios">Precios</a>
+        <a href="#zonas">Zonas</a>
+        <a href="cerrajeros.html">Cerrajeros</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20un%20precio%20cerrado.%20Me%20he%20quedado%20fuera.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-call" href="tel:+34633654734">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h2.2l1.2 3.2-1.7.9a12.5 12.5 0 0 0 5.7 5.7l.9-1.7 3.2 1.2V15a2 2 0 0 1-2 2A13.5 13.5 0 0 1 5 6.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Llamar
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Menú
+        </button>
+      </div>
+    </div>
+    <nav id="menu-panel" class="menu-panel" aria-label="Móvil">
+      <a href="#fuera">Me he quedado fuera</a>
+      <a href="#custodia">Guarda tu llave</a>
+      <a href="#precios">Precios cerrados</a>
+      <a href="#verificacion">Cómo verificamos</a>
+      <a href="#puerta-distinta">Si la puerta no coincide</a>
+      <a href="#zonas">Zonas</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="cerrajeros.html">Únete a la red</a>
+    </nav>
+  </header>
 
-    <!-- =====================================================================
-         TOAST NOTIFICATION CONTAINER
-    ====================================================================== -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- =====================================================================
-         1. HEADER FIJO (STICKY GLASSMORPHISM AZUL PROFUNDO)
-    ====================================================================== -->
-    <header class="fixed top-0 inset-x-0 z-50 glass-header border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                
-                <!-- Logo SVG exacto SecurLlave -->
-                <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                    <svg class="w-9 h-9 md:w-10 md:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SecurLlave">
-                        <!-- Escudo superior y lados con trazos de circuito -->
-                        <path d="M32 6L10 14.5V29.5H19.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="22.5" cy="29.5" r="3" stroke="#0B74FF" stroke-width="3.2"/>
-                        <path d="M32 6L54 14.5V29.5H44.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="41.5" cy="29.5" r="3" stroke="#0B74FF" stroke-width="3.2"/>
-                        <!-- Escudo inferior -->
-                        <path d="M10.5 36C12 46.5 19.5 54.5 28 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M53.5 36C52 46.5 44.5 54.5 36 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
-                        <!-- Llave vertical blanca pura -->
-                        <circle cx="32" cy="23.5" r="6.5" stroke="#FFFFFF" stroke-width="4"/>
-                        <path d="M32 30V58" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="square"/>
-                        <path d="M32 41.5H39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
-                        <path d="M32 48.5H39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
-                    </svg>
-                    <div class="flex flex-col">
-                        <span class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-white leading-none">SecurLlave</span>
-                        <span class="font-mono text-[9px] tracking-[0.2em] text-electric-400 uppercase mt-0.5 hidden sm:block">Zero-Knowledge Vault</span>
-                    </div>
-                </a>
-
-                <!-- Navegación Desktop -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
-                    <a href="#como-funciona" class="hover:text-white transition-colors">Cómo funciona</a>
-                    <a href="#planes-tienda" class="hover:text-white transition-colors">Planes y Tienda</a>
-                    <a href="#seguridad" class="hover:text-white transition-colors flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        Seguridad
-                    </a>
-                    <a href="#sobre-nosotros" class="hover:text-white transition-colors">Sobre Nosotros</a>
-                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
-                </nav>
-
-                <!-- Acciones: Carrito + Mi Bóveda / Login + Menú Móvil -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <!-- Botón Carrito -->
-                    <button onclick="openCartDrawer()" aria-label="Abrir carrito" class="relative p-2.5 rounded-xl bg-vault-800/90 hover:bg-vault-700 border border-white/10 text-slate-200 hover:text-white transition-all">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-                        </svg>
-                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-electric-500 text-white font-mono text-[11px] font-bold flex items-center justify-center shadow-electric">0</span>
-                    </button>
-
-                    <!-- Botón Mi Bóveda / Iniciar Sesión -->
-                    <button id="header-auth-btn" onclick="handleAuthButtonClick()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white text-xs sm:text-sm font-semibold transition-all shadow-electric">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                        <span id="header-auth-label" class="truncate max-w-[110px] sm:max-w-[150px]">Mi Bóveda</span>
-                    </button>
-
-                    <!-- Botón Menú Móvil -->
-                    <button id="mobile-menu-btn" aria-label="Menú" class="lg:hidden p-2.5 rounded-xl bg-vault-800 border border-white/10 text-slate-300 hover:text-white">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span> Madrid Norte</p>
+          <h1>Cerrajero de confianza.<br><span>Precio cerrado antes de salir.</span></h1>
+          <p class="lede">Te quedas fuera y lo primero es saber cuánto, quién viene y a qué hora. Escribes o llamas, respondes unas preguntas y te decimos el precio con IVA antes de que salga nadie.</p>
+          <div class="hero-actions">
+            <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20un%20precio%20cerrado.%20Me%20he%20quedado%20fuera.">WhatsApp</a>
+            <a class="btn btn-call" href="tel:+34633654734">Llamar al 633 654 734</a>
+          </div>
+          <ul class="trust-row">
+            <li>IVA incluido y factura</li>
+            <li>Pagas a SecurLlave</li>
+            <li>Cerrajero con nombre</li>
+          </ul>
         </div>
-
-        <!-- Menú Móvil Desplegable -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-vault-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-1.5 shadow-2xl">
-            <a href="#como-funciona" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-vault-800">Cómo funciona</a>
-            <a href="#planes-tienda" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-vault-800">Planes y Tienda</a>
-            <a href="#seguridad" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-vault-800">Seguridad Zero-Knowledge</a>
-            <a href="#sobre-nosotros" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-vault-800">Sobre Nosotros</a>
-            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-vault-800">Contacto</a>
+        <aside class="ticket" aria-label="Ejemplo de precio cerrado">
+          <div class="ticket-top">
+            <p class="ticket-kicker">Ejemplo · portazo de día</p>
+            <p class="stamp">Antes de salir</p>
+          </div>
+          <p class="ticket-price"><strong>89 €</strong><span>IVA incluido</span></p>
+          <p class="ticket-note">Si la puerta es la que nos cuentas, este es el precio. No se renegocia en el rellano.</p>
+          <dl>
+            <div><dt>Portazo · noche</dt><dd>129 €</dd></div>
+            <div><dt>Portazo · fin de semana o festivo</dt><dd>139 €</dd></div>
+            <div><dt>Llave echada · día</dt><dd>129 €</dd></div>
+          </dl>
+        </aside>
+        <div class="paths">
+        <a class="path-card" href="#fuera">
+          <span class="path-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 4.5h9.2A1.5 1.5 0 0 1 17.7 6v14H7V4.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14.2" cy="12" r="0.9" fill="currentColor"/></svg>
+          </span>
+          <span><strong>Me he quedado fuera</strong><span>Urgencia con precio cerrado.</span></span>
+          <span class="path-go" aria-hidden="true">→</span>
+        </a>
+        <a class="path-card is-green" href="#custodia">
+          <span class="path-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 12h9M16.5 12v2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong>Guarda tu llave</strong><span>Copia custodiada y entrega con PIN.</span></span>
+          <span class="path-go" aria-hidden="true">→</span>
+        </a>
         </div>
-    </header>
-
-    <!-- =====================================================================
-         2. HERO SECTION DRAMÁTICO
-    ====================================================================== -->
-    <section class="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
-        <!-- Foto dramática de persona bloqueada / calle de noche con fallback -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1920&q=80"
-                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/020D24/0B74FF?text=SecurLlave+Madrid+Noche';"
-                 alt="Persona frente a puerta de noche en Madrid"
-                 class="w-full h-full object-cover object-center opacity-35">
-            <!-- Degradado azul profundo para contraste impecable -->
-            <div class="absolute inset-0 bg-gradient-to-r from-vault-950 via-vault-950/90 to-vault-950/60"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-vault-950 via-transparent to-vault-950/70"></div>
-        </div>
-
-        <!-- Grid tecnológico sutil -->
-        <div class="absolute inset-0 bg-vault-grid opacity-40 pointer-events-none z-0"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div class="max-w-3xl space-y-7">
-                <!-- Badge Superior -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-vault-800/90 border border-electric-500/40 text-xs font-mono font-semibold tracking-wider text-electric-400 uppercase shadow-lg">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                    </span>
-                    COBERTURA MADRID · ARQUITECTURA ZERO-KNOWLEDGE
-                </div>
-
-                <!-- Titular directo en blanco y azul eléctrico -->
-                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] tracking-tight leading-[1.08]">
-                    <span class="text-white block">Quedarte fuera de casa ya no cuesta 200€.</span>
-                    <span class="text-electric-500 block mt-2">Tu llave en la nube, en tus manos en 30 min.</span>
-                </h1>
-
-                <!-- Subtítulo directo -->
-                <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl">
-                    Digitalizamos tu llave con cifrado <strong class="text-white font-semibold">Zero-Knowledge</strong> sin guardar tu dirección. Si la olvidas o necesitas entregársela a alguien, la fresamos en 90 segundos y te la llevamos a un <strong class="text-white font-semibold">Punto Neutral</strong> con código PIN 2FA.
-                </p>
-
-                <!-- Dos CTAs -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                    <a href="#planes-tienda" class="px-7 py-4 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-base shadow-electric-lg transition-all hover:-translate-y-0.5 text-center flex items-center justify-center gap-2">
-                        <span>Proteger mi llave — desde 29€/año</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                        </svg>
-                    </a>
-                    <button onclick="addToCart('service-emergency', true)" class="px-7 py-4 rounded-xl bg-vault-800/90 hover:bg-vault-700 border border-white/15 hover:border-electric-500/50 text-white font-display font-bold text-base transition-all text-center flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                        <span>Urgencia ahora: Abrir cerradura (89€)</span>
-                    </button>
-                </div>
-
-                <!-- Micro-garantías -->
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-400 font-medium">
-                    <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Sin cambiar tu cerradura</span>
-                    <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Caja Fuerte Grado IV</span>
-                    <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Entrega trazable PIN 2FA + DNI</span>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- =====================================================================
-         3. FRANJA DE ESTADÍSTICAS CON CONTADORES ANIMADOS (INTERSECTION OBSERVER)
-    ====================================================================== -->
-    <section id="stats-section" class="bg-vault-900 border-y border-white/10 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-                <div class="space-y-1">
-                    <div class="font-mono font-bold text-3xl sm:text-4xl text-white">
-                        <span class="stat-counter" data-target="30">0</span><span class="text-electric-500"> min</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Tiempo medio de entrega en Madrid</p>
-                </div>
-                <div class="space-y-1">
-                    <div class="font-mono font-bold text-3xl sm:text-4xl text-white">
-                        <span class="stat-counter" data-target="200">0</span><span class="text-emerald-400">€</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Ahorro medio frente a urgencias</p>
-                </div>
-                <div class="space-y-1">
-                    <div class="font-mono font-bold text-3xl sm:text-4xl text-white">
-                        <span class="stat-counter" data-target="0">0</span><span class="text-electric-500">%</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Direcciones vinculadas a tu llave</p>
-                </div>
-                <div class="space-y-1">
-                    <div class="font-mono font-bold text-3xl sm:text-4xl text-white">
-                        <span class="stat-counter" data-target="24">0</span><span class="text-emerald-400">/7</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Bóveda cifrada y emergencias</p>
-                </div>
-            </div>
+    <section class="section" id="fuera">
+      <div class="wrap split">
+        <div class="split-intro">
+          <p class="kicker">01 · Urgencia</p>
+          <h2>Me he quedado fuera</h2>
+          <p class="section-lead">Un asistente te hace tres o cuatro preguntas y te da el precio del caso que describes. Si prefieres una persona, dilo.</p>
+          <div class="illo" aria-hidden="true">
+            <svg viewBox="0 0 440 280" fill="none">
+              <rect x="36" y="28" width="150" height="220" rx="12" fill="#061530" stroke="#3894FF" stroke-width="3"/>
+              <rect x="58" y="52" width="106" height="120" rx="6" stroke="#163266" stroke-width="2"/>
+              <circle cx="148" cy="132" r="6" stroke="#fff" stroke-width="3"/>
+              <circle cx="111" cy="196" r="8" stroke="#10B981" stroke-width="2.5"/>
+              <path d="M111 204v16" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M28 248h166" stroke="#3894FF" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(168,78)">
+                <rect width="230" height="132" rx="18" fill="#F4EFE4"/>
+                <text x="22" y="36" fill="#5d6d86" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.5">PORTAZO · DÍA</text>
+                <text x="22" y="86" fill="#10203A" font-family="JetBrains Mono, monospace" font-size="48" font-weight="700">89 €</text>
+                <text x="22" y="110" fill="#0B74FF" font-family="Inter, sans-serif" font-size="14">IVA incluido · con factura</text>
+              </g>
+            </svg>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20un%20precio%20cerrado.%20Me%20he%20quedado%20fuera.">Escribir por WhatsApp</a>
+          </div>
         </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-index">1</span>
+            <article class="step-card">
+              <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <div>
+                <h3>Escribes o llamas</h3>
+                <p>WhatsApp o el <a href="tel:+34633654734">633 654 734</a>. Si te atiende el asistente y quieres una persona, lo dices y te pasamos.</p>
+              </div>
+            </article>
+          </li>
+          <li class="step reveal">
+            <span class="step-index">2</span>
+            <article class="step-card">
+              <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h10M8 12h10M8 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="7" r="1" fill="currentColor"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="5" cy="17" r="1" fill="currentColor"/></svg></span>
+              <div>
+                <h3>Tres o cuatro preguntas</h3>
+                <p>Tipo de puerta, si está cerrada de golpe o con la llave echada, dirección y franja horaria. Con eso se puede dar precio.</p>
+              </div>
+            </article>
+          </li>
+          <li class="step reveal">
+            <span class="step-index">3</span>
+            <article class="step-card">
+              <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5V5.8A1.8 1.8 0 0 1 5.8 4H12.5L20 11.5 12.5 19 4 12.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.1" fill="currentColor"/></svg></span>
+              <div>
+                <h3>Precio cerrado</h3>
+                <p>Te lo decimos antes de que salga el cerrajero. Lleva IVA y factura. Es el precio del caso que has descrito.</p>
+              </div>
+            </article>
+          </li>
+          <li class="step reveal">
+            <span class="step-index">4</span>
+            <article class="step-card">
+              <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <div>
+                <h3>Aceptas y pagas a SecurLlave</h3>
+                <p>Lees los <a href="terminos.html">términos</a>, los aceptas y pagas a SecurLlave. El cerrajero no te cobra en la puerta.</p>
+              </div>
+            </article>
+          </li>
+          <li class="step reveal">
+            <span class="step-index">5</span>
+            <article class="step-card">
+              <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 18.5a5.5 5.5 0 0 1 9.2-4.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 15.5l1.8 1.8 3.2-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div>
+                <h3>Acude un cerrajero verificado</h3>
+                <p>Te decimos el nombre antes de que salga, y una hora prevista. Mira la puerta antes de tocar la cerradura.</p>
+              </div>
+            </article>
+          </li>
+          <li class="step step-alert reveal">
+            <span class="step-index" aria-hidden="true">!</span>
+            <article class="step-card">
+              <h3>Si la puerta no es la que contaste</h3>
+              <p>No se toca la cerradura. El cerrajero envía foto, motivo y el precio de tarifa. Tú aceptas o cancelas. Si cancelas y ya está allí, pagas solo 35 € de desplazamiento.</p>
+              <a href="#puerta-distinta">Ver este paso con calma</a>
+            </article>
+          </li>
+          <li class="step reveal">
+            <span class="step-index">6</span>
+            <article class="step-card">
+              <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.1 4.4 4.8.7-3.5 3.4.8 4.8L12 15l-4.2 2.1.8-4.8L5.1 8.9l4.8-.7L12 3.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <div>
+                <h3>Valoras el servicio</h3>
+                <p>Cuando termina, te pedimos una valoración. Se queda tal cual la des, sin filtro.</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- =====================================================================
-         4. SECCIÓN DEL PROBLEMA (2 COLUMNAS: FOTO REAL + DATO DE IMPACTO)
-    ====================================================================== -->
-    <section class="py-20 md:py-28 bg-vault-950 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Columna Imagen -->
-                <div class="lg:col-span-6 relative">
-                    <div class="absolute -inset-2 bg-electric-500/15 rounded-3xl blur-xl"></div>
-                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-vault">
-                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=80"
-                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/061530/94A3B8?text=Puerta+Cerrada+de+Noche';"
-                             alt="Cerradura de puerta residencial cerrada"
-                             class="w-full h-[380px] sm:h-[440px] object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-vault-950 via-vault-950/30 to-transparent"></div>
-                        <!-- Dato de impacto flotante -->
-                        <div class="absolute bottom-5 left-5 right-5 bg-vault-900/95 backdrop-blur-md border border-red-500/40 rounded-2xl p-5">
-                            <div class="flex items-center gap-3">
-                                <span class="font-mono font-bold text-2xl sm:text-3xl text-red-400 shrink-0">150€ – 250€</span>
-                                <p class="text-xs sm:text-sm text-slate-300 leading-snug">
-                                    Coste medio de una apertura de urgencia nocturna en España, muchas veces con rotura de bombín.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Columna Copy -->
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">El problema real</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-                        Dos dolores absurdos que hoy siguen costando tiempo y dinero.
-                    </h2>
-                    <p class="text-slate-400 text-base leading-relaxed">
-                        La cerrajería tradicional no ha cambiado en 40 años. Cuando ocurre un imprevisto, estás indefenso ante tarifas opacas o soluciones incómodas.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="bg-vault-900 border border-white/10 rounded-2xl p-5 flex gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-lg text-white">1. Abuso en tarifas de urgencia 24h</h3>
-                                <p class="text-sm text-slate-400 mt-1 leading-relaxed">
-                                    Dejarte las llaves puestas o perderlas te obliga a buscar un teléfono a ciegas, esperar más de una hora y pagar facturas infladas con riesgo de que taladren tu cerradura.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="bg-vault-900 border border-white/10 rounded-2xl p-5 flex gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-electric-500/15 text-electric-400 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-lg text-white">2. Fricción al entregar llaves a terceros</h3>
-                                <p class="text-sm text-slate-400 mt-1 leading-relaxed">
-                                    Cruzar Madrid para dejar una copia a un familiar, un invitado, personal de limpieza o un técnico de reparaciones. Con SecurLlave autorizas el envío desde tu móvil en 10 segundos.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="custodia">
+      <div class="wrap split is-flip">
+        <div class="split-intro">
+          <p class="kicker">02 · Custodia</p>
+          <h2>Guarda tu llave</h2>
+          <p class="section-lead">Una copia custodiada, sin datos que la liguen a tu casa. Si la necesitas, te la llevamos en unos 45 minutos a un punto neutral. Nunca a tu portal.</p>
+          <div class="illo is-green" aria-hidden="true">
+            <svg viewBox="0 0 440 280" fill="none">
+              <rect x="70" y="48" width="200" height="140" rx="16" fill="#061530" stroke="#6EE7B7" stroke-width="3"/>
+              <path d="M70 70l100 62 100-62" stroke="#6EE7B7" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="170" cy="128" r="16" stroke="#fff" stroke-width="3"/>
+              <path d="M170 144v22M170 154h12" stroke="#fff" stroke-width="3" stroke-linecap="square"/>
+              <path d="M300 48c-14 0-24 10-24 24 0 18 24 40 24 40s24-22 24-40c0-14-10-24-24-24z" fill="#061530" stroke="#3894FF" stroke-width="3"/>
+              <circle cx="300" cy="72" r="6" fill="#3894FF"/>
+              <text x="250" y="150" fill="#9aafc8" font-family="JetBrains Mono, monospace" font-size="13">PIN de un solo uso</text>
+              <g transform="translate(250,168)">
+                <rect width="22" height="28" rx="4" stroke="#F4EFE4" stroke-width="2"/>
+                <rect x="30" width="22" height="28" rx="4" stroke="#F4EFE4" stroke-width="2"/>
+                <rect x="60" width="22" height="28" rx="4" stroke="#F4EFE4" stroke-width="2"/>
+                <rect x="90" width="22" height="28" rx="4" stroke="#F4EFE4" stroke-width="2"/>
+              </g>
+              <path d="M40 230h150" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="210" cy="230" r="8" fill="#10B981"/>
+              <text x="228" y="235" fill="#e8eef8" font-family="Inter, sans-serif" font-size="15">Punto neutral, no tu portal</text>
+            </svg>
+          </div>
         </div>
-    </section>
-
-    <!-- =====================================================================
-         5. CÓMO FUNCIONA + SEGURIDAD ZERO-KNOWLEDGE (3 PASOS CON LÍNEA CONECTORA)
-    ====================================================================== -->
-    <section id="como-funciona" class="py-20 md:py-28 bg-vault-900 border-y border-white/10 bg-vault-grid">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">Protocolo de Bóveda</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
-                    Cómo funciona SecurLlave
-                </h2>
-                <p class="text-slate-400 mt-3 text-base sm:text-lg">
-                    Precisión mecánica europea combinada con arquitectura Zero-Knowledge.
-                </p>
-            </div>
-
-            <!-- 3 Pasos con línea conectora horizontal (desktop) y vertical (móvil) -->
-            <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Línea conectora Desktop -->
-                <div class="hidden md:block absolute top-11 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-electric-500/30 via-electric-500 to-emerald-500/60 z-0"></div>
-                <!-- Línea conectora Móvil -->
-                <div class="md:hidden absolute top-10 bottom-10 left-9 w-[2px] bg-gradient-to-b from-electric-500 via-electric-500/60 to-emerald-500/60 z-0"></div>
-
-                <!-- Paso 01 -->
-                <div class="relative z-10 bg-vault-800/95 border border-white/10 rounded-3xl p-7 sm:p-8 shadow-vault hover:border-electric-500/40 transition-colors">
-                    <div class="w-12 h-12 rounded-2xl bg-electric-500 text-white font-mono font-bold text-lg flex items-center justify-center mb-6 shadow-electric">
-                        01
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Escaneo de precisión sin rastro</h3>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Un técnico acreditado decodifica el perfil digital de tu llave a domicilio o en taller con maquinaria electrónica <strong class="text-white">Silca / Keyline / JMA</strong> y lo vincula a un QR anónimo sin registrar tu dirección.
-                    </p>
-                </div>
-
-                <!-- Paso 02 -->
-                <div id="seguridad" class="relative z-10 bg-vault-800/95 border border-white/10 rounded-3xl p-7 sm:p-8 shadow-vault hover:border-emerald-500/40 transition-colors">
-                    <div class="w-12 h-12 rounded-2xl bg-vault-950 border-2 border-emerald-500 text-emerald-400 font-mono font-bold text-lg flex items-center justify-center mb-6 shadow-emerald-glow">
-                        02
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Custodia Zero-Knowledge</h3>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Bases de datos físicamente desacopladas (Identidad vs. Bóveda). <strong class="text-white">Nadie en SecurLlave sabe qué llave abre qué puerta</strong>. Las llaves patentadas se custodian en sobres termosellados en caja fuerte Grado IV.
-                    </p>
-                </div>
-
-                <!-- Paso 03 -->
-                <div class="relative z-10 bg-vault-800/95 border border-white/10 rounded-3xl p-7 sm:p-8 shadow-vault hover:border-electric-500/40 transition-colors">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-vault-950 font-mono font-bold text-lg flex items-center justify-center mb-6 shadow-emerald-glow">
-                        03
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-3">Entrega urgente en Punto Neutral</h3>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Pides tu llave desde tu cuenta, la fresamos en 90 segundos y la enviamos en <strong class="text-white">&lt;30–45 min</strong> a un Punto Neutral cercano (cafetería, oficina o comercio) con validación <strong class="text-emerald-400">PIN 2FA + DNI</strong>.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         6. PLANES DE SUSCRIPCIÓN + TIENDA ONLINE COMPLETA (5 PRODUCTOS)
-    ====================================================================== -->
-    <section id="planes-tienda" class="py-20 md:py-28 bg-vault-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">Planes y Tienda Online</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                    Elige tu nivel de protección
-                </h2>
-                <p class="text-slate-400 mt-3 text-base sm:text-lg">
-                    Suscripciones anuales de custodia Zero-Knowledge o servicios inmediatos de cerrajería a domicilio en Madrid. IVA incluido.
-                </p>
-            </div>
-
-            <!-- BLOQUE A: PLANES DE SUSCRIPCIÓN ANUAL (3 CARDS) -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
-                
-                <!-- Plan Básico (29€/año) -->
-                <div class="hover-lift bg-vault-900 border border-white/10 rounded-3xl p-8 flex flex-col justify-between shadow-vault">
-                    <div>
-                        <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Particular</span>
-                        <h3 class="font-display font-bold text-2xl text-white mt-1">Plan Básico</h3>
-                        <p class="text-sm text-slate-400 mt-2">Ideal para pisos individuales o parejas.</p>
-                        <div class="mt-6 flex items-baseline gap-1.5">
-                            <span class="font-display font-extrabold text-4xl text-white">29€</span>
-                            <span class="text-slate-400 text-sm">/ año</span>
-                        </div>
-                        <ul class="mt-7 space-y-3.5 text-sm text-slate-300">
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Custodia digital de hasta <strong>2 llaves</strong></li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Arquitectura Zero-Knowledge</li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Envío urgente desde <strong>19€</strong></li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Acceso a Mi Bóveda web 24/7</li>
-                        </ul>
-                    </div>
-                    <button onclick="addToCart('plan-basico')" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-vault-800 hover:bg-electric-500 border border-white/15 hover:border-electric-500 text-white font-display font-bold text-sm transition-all">
-                        Añadir al carrito
-                    </button>
-                </div>
-
-                <!-- Plan Familiar (59€/año) - MÁS POPULAR -->
-                <div class="hover-lift relative bg-gradient-to-b from-vault-700 to-vault-900 border-2 border-electric-500 rounded-3xl p-8 flex flex-col justify-between shadow-electric-lg">
-                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-electric-500 text-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-electric">
-                        Más popular
-                    </div>
-                    <div>
-                        <span class="font-mono text-xs text-electric-400 uppercase tracking-wider">Hogar Completo</span>
-                        <h3 class="font-display font-bold text-2xl text-white mt-1">Plan Familiar</h3>
-                        <p class="text-sm text-slate-300 mt-2">Máxima tranquilidad para familias y autorizados.</p>
-                        <div class="mt-6 flex items-baseline gap-1.5">
-                            <span class="font-display font-extrabold text-5xl text-white">59€</span>
-                            <span class="text-slate-300 text-sm">/ año</span>
-                        </div>
-                        <ul class="mt-7 space-y-3.5 text-sm text-slate-200">
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Custodia de hasta <strong>5 llaves</strong></li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Hasta <strong>4 usuarios autorizados</strong></li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong class="text-emerald-400">1 envío urgente incluido</strong> al año</li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Entrega en Punto Neutral con PIN 2FA</li>
-                        </ul>
-                    </div>
-                    <button onclick="addToCart('plan-familiar')" class="mt-8 w-full py-4 px-5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-sm transition-all shadow-electric">
-                        Añadir al carrito
-                    </button>
-                </div>
-
-                <!-- Plan Empresa (149€/año) -->
-                <div class="hover-lift bg-vault-900 border border-white/10 rounded-3xl p-8 flex flex-col justify-between shadow-vault">
-                    <div>
-                        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">B2B / Comunidades / Renting</span>
-                        <h3 class="font-display font-bold text-2xl text-white mt-1">Plan Empresa</h3>
-                        <p class="text-sm text-slate-400 mt-2">Oficinas, fincas, seguros de hogar y flotas.</p>
-                        <div class="mt-6 flex items-baseline gap-1.5">
-                            <span class="font-display font-extrabold text-4xl text-white">149€</span>
-                            <span class="text-slate-400 text-sm">/ año</span>
-                        </div>
-                        <ul class="mt-7 space-y-3.5 text-sm text-slate-300">
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Custodia de hasta <strong>20 llaves</strong></li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Registro trazable de accesos</li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Soporte prioritario B2B en Madrid</li>
-                            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Gestión centralizada y facturación</li>
-                        </ul>
-                    </div>
-                    <button onclick="addToCart('plan-empresa')" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-vault-800 hover:bg-electric-500 border border-white/15 hover:border-electric-500 text-white font-display font-bold text-sm transition-all">
-                        Añadir al carrito
-                    </button>
-                </div>
-            </div>
-
-            <!-- BLOQUE B: SERVICIOS A DOMICILIO BAJO DEMANDA (2 PRODUCTOS) -->
-            <div class="pt-6 border-t border-white/10">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                    <div>
-                        <span class="font-mono text-xs font-bold tracking-widest uppercase text-emerald-400">Tienda Bajo Demanda · Madrid</span>
-                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Servicios a Domicilio sin Suscripción</h3>
-                    </div>
-                    <p class="text-sm text-slate-400">Tarifas cerradas y transparentes. Pago seguro online.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Producto 4: Abrir cerradura de emergencia a domicilio (89€) -->
-                    <div class="hover-lift bg-vault-900 border border-white/10 hover:border-electric-500/50 rounded-3xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                        <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-red-400 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded-lg">
-                                URGENCIA 24/7 · TARIFA PLANA
-                            </div>
-                            <h4 class="font-display font-bold text-xl text-white">Abrir cerradura de emergencia a domicilio</h4>
-                            <p class="text-sm text-slate-400 leading-relaxed">
-                                Técnico acreditado en Madrid. Sin sorpresas nocturnas ni abusos, con apertura técnica sin rotura prioritaria.
-                            </p>
-                        </div>
-                        <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
-                            <div class="text-left sm:text-right">
-                                <span class="font-display font-extrabold text-3xl text-white">89€</span>
-                                <span class="block text-[11px] text-slate-400 font-mono">IVA incluido</span>
-                            </div>
-                            <button onclick="addToCart('service-emergency')" class="px-5 py-3 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-sm transition-all whitespace-nowrap shadow-electric">
-                                Añadir al carrito
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Producto 5: Copia de llave a domicilio (39€) -->
-                    <div class="hover-lift bg-vault-900 border border-white/10 hover:border-emerald-500/50 rounded-3xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                        <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
-                                UNIDAD MÓVIL · EN TU PUERTA
-                            </div>
-                            <h4 class="font-display font-bold text-xl text-white">Copia de llave a domicilio</h4>
-                            <p class="text-sm text-slate-400 leading-relaxed">
-                                Unidad móvil con duplicadora electrónica de precisión. Escaneo y entrega de copia física en el acto + opción de custodia.
-                            </p>
-                        </div>
-                        <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
-                            <div class="text-left sm:text-right">
-                                <span class="font-display font-extrabold text-3xl text-white">39€</span>
-                                <span class="block text-[11px] text-slate-400 font-mono">IVA incluido</span>
-                            </div>
-                            <button onclick="addToCart('service-copy')" class="px-5 py-3 rounded-xl bg-vault-800 hover:bg-emerald-500 hover:text-vault-950 border border-white/15 hover:border-emerald-500 text-white font-display font-bold text-sm transition-all whitespace-nowrap">
-                                Añadir al carrito
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         7. ANTES / DESPUÉS (CONTRASTE EMOCIONAL)
-    ====================================================================== -->
-    <section class="py-20 md:py-24 bg-vault-900 border-y border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">El contraste</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
-                    La diferencia entre el pánico y el control total
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Card Oscura: Sin SecurLlave -->
-                <div class="bg-[#0B0F19] border border-red-500/25 rounded-3xl p-8 sm:p-10 space-y-6">
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-red-400 bg-red-500/10 px-3 py-1 rounded-full">Sin SecurLlave</span>
-                        <span class="font-mono text-xs text-slate-500">02:14 AM</span>
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-slate-200">Bloqueado en la calle, a ciegas</h3>
-                    <ul class="space-y-4 text-sm text-slate-400">
-                        <li class="flex items-start gap-3"><span class="text-red-500 font-bold">✕</span> Buscas un "cerrajero 24h" en Google sin saber quién viene.</li>
-                        <li class="flex items-start gap-3"><span class="text-red-500 font-bold">✕</span> Factura sorpresa de 180€ a 250€ por nocturnidad y desplazamiento.</li>
-                        <li class="flex items-start gap-3"><span class="text-red-500 font-bold">✕</span> Riesgo real de taladrar tu cerradura y tener que pagar un bombín nuevo.</li>
-                        <li class="flex items-start gap-3"><span class="text-red-500 font-bold">✕</span> Estrés, frío y más de una hora esperando en el portal.</li>
-                    </ul>
-                </div>
-
-                <!-- Card Azul Marino: Con SecurLlave -->
-                <div class="bg-gradient-to-br from-[#0A2252] to-[#0B3B8C] border-2 border-electric-500 rounded-3xl p-8 sm:p-10 space-y-6 shadow-electric">
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Con SecurLlave</span>
-                        <span class="font-mono text-xs text-blue-200">02:14 AM</span>
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-white">Resuelto en 10 segundos desde el móvil</h3>
-                    <ul class="space-y-4 text-sm text-blue-100">
-                        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> Abres Mi Bóveda y solicitas tu llave anónima con un clic.</li>
-                        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> Eliges un Punto Neutral a 2 minutos de tu casa (privacidad 100%).</li>
-                        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> Recibes tu llave recién fresada en &lt;30 min validando PIN 2FA + DNI.</li>
-                        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> Tu cerradura intacta y tu bolsillo protegido.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         8. TESTIMONIOS CON FOTOS REALES
-    ====================================================================== -->
-    <section class="py-20 md:py-24 bg-vault-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">Clientes en Madrid</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
-                    Confianza verificada en tu barrio
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                <!-- Testimonio 1 -->
-                <div class="bg-vault-900 border border-white/10 rounded-3xl p-7 flex flex-col justify-between space-y-6">
-                    <div class="space-y-4">
-                        <div class="flex text-amber-400 text-sm gap-0.5">★★★★★</div>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            "Me dejé las llaves dentro volviendo del aeropuerto a las 11 de la noche. En 25 minutos tenía mi copia en la cafetería de al lado por una fracción de lo que me habría cobrado un cerrajero."
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3.5 pt-4 border-t border-white/10">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
-                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/0E244D/FFFFFF?text=EM';"
-                             alt="Elena M." class="w-11 h-11 rounded-full object-cover border border-electric-500/40">
-                        <div>
-                            <p class="font-display font-bold text-sm text-white">Elena M.</p>
-                            <p class="text-xs text-slate-400">Sanchinarro, Madrid</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testimonio 2 -->
-                <div class="bg-vault-900 border border-white/10 rounded-3xl p-7 flex flex-col justify-between space-y-6">
-                    <div class="space-y-4">
-                        <div class="flex text-amber-400 text-sm gap-0.5">★★★★★</div>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            "Lo que me convenció fue el sistema Zero-Knowledge y que el mensajero nunca sepa en qué portal vivo. El escaneo en casa duró literalmente dos minutos y sin llevarse mi llave."
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3.5 pt-4 border-t border-white/10">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
-                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/0E244D/FFFFFF?text=CR';"
-                             alt="Carlos R." class="w-11 h-11 rounded-full object-cover border border-electric-500/40">
-                        <div>
-                            <p class="font-display font-bold text-sm text-white">Carlos R.</p>
-                            <p class="text-xs text-slate-400">Barrio del Pilar, Madrid</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testimonio 3 -->
-                <div class="bg-vault-900 border border-white/10 rounded-3xl p-7 flex flex-col justify-between space-y-6">
-                    <div class="space-y-4">
-                        <div class="flex text-amber-400 text-sm gap-0.5">★★★★★</div>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            "Gestionamos 18 comunidades en Hortaleza y Alcobendas. Con el Plan Empresa tenemos todas las llaves de cuartos técnicos trazadas y las enviamos a los técnicos de calderas sin desplazarnos."
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3.5 pt-4 border-t border-white/10">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80"
-                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/0E244D/FFFFFF?text=LG';"
-                             alt="Laura G." class="w-11 h-11 rounded-full object-cover border border-electric-500/40">
-                        <div>
-                            <p class="font-display font-bold text-sm text-white">Laura G.</p>
-                            <p class="text-xs text-slate-400">Admin. Fincas · Alcobendas / Hortaleza</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         9. SOBRE NOSOTROS (HISTORIA REAL Y VISIÓN)
-    ====================================================================== -->
-    <section id="sobre-nosotros" class="py-20 md:py-28 bg-vault-900 border-y border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">Sobre Nosotros</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-                        Maestría de taller tradicional + Ciberseguridad Zero-Knowledge.
-                    </h2>
-                    <p class="text-slate-300 text-base leading-relaxed">
-                        <strong class="text-white">SecurLlave</strong> nace en Madrid —con foco inicial en <strong class="text-white">Madrid Norte</strong> (Hortaleza, Sanchinarro, Las Tablas, Barrio del Pilar y Alcobendas)— impulsado por <strong class="text-white">Nacho Mondragón</strong> con una misión clara: unir el rigor del oficio tradicional de la cerrajería de seguridad con la tecnología digital moderna.
-                    </p>
-                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-                        Apostamos por el <strong class="text-slate-200">relevo generacional</strong> de los talleres de confianza frente al intrusismo y las tarifas abusivas de urgencia. Combinamos maquinaria electrónica de decodificación europea (Silca, Keyline, JMA), bóvedas homologadas Grado IV y una arquitectura de privacidad real diseñada para escalar desde hogares particulares hasta comunidades de vecinos, seguros de hogar y flotas de renting de vehículos.
-                    </p>
-                </div>
-
-                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                    <div class="bg-vault-800 border border-white/10 rounded-2xl p-5 space-y-2">
-                        <span class="font-mono text-xs text-electric-400 font-bold">01 · OFICIO</span>
-                        <h4 class="font-display font-bold text-white text-base">Relevo Generacional</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">Continuidad a la maestría de taller en Madrid frente a los cerrajeros pirata.</p>
-                    </div>
-                    <div class="bg-vault-800 border border-white/10 rounded-2xl p-5 space-y-2">
-                        <span class="font-mono text-xs text-emerald-400 font-bold">02 · PRIVACIDAD</span>
-                        <h4 class="font-display font-bold text-white text-base">Zero-Knowledge</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">Identidad y códigos de corte desacoplados + entregas en Punto Neutral.</p>
-                    </div>
-                    <div class="bg-vault-800 border border-white/10 rounded-2xl p-5 space-y-2">
-                        <span class="font-mono text-xs text-electric-400 font-bold">03 · HARDWARE</span>
-                        <h4 class="font-display font-bold text-white text-base">Precisión Europea</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">Decodificación electrónica Silca/Keyline/JMA y cajas fuertes Grado IV.</p>
-                    </div>
-                    <div class="bg-vault-800 border border-white/10 rounded-2xl p-5 space-y-2">
-                        <span class="font-mono text-xs text-emerald-400 font-bold">04 · ESCALA B2B</span>
-                        <h4 class="font-display font-bold text-white text-base">Seguros y Renting</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">Infraestructura lista para aseguradoras de hogar, fincas y flotas de coches.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         10. SECCIÓN DE CONTACTO (CONECTADA A FIREBASE PARA CRM)
-    ====================================================================== -->
-    <section id="contacto" class="py-20 md:py-28 bg-vault-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                <!-- Info lateral -->
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="font-mono text-xs font-bold tracking-widest uppercase text-electric-400">Contacto Directo</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
-                        Hablemos de tu seguridad
-                    </h2>
-                    <p class="text-slate-400 text-base leading-relaxed">
-                        ¿Tienes dudas sobre tu tipo de llave, representas a una comunidad de vecinos o buscas un piloto para tu aseguradora o flota de renting? Escríbenos.
-                    </p>
-
-                    <div class="space-y-4 pt-2 text-sm">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-vault-800 border border-white/10 text-electric-400 flex items-center justify-center shrink-0">📍</div>
-                            <div>
-                                <p class="font-semibold text-white">Zona de Cobertura</p>
-                                <p class="text-slate-400">Madrid Norte (Hortaleza, Sanchinarro, Las Tablas, Barrio del Pilar, Alcobendas) y Madrid Capital.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-vault-800 border border-white/10 text-electric-400 flex items-center justify-center shrink-0">✉️</div>
-                            <div>
-                                <p class="font-semibold text-white">Email Corporativo</p>
-                                <p class="text-slate-400 font-mono"><a href="mailto:info@securllave.com" class="hover:text-white transition-colors">info@securllave.com</a></p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-vault-800 border border-white/10 text-electric-400 flex items-center justify-center shrink-0">📞</div>
-                            <div>
-                                <p class="font-semibold text-white">Teléfono</p>
-                                <p class="text-slate-400 font-mono"><a href="tel:+34633654734" class="hover:text-white transition-colors">633 654 734</a></p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-vault-800 border border-white/10 text-emerald-400 flex items-center justify-center shrink-0">🕒</div>
-                            <div>
-                                <p class="font-semibold text-white">Horario Taller y Urgencias</p>
-                                <p class="text-slate-400">Taller: L–V 9:30–19:30 · Bóveda y Urgencias: 24/7</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Formulario CRM -->
-                <div class="lg:col-span-7">
-                    <form id="contact-form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="bg-vault-900 border border-white/10 rounded-3xl p-7 sm:p-9 space-y-5 shadow-vault">
-                        <input type="hidden" name="form-name" value="contacto">
-                        <p class="hidden"><label>No rellenar: <input name="bot-field"></label></p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre completo</label>
-                                <input type="text" name="name" required placeholder="Ej. Marta Sánchez" class="w-full px-4 py-3 rounded-xl bg-vault-950 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email</label>
-                                <input type="email" name="email" required placeholder="marta@ejemplo.es" class="w-full px-4 py-3 rounded-xl bg-vault-950 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Teléfono</label>
-                                <input type="tel" name="phone" required placeholder="600 000 000" class="w-full px-4 py-3 rounded-xl bg-vault-950 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Perfil</label>
-                                <select name="profile" class="w-full px-4 py-3 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                                    <option value="Particular">Particular</option>
-                                    <option value="Seguro de Hogar">Seguro de Hogar</option>
-                                    <option value="Comunidad / Administrador">Comunidad / Administrador</option>
-                                    <option value="Empresa / Renting">Empresa / Renting</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mensaje</label>
-                            <textarea name="message" rows="4" required placeholder="Cuéntanos tu zona en Madrid o qué necesitas..." class="w-full px-4 py-3 rounded-xl bg-vault-950 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-500"></textarea>
-                        </div>
-                        <button type="submit" id="contact-submit-btn" class="w-full py-4 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-sm transition-all shadow-electric">
-                            Enviar mensaje a SecurLlave
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         11. CTA FINAL SOBRE FONDO AZUL MARINO INTENSO
-    ====================================================================== -->
-    <section class="py-20 bg-gradient-to-r from-vault-900 via-[#0A2558] to-vault-900 border-t border-electric-500/30 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-                Blinda tu entrada hoy. Olvídate de los cerrajeros de 200€.
-            </h2>
-            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
-                Activa tu bóveda Zero-Knowledge en Madrid y ten siempre el control de tus llaves desde el móvil.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-                <a href="#planes-tienda" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-base shadow-electric-lg transition-all">
-                    Elegir mi plan
-                </a>
-                <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-vault-950/80 hover:bg-vault-950 border border-white/20 text-white font-display font-bold text-base transition-all">
-                    Crear cuenta segura gratis
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         12. FOOTER PROFESIONAL
-    ====================================================================== -->
-    <footer class="bg-vault-950 border-t border-white/10 py-12 text-slate-400">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
-                <!-- Logo SVG Footer -->
-                <div class="flex items-center gap-3">
-                    <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M32 6L10 14.5V29.5H19.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="22.5" cy="29.5" r="3" stroke="#0B74FF" stroke-width="3.2"/>
-                        <path d="M32 6L54 14.5V29.5H44.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="41.5" cy="29.5" r="3" stroke="#0B74FF" stroke-width="3.2"/>
-                        <path d="M10.5 36C12 46.5 19.5 54.5 28 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M53.5 36C52 46.5 44.5 54.5 36 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="32" cy="23.5" r="6.5" stroke="#FFFFFF" stroke-width="4"/>
-                        <path d="M32 30V58M32 41.5H39.5M32 48.5H39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
-                    </svg>
-                    <span class="font-display font-extrabold text-xl text-white">SecurLlave</span>
-                    <span class="font-mono text-xs text-slate-500">securllave.es</span>
-                </div>
-
-                <div class="flex flex-wrap justify-center gap-6 text-sm">
-                    <a href="#como-funciona" class="hover:text-white transition-colors">Cómo funciona</a>
-                    <a href="#planes-tienda" class="hover:text-white transition-colors">Planes y Tienda</a>
-                    <a href="#seguridad" class="hover:text-white transition-colors">Seguridad</a>
-                    <a href="#sobre-nosotros" class="hover:text-white transition-colors">Sobre Nosotros</a>
-                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-                <p>© 2026 SecurLlave · Madrid, España. Todos los derechos reservados.</p>
-                <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
-                    <span class="px-2.5 py-1 rounded-md bg-vault-900 border border-white/10 text-emerald-400">Zero-Knowledge</span>
-                    <span class="px-2.5 py-1 rounded-md bg-vault-900 border border-white/10 text-slate-300">RGPD UE</span>
-                    <span class="px-2.5 py-1 rounded-md bg-vault-900 border border-white/10 text-electric-400">Caja Fuerte Grado IV</span>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =====================================================================
-         DRAWER LATERAL DEL CARRITO
-    ====================================================================== -->
-    <div id="cart-drawer-overlay" class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm">
-        <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-vault-900 border-l border-white/10 shadow-2xl flex flex-col">
-            <!-- Header Carrito -->
-            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <ol class="steps is-green">
+            <li class="step reveal">
+              <span class="step-index">1</span>
+              <article class="step-card">
+                <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 12h9M16.5 12v2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
                 <div>
-                    <h3 class="font-display font-bold text-lg text-white">Tu Carrito</h3>
-                    <p class="text-xs text-slate-400">Pago cifrado · Cobertura Madrid</p>
+                  <h3>Alta y copia, delante de ti</h3>
+                  <p>Hacemos la copia en tu presencia. No hace falta que dejes la llave y te vayas.</p>
                 </div>
-                <button onclick="closeCartDrawer()" class="p-2 rounded-xl bg-vault-800 text-slate-400 hover:text-white">✕</button>
-            </div>
-
-            <!-- Lista de Artículos -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-            <!-- Resumen y Botón Checkout -->
-            <div class="p-6 border-t border-white/10 bg-vault-950 space-y-4">
-                <div class="space-y-1.5 text-sm">
-                    <div class="flex justify-between text-slate-400">
-                        <span>Base imponible</span>
-                        <span id="cart-subtotal" class="font-mono">0,00 €</span>
-                    </div>
-                    <div class="flex justify-between text-slate-400">
-                        <span>IVA (21% incluido)</span>
-                        <span id="cart-iva" class="font-mono">0,00 €</span>
-                    </div>
-                    <div class="flex justify-between text-white font-display font-bold text-lg pt-2 border-t border-white/10">
-                        <span>Total</span>
-                        <span id="cart-total" class="font-mono text-electric-400">0,00 €</span>
-                    </div>
+              </article>
+            </li>
+            <li class="step reveal">
+              <span class="step-index">2</span>
+              <article class="step-card">
+                <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v6.2c0 4.2-2.9 6.8-7 8.2-4.1-1.4-7-4-7-8.2V6.1l7-2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+                <div>
+                  <h3>La guardamos sin tu dirección</h3>
+                  <p>La copia no lleva datos que la vinculen a tu casa. Sirve para entregártela, no para señalar tu portal.</p>
                 </div>
-                <button id="cart-checkout-btn" onclick="openCheckoutModal()" class="w-full py-4 rounded-xl bg-electric-500 hover:bg-electric-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold text-sm transition-all shadow-electric">
-                    Tramitar pedido seguro
-                </button>
-            </div>
+              </article>
+            </li>
+            <li class="step reveal">
+              <span class="step-index">3</span>
+              <article class="step-card">
+                <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+                <div>
+                  <h3>La pides por WhatsApp o el panel</h3>
+                  <p>Cuando la necesitas, la pides. Te confirmamos la salida antes de mover el sobre.</p>
+                </div>
+              </article>
+            </li>
+            <li class="step reveal">
+              <span class="step-index">4</span>
+              <article class="step-card">
+                <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="11" r="1.6" fill="currentColor"/></svg></span>
+                <div>
+                  <h3>Eliges un punto neutral</h3>
+                  <p>Un sitio público que eliges tú, apartado de tu portal. Nunca entregamos en el portal ni en el felpudo.</p>
+                </div>
+              </article>
+            </li>
+            <li class="step reveal">
+              <span class="step-index">5</span>
+              <article class="step-card">
+                <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+                <div>
+                  <h3>Sobre precintado y PIN de un solo uso</h3>
+                  <p>El mensajero entrega el sobre cerrado cuando validas el PIN. Ese código vale una sola vez.</p>
+                </div>
+              </article>
+            </li>
+          </ol>
+          <div class="plans">
+            <article class="plan">
+              <p class="plan-name">Plan básico</p>
+              <p class="plan-price">29 € <small>/ año</small></p>
+              <ul>
+                <li>Hasta 2 llaves</li>
+                <li>Entrega en punto neutral con PIN</li>
+              </ul>
+            </article>
+            <article class="plan is-main">
+              <p class="plan-name">Plan familiar</p>
+              <p class="plan-price">59 € <small>/ año</small></p>
+              <ul>
+                <li>Hasta 5 llaves</li>
+                <li>Puedes autorizar envíos a familiares o técnicos</li>
+              </ul>
+            </article>
+          </div>
+          <p class="delivery"><strong>24,90 €</strong> el envío urgente. Pensado para unos 45 minutos hasta el punto neutral, desde que confirmas el punto y sale el mensajero.</p>
+          <div class="hero-actions">
+            <a class="btn btn-paper" href="#alta-custodia">Solicitar el alta</a>
+            <a class="btn btn-ghost" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20guardar%20una%20copia%20de%20mi%20llave.">Preguntar por WhatsApp</a>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <!-- =====================================================================
-         MODAL DE CHECKOUT SEGURO
-    ====================================================================== -->
-    <div id="checkout-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-        <div class="relative w-full max-w-xl bg-vault-900 border border-white/15 rounded-3xl shadow-2xl overflow-hidden my-8">
-            <div class="px-6 py-5 bg-vault-950 border-b border-white/10 flex items-center justify-between">
-                <h3 class="font-display font-bold text-lg text-white">Checkout Seguro · SecurLlave</h3>
-                <button onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-vault-800 text-slate-400 hover:text-white">✕</button>
-            </div>
-
-            <div class="p-6 sm:p-7">
-                <!-- Formulario Checkout -->
-                <form id="checkout-form" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre completo</label>
-                            <input type="text" id="co-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
-                            <input type="email" id="co-email" required class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Teléfono</label>
-                            <input type="tel" id="co-phone" required placeholder="600 000 000" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Barrio / Dirección en Madrid</label>
-                            <input type="text" id="co-address" required placeholder="Ej. Sanchinarro, 28050" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Notas (opcional)</label>
-                        <input type="text" id="co-notes" placeholder="Horario preferido para escaneo o detalles de urgencia" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                    </div>
-
-                    <!-- Método de pago -->
-                    <div class="pt-2">
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">Método de pago</label>
-                        <div class="grid grid-cols-2 gap-3 mb-3">
-                            <button type="button" id="pay-tab-card" onclick="selectPaymentMethod('card')" class="py-2.5 px-3 rounded-xl border border-electric-500 bg-electric-500/15 text-white text-xs font-bold">
-                                💳 Tarjeta Crédito / Débito
-                            </button>
-                            <button type="button" id="pay-tab-bizum" onclick="selectPaymentMethod('bizum')" class="py-2.5 px-3 rounded-xl border border-white/10 bg-vault-950 text-slate-400 text-xs font-bold">
-                                📱 Bizum Instantáneo
-                            </button>
-                        </div>
-
-                        <div id="pay-fields-card" class="space-y-3 bg-vault-950 p-4 rounded-2xl border border-white/10">
-                            <input type="text" id="co-card-num" maxlength="19" placeholder="4532 •••• •••• 1234" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-900 border border-white/10 text-white font-mono text-sm focus:outline-none focus:border-electric-500">
-                            <div class="grid grid-cols-2 gap-3">
-                                <input type="text" maxlength="5" placeholder="MM/AA" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-900 border border-white/10 text-white font-mono text-sm focus:outline-none focus:border-electric-500">
-                                <input type="text" maxlength="3" placeholder="CVC" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-900 border border-white/10 text-white font-mono text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                        </div>
-                        <div id="pay-fields-bizum" class="hidden bg-vault-950 p-4 rounded-2xl border border-white/10 text-xs text-slate-300">
-                            Al confirmar, recibirás la solicitud de pago Bizum en tu teléfono móvil registrado.
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                        <span class="text-sm text-slate-400">Total a pagar:</span>
-                        <span id="co-total-display" class="font-mono font-bold text-xl text-emerald-400">0,00 €</span>
-                    </div>
-
-                    <button type="submit" id="co-submit-btn" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-vault-950 font-display font-extrabold text-sm transition-all shadow-emerald-glow">
-                        Confirmar y Pagar
-                    </button>
-                </form>
-
-                <!-- Recibo Digital -->
-                <div id="checkout-receipt" class="hidden text-center py-4 space-y-4">
-                    <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-3xl">✓</div>
-                    <h4 class="font-display font-extrabold text-2xl text-white">¡Pedido Confirmado!</h4>
-                    <p class="text-sm text-slate-300">Hemos registrado tu pedido en nuestra base CRM y nuestro equipo en Madrid ya está notificado.</p>
-                    <div class="bg-vault-950 border border-white/10 rounded-2xl p-4 font-mono text-xs text-left space-y-1.5">
-                        <div class="flex justify-between"><span class="text-slate-400">ID Pedido:</span><span id="receipt-order-id" class="text-electric-400 font-bold"></span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Importe:</span><span id="receipt-total" class="text-emerald-400 font-bold"></span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Estado:</span><span class="text-white">Confirmado · En proceso</span></div>
-                    </div>
-                    <button onclick="closeCheckoutModal()" class="px-8 py-3 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-sm">
-                        Volver a SecurLlave
-                    </button>
-                </div>
-            </div>
+    <section class="section" id="precios">
+      <div class="wrap">
+        <p class="kicker">Tarifa</p>
+        <h2>Precios cerrados, con IVA</h2>
+        <p class="section-lead">El precio depende de la puerta que nos describes y de la franja en la que pides el servicio. Día laborable: lunes a viernes, de 8:00 a 22:00. Noche: de 22:00 a 8:00.</p>
+        <div class="price-cards">
+          <article class="price-card">
+            <h3>Portazo</h3>
+            <p>Puerta cerrada de golpe, sin la llave echada.</p>
+            <dl>
+              <div><dt>Día laborable</dt><dd>89 €</dd></div>
+              <div><dt>Noche</dt><dd>129 €</dd></div>
+              <div><dt>Fin de semana y festivo</dt><dd>139 €</dd></div>
+            </dl>
+          </article>
+          <article class="price-card">
+            <h3>Llave echada</h3>
+            <p>La llave está dada por dentro.</p>
+            <dl>
+              <div><dt>Día laborable</dt><dd>129 €</dd></div>
+              <div><dt>Noche</dt><dd>169 €</dd></div>
+              <div><dt>Fin de semana y festivo</dt><dd>169 €</dd></div>
+            </dl>
+          </article>
+          <article class="price-card">
+            <h3>Puerta blindada</h3>
+            <p>Puerta blindada o de alta seguridad.</p>
+            <dl>
+              <div><dt>Día laborable</dt><dd>159 €</dd></div>
+              <div><dt>Noche</dt><dd>199 €</dd></div>
+              <div><dt>Fin de semana y festivo</dt><dd>199 €</dd></div>
+            </dl>
+          </article>
         </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO CRM)
-    ====================================================================== -->
-    <div id="auth-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="relative w-full max-w-md bg-vault-900 border border-white/15 rounded-3xl shadow-2xl overflow-hidden">
-            <div class="px-6 py-5 bg-vault-950 border-b border-white/10 flex items-center justify-between">
-                <h3 id="auth-modal-title" class="font-display font-bold text-lg text-white">Acceso a Mi Bóveda</h3>
-                <button onclick="closeAuthModal()" class="p-2 rounded-xl bg-vault-800 text-slate-400 hover:text-white">✕</button>
-            </div>
-
-            <div class="p-6">
-                <div class="grid grid-cols-2 gap-2 p-1 bg-vault-950 rounded-xl mb-5">
-                    <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-electric-500 text-white">Iniciar Sesión</button>
-                    <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-bold text-slate-400">Crear Cuenta</button>
-                </div>
-
-                <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs"></div>
-
-                <form id="auth-form" class="space-y-3.5">
-                    <div id="auth-register-fields" class="hidden space-y-3.5">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre completo</label>
-                            <input type="text" id="auth-name" placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Teléfono</label>
-                                <input type="tel" id="auth-phone" placeholder="600 000 000" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Barrio (Madrid)</label>
-                                <input type="text" id="auth-neighborhood" placeholder="Sanchinarro" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
-                        <input type="email" id="auth-email" required placeholder="tu@email.es" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Contraseña</label>
-                        <input type="password" id="auth-password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3.5 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                    </div>
-
-                    <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-sm transition-all shadow-electric">
-                        Entrar en Mi Bóveda
-                    </button>
-                </form>
-            </div>
+        <div class="table-wrap">
+          <table class="price-table">
+            <caption class="sr-only">Precios cerrados con IVA incluido</caption>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Día laborable<small>lun–vie · 8:00–22:00</small></th>
+                <th scope="col">Noche<small>22:00–8:00</small></th>
+                <th scope="col">Fin de semana y festivo<small>sábado, domingo y festivos</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Portazo<span>Cerrada de golpe</span></th>
+                <td>89 €</td>
+                <td>129 €</td>
+                <td>139 €</td>
+              </tr>
+              <tr>
+                <th scope="row">Llave echada<span>Llave dada por dentro</span></th>
+                <td>129 €</td>
+                <td>169 €</td>
+                <td>169 €</td>
+              </tr>
+              <tr>
+                <th scope="row">Puerta blindada<span>Blindada o alta seguridad</span></th>
+                <td>159 €</td>
+                <td>199 €</td>
+                <td>199 €</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-    </div>
+        <p class="fine">Festivos: nacionales, de la Comunidad de Madrid y locales de la zona. Si en ese momento no hay un cerrajero de guardia, te lo decimos antes de cobrar. <strong>Desplazamiento fallido: 35 €</strong> solo si cancelas cuando el cerrajero ya está en la dirección. Si cancelas antes de que salga, no pagas ese desplazamiento.</p>
+      </div>
+    </section>
 
-    <!-- =====================================================================
-         PANEL PRIVADO "MI BÓVEDA SECURLLAVE" (DASHBOARD CRM & ZERO-KNOWLEDGE)
-    ====================================================================== -->
-    <div id="vault-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-        <div class="relative w-full max-w-4xl bg-vault-900 border border-electric-500/30 rounded-3xl shadow-2xl overflow-hidden my-6">
-            <!-- Header Dashboard -->
-            <div class="px-6 py-5 bg-vault-950 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-electric-500/20 border border-electric-500/40 text-electric-400 flex items-center justify-center font-mono font-bold">SL</div>
-                    <div>
-                        <h3 class="font-display font-bold text-lg text-white">Mi Bóveda SecurLlave</h3>
-                        <p id="vault-user-subtitle" class="text-xs text-emerald-400 font-mono">Conectado · Cifrado Zero-Knowledge</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2.5">
-                    <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl bg-vault-800 hover:bg-red-500/20 hover:text-red-300 text-slate-300 text-xs font-semibold transition-colors">
-                        Cerrar sesión
-                    </button>
-                    <button onclick="closeVaultModal()" class="p-2 rounded-xl bg-vault-800 text-slate-400 hover:text-white">✕</button>
-                </div>
-            </div>
-
-            <!-- Tabs Dashboard -->
-            <div class="px-6 pt-4 bg-vault-950/50 border-b border-white/10 flex gap-2 overflow-x-auto">
-                <button onclick="switchVaultTab('keys')" id="vtab-keys" class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-electric-500 text-white whitespace-nowrap">
-                    🔐 Mis Llaves (Zero-Knowledge)
-                </button>
-                <button onclick="switchVaultTab('orders')" id="vtab-orders" class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-                    📦 Mis Pedidos y Plan
-                </button>
-                <button onclick="switchVaultTab('profile')" id="vtab-profile" class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-                    👤 Mi Perfil (CRM)
-                </button>
-            </div>
-
-            <!-- Contenido Dashboard -->
-            <div class="p-6 max-h-[70vh] overflow-y-auto">
-                <!-- PESTAÑA 1: MIS LLAVES -->
-                <div id="vpanel-keys" class="space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h4 class="font-display font-bold text-base text-white">Llaves custodiadas anónimamente</h4>
-                            <p class="text-xs text-slate-400">Tus llaves solo se identifican mediante Key_Vault_ID cifrado.</p>
-                        </div>
-                        <button onclick="toggleNewKeyForm()" class="px-4 py-2.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white text-xs font-bold">
-                            + Registrar nueva llave
-                        </button>
-                    </div>
-
-                    <!-- Mini-form nueva llave -->
-                    <form id="new-key-form" class="hidden bg-vault-950 border border-electric-500/30 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <input type="text" id="new-key-alias" required placeholder="Alias (ej. Casa Principal)" class="px-3.5 py-2.5 rounded-xl bg-vault-900 border border-white/10 text-white text-xs focus:outline-none focus:border-electric-500">
-                        <select id="new-key-type" class="px-3.5 py-2.5 rounded-xl bg-vault-900 border border-white/10 text-white text-xs focus:outline-none focus:border-electric-500">
-                            <option value="Digital (Silca/JMA)">Digital (Perfil de corte)</option>
-                            <option value="Grado IV (Patentada)">Física Grado IV (Patentada)</option>
-                        </select>
-                        <button type="submit" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-vault-950 font-bold text-xs">
-                            Programar escaneo
-                        </button>
-                    </form>
-
-                    <!-- Lista de llaves -->
-                    <div id="vault-keys-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-                    <!-- Mini-flujo Envío Urgente Punto Neutral + PIN 2FA -->
-                    <div id="dispatch-box" class="hidden bg-vault-950 border-2 border-emerald-500/50 rounded-2xl p-5 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h5 class="font-display font-bold text-base text-emerald-400">Solicitar Envío Urgente · Punto Neutral</h5>
-                            <button onclick="closeDispatchBox()" class="text-xs text-slate-400 hover:text-white">Cancelar</button>
-                        </div>
-                        <p class="text-xs text-slate-300">Llave seleccionada: <strong id="dispatch-key-label" class="font-mono text-white"></strong></p>
-                        <form id="dispatch-form" class="flex flex-col sm:flex-row gap-3">
-                            <input type="text" id="dispatch-point" required placeholder="Ej. Cafetería La Esquina, C/ Príncipe Carlos 22" class="flex-1 px-4 py-2.5 rounded-xl bg-vault-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500">
-                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-vault-950 font-bold text-sm whitespace-nowrap">
-                                Generar PIN 2FA
-                            </button>
-                        </form>
-                        <div id="dispatch-pin-result" class="hidden bg-vault-900 border border-emerald-500/40 rounded-xl p-4 text-center space-y-1.5">
-                            <p class="text-xs text-slate-400 uppercase font-mono">PIN 2FA de entrega segura (muéstralo + DNI)</p>
-                            <p id="dispatch-pin-code" class="font-mono font-extrabold text-3xl tracking-[0.35em] text-emerald-400"></p>
-                            <p class="text-xs text-slate-300">Orden enviada al taller. Entrega estimada en Punto Neutral: &lt;30 min.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PESTAÑA 2: MIS PEDIDOS -->
-                <div id="vpanel-orders" class="hidden space-y-4">
-                    <div class="bg-vault-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-slate-400">Plan de custodia activo</p>
-                            <p id="vault-active-plan" class="font-display font-bold text-lg text-electric-400">Sin plan activo</p>
-                        </div>
-                        <a href="#planes-tienda" onclick="closeVaultModal()" class="px-4 py-2 rounded-xl bg-vault-800 hover:bg-electric-500 text-white text-xs font-bold transition-colors">
-                            Mejorar plan
-                        </a>
-                    </div>
-                    <div id="vault-orders-list" class="space-y-3"></div>
-                </div>
-
-                <!-- PESTAÑA 3: MI PERFIL CRM -->
-                <div id="vpanel-profile" class="hidden">
-                    <form id="crm-profile-form" class="space-y-4 max-w-lg">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre completo</label>
-                            <input type="text" id="prof-name" required class="w-full px-4 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Teléfono</label>
-                                <input type="tel" id="prof-phone" class="w-full px-4 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Barrio (Madrid)</label>
-                                <input type="text" id="prof-neighborhood" class="w-full px-4 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Segmento CRM</label>
-                            <select id="prof-segment" class="w-full px-4 py-2.5 rounded-xl bg-vault-950 border border-white/10 text-white text-sm focus:outline-none focus:border-electric-500">
-                                <option value="B2C Particular">B2C Particular</option>
-                                <option value="B2B Empresa">B2B Empresa / Renting</option>
-                                <option value="Comunidad">Comunidad / Administrador de Fincas</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-display font-bold text-sm">
-                            Guardar cambios en perfil
-                        </button>
-                    </form>
-                </div>
-            </div>
+    <section class="section" id="verificacion">
+      <div class="wrap">
+        <p class="kicker">Confianza</p>
+        <h2>Cómo verificamos a los cerrajeros</h2>
+        <p class="section-lead">SecurLlave es una red de cerrajeros independientes. Antes de que alguien salga con nuestro nombre, comprobamos lo siguiente. No publicamos sellos que no hayamos visto.</p>
+        <div class="check-grid">
+          <article class="check reveal">
+            <div class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.8 15.2c.6-1.2 1.6-1.8 2.2-1.8s1.6.6 2.2 1.8M13.5 10.5h4M13.5 13.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <h3>Antecedentes</h3>
+            <p>Pedimos el certificado de antecedentes penales de quien va a acudir a tu casa.</p>
+          </article>
+          <article class="check reveal">
+            <div class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v6.2c0 4.2-2.9 6.8-7 8.2-4.1-1.4-7-4-7-8.2V6.1l7-2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <h3>Seguro de responsabilidad civil</h3>
+            <p>Tiene que estar vigente. Cubre los daños si algo sale mal en la puerta o en la vivienda.</p>
+          </article>
+          <article class="check reveal">
+            <div class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Sin taladrar, cuando se puede</h3>
+            <p>La apertura se hace sin romper la cerradura si hay forma técnica de hacerlo. Si no la hay, te avisan antes.</p>
+          </article>
+          <article class="check reveal">
+            <div class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.1 4.4 4.8.7-3.5 3.4.8 4.8L12 15l-4.2 2.1.8-4.8L5.1 8.9l4.8-.7L12 3.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <h3>Valoración de cada servicio</h3>
+            <p>Después del trabajo te pedimos una nota. Sirve para seguir trabajando con quien lo hace bien.</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="puerta-distinta">
+      <div class="wrap">
+        <p class="kicker">Sin sorpresas</p>
+        <h2>Si la puerta no es la que describiste</h2>
+        <p class="section-lead">El precio cerrado vale para el caso que nos contaste. Si al llegar es otro, no se sigue a ciegas y no te enteras del precio nuevo con la cerradura ya forzada.</p>
+        <div class="mismatch">
+          <article class="reveal">
+            <span class="n">1</span>
+            <div>
+              <h3>No se toca la cerradura</h3>
+              <p>El cerrajero comprueba la puerta antes de empezar. Si coincide con lo que dijiste, abre al precio aceptado.</p>
+            </div>
+          </article>
+          <article class="reveal">
+            <span class="n">2</span>
+            <div>
+              <h3>Foto, motivo y precio nuevo</h3>
+              <p>Si no coincide, nos envía una foto, el motivo y el precio de la tarifa para ese caso. No pacta otro precio contigo en la puerta.</p>
+            </div>
+          </article>
+          <article class="reveal">
+            <span class="n">3</span>
+            <div>
+              <h3>Tú aceptas o cancelas</h3>
+              <p>Te reenviamos el precio y el motivo. El trabajo distinto solo se hace si lo aceptas. Queda registrado.</p>
+            </div>
+          </article>
+          <article class="reveal">
+            <span class="n">4</span>
+            <div>
+              <h3>35 € si ya está allí</h3>
+              <p>Si cancelas con el cerrajero ya en la dirección, pagas solo el desplazamiento: 35 €. Si cancelas antes de que haya salido, no pagas ese concepto.</p>
+            </div>
+          </article>
+        </div>
+        <p class="fine">Esta regla está en los <a href="terminos.html">términos y condiciones</a>, que aceptas antes de pagar. El texto legal sigue en borrador, pendiente de revisión.</p>
+      </div>
+    </section>
+
+    <section class="section" id="zonas">
+      <div class="wrap">
+        <p class="kicker">Dónde vamos</p>
+        <h2>Zonas de Madrid Norte</h2>
+        <p class="section-lead">Estas son las zonas del servicio. No cubrimos toda la ciudad de Madrid. Si tu calle está en el límite, escríbenos y te decimos si podemos ir.</p>
+        <div class="zone-grid">
+          <article class="zone"><span class="zone-pin">Sa</span><div><h3>Sanchinarro</h3><p>Madrid</p></div></article>
+          <article class="zone"><span class="zone-pin">Ho</span><div><h3>Hortaleza</h3><p>Madrid</p></div></article>
+          <article class="zone"><span class="zone-pin">LT</span><div><h3>Las Tablas</h3><p>Madrid</p></div></article>
+          <article class="zone"><span class="zone-pin">BP</span><div><h3>Barrio del Pilar</h3><p>Madrid</p></div></article>
+          <article class="zone"><span class="zone-pin">Al</span><div><h3>Alcobendas</h3><p>Municipio</p></div></article>
+          <article class="zone"><span class="zone-pin">SR</span><div><h3>San Sebastián de los Reyes</h3><p>Municipio</p></div></article>
+          <article class="zone"><span class="zone-pin">Mo</span><div><h3>La Moraleja</h3><p>Alcobendas</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <p class="kicker">Preguntas</p>
+        <h2>Antes de llamar, si te da tiempo</h2>
+        <div class="faq">
+          <details class="faq-item" open>
+            <summary>¿El precio puede cambiar al llegar?</summary>
+            <div>Solo si la puerta no es la que describiste. En ese caso no se toca la cerradura: hay foto, motivo y un precio nuevo, y tú aceptas o cancelas. Si cancelas con el cerrajero ya allí, son 35 € de desplazamiento.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿A quién pago?</summary>
+            <div>A SecurLlave, antes de que empiece el trabajo. El cerrajero no te cobra en la puerta. Recibes factura.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Sois el cerrajero o una centralita?</summary>
+            <div>Somos una red de cerrajeros independientes. Coordinamos el aviso, el precio y el cobro. El trabajo lo hace un cerrajero verificado, y te decimos su nombre antes de que salga.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Vais a taladrar la cerradura?</summary>
+            <div>No, si se puede abrir sin hacerlo. Si no hay otra forma, te avisamos y no se taladra sin que aceptes el precio de ese caso.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿A qué hora es de día y de noche?</summary>
+            <div>Día laborable: lunes a viernes, de 8:00 a 22:00. Noche: de 22:00 a 8:00. Fin de semana: sábado y domingo. Festivo: nacionales, de la Comunidad de Madrid y locales de la zona. El precio es el de la franja en la que pides el servicio.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Garantizáis una hora de llegada?</summary>
+            <div>Te decimos una hora prevista antes de que el cerrajero salga. No prometemos un minuto exacto: depende de quién esté de guardia en tu zona. Si no hay nadie, te lo decimos antes de cobrar.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Dónde me entregáis la copia de la llave?</summary>
+            <div>En un punto neutral que eliges tú, nunca en tu portal. El mensajero entrega un sobre precintado cuando validas un PIN de un solo uso. El envío urgente son 24,90 €, pensado para unos 45 minutos desde que sale el mensajero.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿La copia lleva mi dirección?</summary>
+            <div>No. Guardamos la copia sin datos que la vinculen a tu dirección.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿El cambio de bombín va incluido?</summary>
+            <div>No, salvo que te lo hayamos dicho dentro del precio cerrado. Si hace falta cambiarlo, te damos ese precio antes de hacerlo.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo hablar con una persona?</summary>
+            <div>Sí. Si te atiende el asistente, di que quieres una persona. También puedes llamar al 633 654 734.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="wrap">
+        <p class="kicker">Contacto</p>
+        <h2>Si no es una urgencia, escríbenos</h2>
+        <p class="section-lead">Para quedarte fuera, WhatsApp o el teléfono van más rápido. Este formulario es para consultas, y el de al lado para apuntarte a la custodia.</p>
+        <div class="form-grid">
+          <article class="form-card" id="form-contacto">
+            <h3>Consulta</h3>
+            <p>info@securllave.com · 633 654 734</p>
+            <form name="contacto" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field" data-success="Recibido. Si es urgente, WhatsApp o el 633 654 734 llegan antes.">
+              <input type="hidden" name="form-name" value="contacto">
+              <p class="hp"><label>No rellenes este campo si eres una persona: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <div class="two">
+                <label class="field"><span>Nombre</span><input name="name" type="text" required autocomplete="name" maxlength="120"></label>
+                <label class="field"><span>Teléfono</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="30"></label>
+              </div>
+              <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="160"></label>
+              <div class="two">
+                <label class="field"><span>Zona</span>
+                  <select name="zona">
+                    <option value="">Prefiero decirla luego</option>
+                    <option>Sanchinarro</option>
+                    <option>Hortaleza</option>
+                    <option>Las Tablas</option>
+                    <option>Barrio del Pilar</option>
+                    <option>Alcobendas</option>
+                    <option>San Sebastián de los Reyes</option>
+                    <option>La Moraleja</option>
+                    <option>Otra zona de Madrid Norte</option>
+                  </select>
+                </label>
+                <label class="field"><span>Motivo</span>
+                  <select name="profile">
+                    <option>Me he quedado fuera</option>
+                    <option>Custodia de llave</option>
+                    <option>Otra consulta</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field"><span>Mensaje</span><textarea name="message" required maxlength="2000" placeholder="Cuéntanos qué necesitas"></textarea></label>
+              <label class="checkline"><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído el <a href="privacidad.html">borrador de privacidad</a> y acepto que uséis estos datos para responder.</span></label>
+              <button class="btn btn-call btn-block" type="submit">Enviar consulta</button>
+              <p class="form-status" role="status"></p>
+            </form>
+          </article>
+
+          <article class="form-card" id="alta-custodia">
+            <h3>Alta de custodia</h3>
+            <p>Te contactamos para hacer la copia en tu presencia. Si aún no podemos darte de alta, quedas en la lista de espera.</p>
+            <form name="custodia" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field" data-success="Apuntado. Te escribimos para hacer la copia en tu presencia.">
+              <input type="hidden" name="form-name" value="custodia">
+              <p class="hp"><label>No rellenes este campo si eres una persona: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <div class="two">
+                <label class="field"><span>Nombre</span><input name="name" type="text" required autocomplete="name" maxlength="120"></label>
+                <label class="field"><span>Teléfono</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="30"></label>
+              </div>
+              <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="160"></label>
+              <div class="two">
+                <label class="field"><span>Zona</span>
+                  <select name="zona" required>
+                    <option value="">Elige zona</option>
+                    <option>Sanchinarro</option>
+                    <option>Hortaleza</option>
+                    <option>Las Tablas</option>
+                    <option>Barrio del Pilar</option>
+                    <option>Alcobendas</option>
+                    <option>San Sebastián de los Reyes</option>
+                    <option>La Moraleja</option>
+                    <option>Otra zona de Madrid Norte</option>
+                  </select>
+                </label>
+                <label class="field"><span>Plan</span>
+                  <select name="plan" required>
+                    <option value="">Elige plan</option>
+                    <option>Básico, 29 €/año, hasta 2 llaves</option>
+                    <option>Familiar, 59 €/año, hasta 5 llaves</option>
+                    <option>Aún no lo sé</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field"><span>Cuántas llaves quieres guardar</span><input name="llaves" type="text" inputmode="numeric" maxlength="20" placeholder="Por ejemplo, 1"></label>
+              <label class="field"><span>Notas</span><textarea name="message" maxlength="2000" placeholder="Horario en el que podemos verte, o cualquier duda"></textarea></label>
+              <label class="checkline"><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído el <a href="privacidad.html">borrador de privacidad</a> y acepto que uséis estos datos para gestionar el alta.</span></label>
+              <button class="btn btn-call btn-block" type="submit">Solicitar alta</button>
+              <p class="form-status" role="status"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <aside class="band">
+        <p class="kicker">Para cerrajeros</p>
+        <h2>Únete a la red</h2>
+        <p>Precio justo y ya aceptado, cobro semanal, sin cuota ni exclusividad. Los socios fundadores tienen un 20 % de comisión durante 6 meses.</p>
+        <a class="btn btn-call" href="cerrajeros.html">Ver condiciones y darme de alta</a>
+      </aside>
     </div>
+  </main>
 
-    <!-- =====================================================================
-         JAVASCRIPT + FIREBASE (AUTH, FIRESTORE CRM, TIENDA Y BÓVEDA)
-    ====================================================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import {
-            getAuth,
-            signInWithCustomToken,
-            signInAnonymously,
-            createUserWithEmailAndPassword,
-            signInWithEmailAndPassword,
-            signOut,
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc,
-            updateDoc,
-            addDoc,
-            collection,
-            onSnapshot
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6L10 14.5V29.5H19.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 6L54 14.5V29.5H44.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M10.5 36C12 46.5 19.5 54.5 28 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M53.5 36C52 46.5 44.5 54.5 36 57.5" stroke="#0B74FF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="32" cy="23.5" r="6.5" stroke="#FFFFFF" stroke-width="4"/>
+            <path d="M32 30V58M32 41.5H39.5M32 48.5H39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
+          </svg>
+          <span class="brand-name">SecurLlave</span>
+        </a>
+        <p style="margin-top:10px;max-width:36ch">Red de cerrajeros independientes en Madrid Norte. El cliente paga a SecurLlave.</p>
+      </div>
+      <div>
+        <ul class="footer-links">
+          <li><a href="#fuera">Me he quedado fuera</a></li>
+          <li><a href="#custodia">Guarda tu llave</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#zonas">Zonas</a></li>
+          <li><a href="cerrajeros.html">Únete a la red</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul class="footer-legal">
+          <li><a href="terminos.html">Términos (borrador)</a></li>
+          <li><a href="privacidad.html">Privacidad (borrador)</a></li>
+          <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
+          <li><a href="tel:+34633654734">633 654 734</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-meta">
+      <p>© 2026 SecurLlave · securllave.com · securllave.es · securllave.app</p>
+    </div>
+  </footer>
 
-        // -----------------------------------------------------------------
-        // 1. CATÁLOGO DE PRODUCTOS (5 PRODUCTOS COMPRABLES)
-        // -----------------------------------------------------------------
-        const PRODUCTS = {
-            'plan-basico': {
-                id: 'plan-basico',
-                name: 'Plan Básico (Suscripción Anual)',
-                price: 29,
-                type: 'subscription',
-                planLabel: 'Plan Básico (29€/año)'
-            },
-            'plan-familiar': {
-                id: 'plan-familiar',
-                name: 'Plan Familiar (Suscripción Anual)',
-                price: 59,
-                type: 'subscription',
-                planLabel: 'Plan Familiar (59€/año)'
-            },
-            'plan-empresa': {
-                id: 'plan-empresa',
-                name: 'Plan Empresa B2B (Suscripción Anual)',
-                price: 149,
-                type: 'subscription',
-                planLabel: 'Plan Empresa (149€/año)'
-            },
-            'service-emergency': {
-                id: 'service-emergency',
-                name: 'Abrir cerradura de emergencia a domicilio',
-                price: 89,
-                type: 'service'
-            },
-            'service-copy': {
-                id: 'service-copy',
-                name: 'Copia de llave a domicilio (Unidad Móvil)',
-                price: 39,
-                type: 'service'
-            }
-        };
-
-        // Webhook Google Sheets CRM (SecurLlave)
-        const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzwTfyIuDz29_s1_yEUzLrjKBQGL_aBVET4pMndQ0s8SYlP_shxvBwvL-GYnwwDNlHUqA/exec";
-
-        async function enviarAGoogleSheets(payload) {
-            if (!SHEETS_WEBHOOK_URL) return;
-            await fetch(SHEETS_WEBHOOK_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            });
-        }
-
-        // Estado en memoria
-        let cart = [];
-        let paymentMethod = 'card';
-        let authMode = 'login';
-        let currentUser = null;
-        let customerProfile = null;
-        let userOrders = [];
-        let selectedKeyForDispatch = null;
-        let unsubProfile = null;
-        let unsubOrders = null;
-
-        // Firebase Init (con fallback seguro si el entorno no inyecta config)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'securllave-app';
-        let db = null;
-        let auth = null;
-        let firebaseReady = false;
-
-        try {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-                firebaseReady = true;
-            }
-        } catch (err) {
-            console.warn("Modo local sin Firebase config:", err);
-        }
-
-        // Autenticación inicial (RULE 3: Auth before queries)
-        async function initAuth() {
-            if (!firebaseReady) return;
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else if (!auth.currentUser) {
-                    await signInAnonymously(auth);
-                }
-            } catch (e) {
-                console.warn("Auth init warning:", e.message);
-            }
-
-            onAuthStateChanged(auth, (user) => {
-                currentUser = user;
-                if (user && !user.isAnonymous) {
-                    subscribeCustomerData(user.uid);
-                } else {
-                    if (unsubProfile) unsubProfile();
-                    if (unsubOrders) unsubOrders();
-                    customerProfile = null;
-                    userOrders = [];
-                    updateHeaderAuthUI();
-                }
-            });
-        }
-        initAuth();
-
-        // Suscripción en tiempo real al perfil CRM y pedidos del cliente (RULE 1: Strict Paths)
-        function subscribeCustomerData(uid) {
-            if (!firebaseReady || !uid) return;
-            const profileRef = doc(db, 'artifacts', appId, 'users', uid, 'customers', uid);
-            if (unsubProfile) unsubProfile();
-            unsubProfile = onSnapshot(profileRef, (snap) => {
-                if (snap.exists()) {
-                    customerProfile = snap.data();
-                } else {
-                    customerProfile = {
-                        uid,
-                        fullName: currentUser.email ? currentUser.email.split('@')[0] : 'Cliente SecurLlave',
-                        email: currentUser.email || '',
-                        phone: '',
-                        neighborhood: 'Madrid Norte',
-                        segment: 'B2C Particular',
-                        activePlan: 'Sin plan activo',
-                        totalSpent: 0,
-                        vaultKeys: [
-                            { vaultId: 'SL-8492-X', alias: 'Casa Principal (Demo)', type: 'Digital (Silca/JMA)', status: 'Cifrada' }
-                        ]
-                    };
-                }
-                updateHeaderAuthUI();
-                renderVaultDashboard();
-            }, (err) => console.warn("Profile snapshot error:", err));
-
-            const ordersCol = collection(db, 'artifacts', appId, 'users', uid, 'orders');
-            if (unsubOrders) unsubOrders();
-            unsubOrders = onSnapshot(ordersCol, (snap) => {
-                userOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                renderVaultOrders();
-            }, (err) => console.warn("Orders snapshot error:", err));
-        }
-
-        // -----------------------------------------------------------------
-        // 2. TOAST NOTIFICATIONS (Sin alert/confirm)
-        // -----------------------------------------------------------------
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const colors = type === 'success'
-                ? 'bg-vault-900 border-emerald-500/60 text-emerald-300'
-                : type === 'error'
-                ? 'bg-vault-900 border-red-500/60 text-red-300'
-                : 'bg-vault-900 border-electric-500/60 text-white';
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all ${colors}`;
-            toast.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '!' : '🔐'}</span><span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
-        // -----------------------------------------------------------------
-        // 3. CARRITO DE COMPRAS Y CHECKOUT
-        // -----------------------------------------------------------------
-        window.addToCart = function(productId, openDrawer = true) {
-            const prod = PRODUCTS[productId];
-            if (!prod) return;
-            const existing = cart.find(i => i.id === productId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...prod, qty: 1 });
-            }
-            renderCart();
-            showToast(`Añadido: ${prod.name}`, 'success');
-            if (openDrawer) openCartDrawer();
-        };
-
-        window.updateCartQty = function(productId, delta) {
-            const item = cart.find(i => i.id === productId);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== productId);
-            }
-            renderCart();
-        };
-
-        function formatEUR(val) {
-            return val.toFixed(2).replace('.', ',') + ' €';
-        }
-
-        function renderCart() {
-            const badge = document.getElementById('cart-badge');
-            const container = document.getElementById('cart-items-container');
-            const checkoutBtn = document.getElementById('cart-checkout-btn');
-            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-            const base = total / 1.21;
-            const iva = total - base;
-
-            if (totalQty > 0) {
-                badge.textContent = totalQty;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            document.getElementById('cart-subtotal').textContent = formatEUR(base);
-            document.getElementById('cart-iva').textContent = formatEUR(iva);
-            document.getElementById('cart-total').textContent = formatEUR(total);
-            document.getElementById('co-total-display').textContent = formatEUR(total);
-            checkoutBtn.disabled = cart.length === 0;
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 space-y-3">
-                        <div class="text-3xl opacity-40">🛒</div>
-                        <p class="text-sm text-slate-400">Tu carrito está vacío.</p>
-                        <button onclick="closeCartDrawer()" class="text-xs font-bold text-electric-400 hover:underline">Ver planes y servicios</button>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = cart.map(item => `
-                <div class="bg-vault-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <p class="font-display font-bold text-sm text-white truncate">${item.name}</p>
-                        <p class="font-mono text-xs text-electric-400 mt-0.5">${formatEUR(item.price)}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-vault-800 hover:bg-vault-700 text-white font-bold text-sm">−</button>
-                        <span class="font-mono text-xs w-5 text-center">${item.qty}</span>
-                        <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-vault-800 hover:bg-vault-700 text-white font-bold text-sm">+</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        window.openCartDrawer = () => document.getElementById('cart-drawer-overlay').classList.remove('hidden');
-        window.closeCartDrawer = () => document.getElementById('cart-drawer-overlay').classList.add('hidden');
-
-        window.openCheckoutModal = function() {
-            closeCartDrawer();
-            document.getElementById('checkout-form').classList.remove('hidden');
-            document.getElementById('checkout-receipt').classList.add('hidden');
-            if (customerProfile) {
-                document.getElementById('co-name').value = customerProfile.fullName || '';
-                document.getElementById('co-email').value = customerProfile.email || '';
-                document.getElementById('co-phone').value = customerProfile.phone || '';
-                document.getElementById('co-address').value = customerProfile.neighborhood || '';
-            }
-            const modal = document.getElementById('checkout-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeCheckoutModal = function() {
-            const modal = document.getElementById('checkout-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.selectPaymentMethod = function(method) {
-            paymentMethod = method;
-            const btnCard = document.getElementById('pay-tab-card');
-            const btnBizum = document.getElementById('pay-tab-bizum');
-            const fCard = document.getElementById('pay-fields-card');
-            const fBizum = document.getElementById('pay-fields-bizum');
-            if (method === 'card') {
-                btnCard.className = 'py-2.5 px-3 rounded-xl border border-electric-500 bg-electric-500/15 text-white text-xs font-bold';
-                btnBizum.className = 'py-2.5 px-3 rounded-xl border border-white/10 bg-vault-950 text-slate-400 text-xs font-bold';
-                fCard.classList.remove('hidden');
-                fBizum.classList.add('hidden');
-            } else {
-                btnBizum.className = 'py-2.5 px-3 rounded-xl border border-electric-500 bg-electric-500/15 text-white text-xs font-bold';
-                btnCard.className = 'py-2.5 px-3 rounded-xl border border-white/10 bg-vault-950 text-slate-400 text-xs font-bold';
-                fBizum.classList.remove('hidden');
-                fCard.classList.add('hidden');
-            }
-        };
-
-        // Formato automático tarjeta
-        document.getElementById('co-card-num').addEventListener('input', (e) => {
-            let v = e.target.value.replace(/\D/g, '').substring(0, 16);
-            e.target.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
-        });
-
-        // Confirmar y Pagar
-        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-            const orderId = 'SL-' + Math.floor(100000 + Math.random() * 900000);
-            const subItem = cart.find(i => i.type === 'subscription');
-            const orderData = {
-                orderId,
-                items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
-                total,
-                paymentMethod,
-                customerName: document.getElementById('co-name').value.trim(),
-                customerEmail: document.getElementById('co-email').value.trim(),
-                customerPhone: document.getElementById('co-phone').value.trim(),
-                address: document.getElementById('co-address').value.trim(),
-                notes: document.getElementById('co-notes').value.trim(),
-                status: 'Confirmado',
-                createdAt: new Date().toISOString()
-            };
-
-            try {
-                if (firebaseReady && auth.currentUser) {
-                    const uid = auth.currentUser.uid;
-                    // Guardar en colección pública CRM de pedidos
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), { ...orderData, uid });
-                    // Si es usuario registrado, guardar en su historial y actualizar perfil CRM
-                    if (!auth.currentUser.isAnonymous) {
-                        await addDoc(collection(db, 'artifacts', appId, 'users', uid, 'orders'), orderData);
-                        const profileRef = doc(db, 'artifacts', appId, 'users', uid, 'customers', uid);
-                        const newTotalSpent = (customerProfile?.totalSpent || 0) + total;
-                        await setDoc(profileRef, {
-                            ...(customerProfile || {}),
-                            uid,
-                            fullName: orderData.customerName,
-                            email: orderData.customerEmail,
-                            phone: orderData.customerPhone,
-                            neighborhood: orderData.address,
-                            activePlan: subItem ? subItem.planLabel : (customerProfile?.activePlan || 'Servicio puntual'),
-                            totalSpent: newTotalSpent
-                        }, { merge: true });
-                    }
-                }
-            } catch (err) {
-                console.warn("Order save warning:", err);
-            }
-
-            try {
-                await enviarAGoogleSheets({
-                    tipo: "pedido",
-                    id_pedido: orderId,
-                    user_id: currentUser && !currentUser.isAnonymous ? currentUser.uid : "INVITADO",
-                    cliente: `${orderData.customerName} (${orderData.customerEmail} / ${orderData.customerPhone})`,
-                    servicio: orderData.items.map(i => `${i.name} x${i.qty}`).join(" + "),
-                    punto_neutral: orderData.address + (orderData.notes ? ` · ${orderData.notes}` : ""),
-                    logistica: "Técnico Propio",
-                    total_con_iva: total,
-                    metodo_pago: paymentMethod === "bizum" ? "Bizum" : "Tarjeta",
-                    estado: "Confirmado"
-                });
-            } catch (err) {
-                console.warn("Sheets order webhook warning:", err);
-            }
-
-            document.getElementById('receipt-order-id').textContent = orderId;
-            document.getElementById('receipt-total').textContent = formatEUR(total);
-            document.getElementById('checkout-form').classList.add('hidden');
-            document.getElementById('checkout-receipt').classList.remove('hidden');
-            cart = [];
-            renderCart();
-            showToast(`Pedido ${orderId} confirmado`, 'success');
-        });
-
-        // -----------------------------------------------------------------
-        // 4. AUTENTICACIÓN Y CUENTAS SEGURAS (CRM)
-        // -----------------------------------------------------------------
-        function updateHeaderAuthUI() {
-            const label = document.getElementById('header-auth-label');
-            if (currentUser && !currentUser.isAnonymous) {
-                label.textContent = customerProfile?.fullName || currentUser.email.split('@')[0];
-            } else {
-                label.textContent = 'Mi Bóveda';
-            }
-        }
-
-        window.handleAuthButtonClick = function() {
-            if (currentUser && !currentUser.isAnonymous) {
-                openVaultModal();
-            } else {
-                openAuthModal('login');
-            }
-        };
-
-        window.openAuthModal = function(mode = 'login') {
-            switchAuthMode(mode);
-            const modal = document.getElementById('auth-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeAuthModal = function() {
-            const modal = document.getElementById('auth-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.switchAuthMode = function(mode) {
-            authMode = mode;
-            const errBox = document.getElementById('auth-error');
-            errBox.classList.add('hidden');
-            const regFields = document.getElementById('auth-register-fields');
-            const tabLogin = document.getElementById('auth-tab-login');
-            const tabReg = document.getElementById('auth-tab-register');
-            const submitBtn = document.getElementById('auth-submit-btn');
-
-            if (mode === 'register') {
-                regFields.classList.remove('hidden');
-                tabReg.className = 'py-2 rounded-lg text-xs font-bold bg-electric-500 text-white';
-                tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-slate-400';
-                submitBtn.textContent = 'Crear mi cuenta segura';
-            } else {
-                regFields.classList.add('hidden');
-                tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-electric-500 text-white';
-                tabReg.className = 'py-2 rounded-lg text-xs font-bold text-slate-400';
-                submitBtn.textContent = 'Entrar en Mi Bóveda';
-            }
-        };
-
-        document.getElementById('auth-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value;
-            const errBox = document.getElementById('auth-error');
-            errBox.classList.add('hidden');
-
-            if (!firebaseReady) {
-                // Fallback local demo si no hay Firebase
-                currentUser = { uid: 'local-demo', email, isAnonymous: false };
-                customerProfile = {
-                    uid: 'local-demo',
-                    fullName: document.getElementById('auth-name').value.trim() || email.split('@')[0],
-                    email,
-                    phone: document.getElementById('auth-phone').value.trim(),
-                    neighborhood: document.getElementById('auth-neighborhood').value.trim() || 'Sanchinarro',
-                    segment: 'B2C Particular',
-                    activePlan: 'Sin plan activo',
-                    totalSpent: 0,
-                    vaultKeys: [{ vaultId: 'SL-8492-X', alias: 'Casa Principal', type: 'Digital (Silca/JMA)', status: 'Cifrada' }]
-                };
-                if (authMode === 'register') {
-                    enviarAGoogleSheets({
-                        tipo: "cliente",
-                        user_id: customerProfile.uid,
-                        nombre: customerProfile.fullName,
-                        email: customerProfile.email,
-                        telefono: customerProfile.phone,
-                        distrito: customerProfile.neighborhood,
-                        direccion: customerProfile.neighborhood,
-                        plan: customerProfile.activePlan,
-                        max_llaves: 2,
-                        estado: "Activa",
-                        notas: "Registro web securllave.com"
-                    }).catch(err => console.warn("Sheets client webhook warning:", err));
-                }
-                updateHeaderAuthUI();
-                renderVaultDashboard();
-                closeAuthModal();
-                openVaultModal();
-                return;
-            }
-
-            try {
-                if (authMode === 'register') {
-                    const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    const fullName = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-                    const phone = document.getElementById('auth-phone').value.trim();
-                    const neighborhood = document.getElementById('auth-neighborhood').value.trim() || 'Madrid';
-                    const newProfile = {
-                        uid: cred.user.uid,
-                        fullName,
-                        email,
-                        phone,
-                        neighborhood,
-                        segment: 'B2C Particular',
-                        activePlan: 'Sin plan activo',
-                        totalSpent: 0,
-                        createdAt: new Date().toISOString(),
-                        vaultKeys: [
-                            { vaultId: 'SL-' + Math.floor(1000 + Math.random() * 9000) + '-X', alias: 'Casa Principal (Demo)', type: 'Digital (Silca/JMA)', status: 'Cifrada' }
-                        ]
-                    };
-                    await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'customers', cred.user.uid), newProfile);
-                    enviarAGoogleSheets({
-                        tipo: "cliente",
-                        user_id: cred.user.uid,
-                        nombre: fullName,
-                        email,
-                        telefono: phone,
-                        distrito: neighborhood,
-                        direccion: neighborhood,
-                        plan: 'Sin plan activo',
-                        max_llaves: 2,
-                        estado: 'Activa',
-                        notas: 'Registro web securllave.com'
-                    }).catch(err => console.warn("Sheets client webhook warning:", err));
-                    showToast('Cuenta creada y Bóveda inicializada', 'success');
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast('Sesión iniciada en Mi Bóveda', 'success');
-                }
-                closeAuthModal();
-                openVaultModal();
-            } catch (err) {
-                const msg = err.code === 'auth/email-already-in-use'
-                    ? 'Este email ya está registrado. Inicia sesión.'
-                    : err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password'
-                    ? 'Email o contraseña incorrectos.'
-                    : 'No se pudo completar el acceso. Revisa tus datos.';
-                errBox.textContent = msg;
-                errBox.classList.remove('hidden');
-            }
-        });
-
-        window.logoutUser = async function() {
-            if (firebaseReady) {
-                await signOut(auth);
-                await signInAnonymously(auth);
-            } else {
-                currentUser = null;
-                customerProfile = null;
-            }
-            closeVaultModal();
-            updateHeaderAuthUI();
-            showToast('Sesión cerrada correctamente');
-        };
-
-        // -----------------------------------------------------------------
-        // 5. DASHBOARD "MI BÓVEDA SECURLLAVE"
-        // -----------------------------------------------------------------
-        window.openVaultModal = function() {
-            renderVaultDashboard();
-            const modal = document.getElementById('vault-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeVaultModal = function() {
-            const modal = document.getElementById('vault-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.switchVaultTab = function(tab) {
-            ['keys', 'orders', 'profile'].forEach(t => {
-                document.getElementById(`vpanel-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`vtab-${t}`);
-                btn.className = t === tab
-                    ? 'px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-electric-500 text-white whitespace-nowrap'
-                    : 'px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap';
-            });
-        };
-
-        function renderVaultDashboard() {
-            if (!customerProfile) return;
-            document.getElementById('vault-user-subtitle').textContent = `${customerProfile.email} · UID: ${customerProfile.uid.substring(0, 8)}`;
-            document.getElementById('vault-active-plan').textContent = customerProfile.activePlan || 'Sin plan activo';
-            document.getElementById('prof-name').value = customerProfile.fullName || '';
-            document.getElementById('prof-phone').value = customerProfile.phone || '';
-            document.getElementById('prof-neighborhood').value = customerProfile.neighborhood || '';
-            document.getElementById('prof-segment').value = customerProfile.segment || 'B2C Particular';
-
-            const keysList = document.getElementById('vault-keys-list');
-            const keys = customerProfile.vaultKeys || [];
-            keysList.innerHTML = keys.map(k => `
-                <div class="bg-vault-950 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <span class="font-mono text-xs text-emerald-400 font-bold">${k.vaultId}</span>
-                            <h5 class="font-display font-bold text-white text-base mt-0.5">${k.alias}</h5>
-                            <p class="text-xs text-slate-400">${k.type}</p>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">${k.status}</span>
-                    </div>
-                    <button onclick="openDispatchBox('${k.vaultId}', '${k.alias}')" class="w-full py-2.5 rounded-xl bg-electric-500/20 hover:bg-electric-500 border border-electric-500/40 text-electric-400 hover:text-white text-xs font-bold transition-all">
-                        ⚡ Solicitar Envío Urgente
-                    </button>
-                </div>
-            `).join('');
-            renderVaultOrders();
-        }
-
-        function renderVaultOrders() {
-            const list = document.getElementById('vault-orders-list');
-            if (!userOrders.length) {
-                list.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Aún no tienes pedidos registrados.</p>`;
-                return;
-            }
-            list.innerHTML = userOrders.map(o => `
-                <div class="bg-vault-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-4">
-                    <div>
-                        <p class="font-mono text-xs text-electric-400 font-bold">${o.orderId}</p>
-                        <p class="text-sm text-white font-medium mt-0.5">${(o.items || []).map(i => i.name).join(', ')}</p>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <p class="font-mono font-bold text-sm text-emerald-400">${formatEUR(o.total || 0)}</p>
-                        <p class="text-[11px] text-slate-400">${o.status || 'Confirmado'}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        window.toggleNewKeyForm = () => document.getElementById('new-key-form').classList.toggle('hidden');
-
-        document.getElementById('new-key-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const alias = document.getElementById('new-key-alias').value.trim();
-            const type = document.getElementById('new-key-type').value;
-            const newKey = {
-                vaultId: 'SL-' + Math.floor(1000 + Math.random() * 9000) + '-K',
-                alias,
-                type,
-                status: 'Escaneo Pendiente'
-            };
-            const updatedKeys = [...(customerProfile?.vaultKeys || []), newKey];
-            if (customerProfile) customerProfile.vaultKeys = updatedKeys;
-            if (firebaseReady && currentUser && !currentUser.isAnonymous) {
-                await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customers', currentUser.uid), { vaultKeys: updatedKeys }, { merge: true });
-            } else {
-                renderVaultDashboard();
-            }
-            enviarAGoogleSheets({
-                tipo: "llave",
-                key_vault_id: newKey.vaultId,
-                user_id: customerProfile?.uid || "INVITADO",
-                alias: newKey.alias,
-                tipo_llave: newKey.type,
-                perfil: "Pendiente escaneo",
-                codigo_corte: "Pendiente escaneo ZK",
-                tarjeta_propiedad: newKey.type.includes("Patentada") ? "Sí" : "No",
-                estado_custodia: newKey.status
-            }).catch(err => console.warn("Sheets key webhook warning:", err));
-            e.target.reset();
-            document.getElementById('new-key-form').classList.add('hidden');
-            showToast(`Llave ${newKey.vaultId} añadida a tu bóveda`, 'success');
-        });
-
-        window.openDispatchBox = function(vaultId, alias) {
-            selectedKeyForDispatch = { vaultId, alias };
-            document.getElementById('dispatch-key-label').textContent = `${alias} (${vaultId})`;
-            document.getElementById('dispatch-pin-result').classList.add('hidden');
-            document.getElementById('dispatch-box').classList.remove('hidden');
-        };
-
-        window.closeDispatchBox = () => document.getElementById('dispatch-box').classList.add('hidden');
-
-        document.getElementById('dispatch-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const neutralPoint = document.getElementById('dispatch-point').value.trim();
-            const pin = String(Math.floor(1000 + Math.random() * 9000));
-            document.getElementById('dispatch-pin-code').textContent = pin;
-            document.getElementById('dispatch-pin-result').classList.remove('hidden');
-
-            if (firebaseReady && currentUser && !currentUser.isAnonymous) {
-                await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'dispatch_requests'), {
-                    vaultId: selectedKeyForDispatch.vaultId,
-                    neutralPoint,
-                    pin2FA: pin,
-                    status: 'Fresando en taller',
-                    createdAt: new Date().toISOString()
-                });
-            }
-            enviarAGoogleSheets({
-                tipo: "pedido",
-                user_id: customerProfile?.uid || "INVITADO",
-                cliente: customerProfile ? `${customerProfile.fullName} (${customerProfile.email})` : "Cliente Bóveda",
-                servicio: `Envío Urgente Llave ${selectedKeyForDispatch.alias} (${selectedKeyForDispatch.vaultId})`,
-                punto_neutral: neutralPoint,
-                logistica: "Mensajería Urgente",
-                pin_2fa: pin,
-                total_con_iva: 24.90,
-                metodo_pago: "Pendiente",
-                estado: "En curso"
-            }).catch(err => console.warn("Sheets dispatch webhook warning:", err));
-            showToast(`PIN 2FA ${pin} generado para Punto Neutral`, 'success');
-        });
-
-        // Guardar Perfil CRM
-        document.getElementById('crm-profile-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const updates = {
-                fullName: document.getElementById('prof-name').value.trim(),
-                phone: document.getElementById('prof-phone').value.trim(),
-                neighborhood: document.getElementById('prof-neighborhood').value.trim(),
-                segment: document.getElementById('prof-segment').value
-            };
-            if (customerProfile) Object.assign(customerProfile, updates);
-            if (firebaseReady && currentUser && !currentUser.isAnonymous) {
-                await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customers', currentUser.uid), updates, { merge: true });
-            }
-            updateHeaderAuthUI();
-            showToast('Perfil CRM actualizado correctamente', 'success');
-        });
-
-        // -----------------------------------------------------------------
-        // 6. FORMULARIO DE CONTACTO (GOOGLE SHEETS CRM + NETLIFY + FIRESTORE)
-        // -----------------------------------------------------------------
-        document.getElementById('contact-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const form = e.target;
-            const submitBtn = document.getElementById('contact-submit-btn');
-            const originalBtnText = submitBtn.textContent;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Enviando...';
-
-            const fd = new FormData(form);
-            const lead = {
-                name: (fd.get('name') || '').toString().trim(),
-                email: (fd.get('email') || '').toString().trim(),
-                phone: (fd.get('phone') || '').toString().trim(),
-                profile: (fd.get('profile') || 'Particular').toString().trim(),
-                message: (fd.get('message') || '').toString().trim(),
-                createdAt: new Date().toISOString()
-            };
-
-            try {
-                // 1. Enviar al Webhook de Google Sheets (pestaña Leads_Contacto + email desde Apps Script)
-                await enviarAGoogleSheets({
-                    tipo: "lead",
-                    nombre: lead.name,
-                    empresa: lead.profile,
-                    email: lead.email,
-                    telefono: lead.phone,
-                    segmento: lead.profile,
-                    canal: "Web Contacto",
-                    responsable: "info@securllave.com",
-                    mensaje: lead.message,
-                    notas: lead.message
-                });
-
-                // 2. Respaldo automático en Netlify Forms (si está desplegado en Netlify)
-                try {
-                    const netlifyBody = new URLSearchParams();
-                    netlifyBody.append('form-name', 'contacto');
-                    netlifyBody.append('name', lead.name);
-                    netlifyBody.append('email', lead.email);
-                    netlifyBody.append('phone', lead.phone);
-                    netlifyBody.append('profile', lead.profile);
-                    netlifyBody.append('message', lead.message);
-                    await fetch('/', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: netlifyBody.toString()
-                    });
-                } catch (netlifyErr) {
-                    console.warn("Netlify Forms backup warning:", netlifyErr);
-                }
-
-                // 3. Guardar también en Firestore si estuviera activo
-                if (firebaseReady && auth.currentUser) {
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'crm_leads'), lead);
-                }
-
-                form.reset();
-                showToast('Mensaje enviado correctamente. Te responderemos en menos de 24h.', 'success');
-            } catch (err) {
-                console.error("Contact submit error:", err);
-                showToast('No se pudo enviar el mensaje. Escríbenos a info@securllave.com o llámanos al 633 654 734.', 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalBtnText;
-            }
-        });
-
-        // -----------------------------------------------------------------
-        // 7. UI: MENÚ MÓVIL + CONTADORES ANIMADOS AL HACER SCROLL
-        // -----------------------------------------------------------------
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-        // Contadores animados con IntersectionObserver
-        let countersStarted = false;
-        const statsObserver = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting && !countersStarted) {
-                countersStarted = true;
-                document.querySelectorAll('.stat-counter').forEach(el => {
-                    const target = parseInt(el.dataset.target, 10);
-                    if (target === 0) { el.textContent = '0'; return; }
-                    let current = 0;
-                    const step = Math.max(1, Math.ceil(target / 35));
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) {
-                            el.textContent = target;
-                            clearInterval(timer);
-                        } else {
-                            el.textContent = current;
-                        }
-                    }, 30);
-                });
-            }
-        }, { threshold: 0.4 });
-        statsObserver.observe(document.getElementById('stats-section'));
-
-        // Inicializar carrito
-        renderCart();
-    </script>
+  <div class="dock" role="region" aria-label="Contacto rápido">
+    <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20un%20precio%20cerrado.%20Me%20he%20quedado%20fuera.">WhatsApp</a>
+    <a class="btn btn-call" href="tel:+34633654734">Llamar</a>
+  </div>
+  <script src="js/site.js"></script>
 </body>
 </html>
