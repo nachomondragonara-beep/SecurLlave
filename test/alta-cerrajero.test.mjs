@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
@@ -88,4 +89,17 @@ test("la página de alta no está en el menú principal ni en el sitemap", () =>
   assert.doesNotMatch(sitemap, /alta-cerrajero/);
   assert.match(redirects, /\/alta-cerrajero\s+\/alta-cerrajero\.html\s+200/);
   assert.match(privacy, /alta y gestión de cerrajeros colaboradores/);
+});
+
+test("publicar no rompe site.js al sustituir el número de WhatsApp", () => {
+  const result = spawnSync(process.execPath, ["scripts/publish.mjs"], {
+    cwd: new URL("..", import.meta.url),
+  });
+  assert.equal(result.status, 0, result.stderr && result.stderr.toString());
+  const check = spawnSync(process.execPath, ["--check", "dist/js/site.js"], {
+    cwd: new URL("..", import.meta.url),
+  });
+  assert.equal(check.status, 0, check.stderr && check.stderr.toString());
+  const published = readFileSync(new URL("../dist/js/site.js", import.meta.url), "utf8");
+  assert.match(published, /__WA_DIGITS__/);
 });
