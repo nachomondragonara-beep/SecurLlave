@@ -262,6 +262,24 @@ article[id] { scroll-margin-top: 80px; }
   backdrop-filter: blur(16px);
 }
 
+.wa-float {
+  position: fixed;
+  z-index: 55;
+  right: 14px;
+  bottom: calc(var(--dock) + 14px + var(--cookie-stack, 0px) + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--wa);
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.85);
+}
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float:hover { background: #0c7a5a; color: white; }
+
 /* Hero */
 
 .hero { padding: 28px 0 12px; }
@@ -546,6 +564,52 @@ h1 span { color: var(--blue-2); }
 .step-alert h3 { color: var(--amber); }
 .step-alert p { color: #f6e7c1; }
 .step-alert a { font-weight: 700; }
+
+.prep-block { margin-top: 28px; }
+.prep-block > h3 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.prep {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.prep li {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 10px;
+  align-items: start;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+.prep h3 { font-size: 1rem; }
+.prep p { margin-top: 4px; color: var(--muted); font-size: 0.92rem; }
+.prep-photos {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.prep-photos figure {
+  margin: 0;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+}
+.prep-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #f4efe4;
+}
+.prep-photos figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
 
 .plans {
   display: grid;
@@ -1071,4 +1135,11 @@ body.has-cookie-banner {
   .zone-grid { grid-template-columns: repeat(4, 1fr); }
   .plans { grid-template-columns: 1fr 1fr; }
   .section { padding: 80px 0; }
+  .wa-float {
+    right: 22px;
+    bottom: 22px;
+  }
+  .prep { grid-template-columns: repeat(5, 1fr); }
+  .prep li { grid-template-columns: 1fr; }
+  .prep-photos { grid-template-columns: 1fr 1fr; }
 }

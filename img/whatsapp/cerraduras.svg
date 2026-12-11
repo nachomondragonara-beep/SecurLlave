@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+  <rect width="1200" height="780" fill="#f4efe4"/>
+  <text x="60" y="72" fill="#10203a" font-family="Inter, sans-serif" font-size="40" font-weight="700">Foto de la cerradura</text>
+  <text x="60" y="112" fill="#3e516c" font-family="Inter, sans-serif" font-size="22">Esquema de SecurLlave. No es la foto de una marca.</text>
+
+  <g transform="translate(50,160)">
+    <rect width="250" height="280" rx="20" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="20" y="42" fill="#10203a" font-family="Inter, sans-serif" font-size="22" font-weight="700">Cilindro</text>
+    <g transform="translate(75,80)">
+      <rect x="20" y="0" width="60" height="140" rx="30" fill="#f7f1e4" stroke="#10203a" stroke-width="6"/>
+      <circle cx="50" cy="48" r="16" fill="none" stroke="#0b74ff" stroke-width="4"/>
+      <path d="M50 64 v28" stroke="#0b74ff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="20" y="250" fill="#3e516c" font-family="Inter, sans-serif" font-size="18">Ovalado, con el ojo.</text>
+  </g>
+
+  <g transform="translate(320,160)">
+    <rect width="250" height="280" rx="20" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="20" y="42" fill="#10203a" font-family="Inter, sans-serif" font-size="22" font-weight="700">Escudo</text>
+    <g transform="translate(75,78)">
+      <circle cx="50" cy="62" r="52" fill="none" stroke="#10203a" stroke-width="8"/>
+      <circle cx="50" cy="62" r="28" fill="none" stroke="#0b74ff" stroke-width="5"/>
+      <circle cx="50" cy="62" r="6" fill="#0b74ff"/>
+    </g>
+    <text x="20" y="250" fill="#3e516c" font-family="Inter, sans-serif" font-size="18">Rosca redonda delante.</text>
+  </g>
+
+  <g transform="translate(590,160)">
+    <rect width="250" height="280" rx="20" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="20" y="42" fill="#10203a" font-family="Inter, sans-serif" font-size="22" font-weight="700">Embutida</text>
+    <g transform="translate(70,78)">
+      <rect x="10" y="0" width="90" height="140" rx="8" fill="#e7edf5" stroke="#10203a" stroke-width="6"/>
+      <circle cx="55" cy="48" r="14" fill="none" stroke="#0b74ff" stroke-width="4"/>
+      <path d="M55 62 v22" stroke="#0b74ff" stroke-width="4"/>
+      <path d="M40 110 h30" stroke="#10203a" stroke-width="4"/>
+    </g>
+    <text x="20" y="250" fill="#3e516c" font-family="Inter, sans-serif" font-size="18">Placa sobre la hoja.</text>
+  </g>
+
+  <g transform="translate(860,160)">
+    <rect width="290" height="520" rx="20" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="20" y="42" fill="#0b74ff" font-family="Inter, sans-serif" font-size="22" font-weight="700">Desde aquí</text>
+    <g transform="translate(70,80)">
+      <rect x="20" y="20" width="120" height="250" rx="6" fill="none" stroke="#10203a" stroke-width="8"/>
+      <circle cx="104" cy="140" r="16" fill="none" stroke="#0e7a5a" stroke-width="4"/>
+      <path d="M150 250 L104 156" fill="none" stroke="#0e7a5a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M104 156 l18 8 l-4 16" fill="none" stroke="#0e7a5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="0" y="300" width="36" height="24" rx="4" fill="none" stroke="#0e7a5a" stroke-width="3"/>
+      <circle cx="18" cy="312" r="5" fill="none" stroke="#0e7a5a" stroke-width="2"/>
+    </g>
+    <text x="20" y="430" fill="#3e516c" font-family="Inter, sans-serif" font-size="18">De frente, a un palmo.</text>
+    <text x="20" y="458" fill="#3e516c" font-family="Inter, sans-serif" font-size="18">Que se vea la cerradura</text>
+    <text x="20" y="486" fill="#3e516c" font-family="Inter, sans-serif" font-size="18">entera, sin un dedo delante.</text>
+  </g>
+</svg>

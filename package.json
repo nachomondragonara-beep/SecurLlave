@@ -1,0 +1,17 @@
+{
+  "name": "securllave",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/whatsapp.test.mjs",
+    "simulate": "node test/simulate.mjs",
+    "render:whatsapp": "node scripts/render-whatsapp-images.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0",
+    "@netlify/functions": "^3.1.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

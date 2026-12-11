@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+  <rect width="1200" height="780" fill="#f4efe4"/>
+  <text x="60" y="72" fill="#10203a" font-family="Inter, sans-serif" font-size="40" font-weight="700">Compara tu puerta</text>
+  <text x="60" y="112" fill="#3e516c" font-family="Inter, sans-serif" font-size="22">Esquema de SecurLlave. No es la foto de una marca.</text>
+
+  <g transform="translate(50,160)">
+    <rect width="340" height="520" rx="24" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="28" y="48" fill="#0b74ff" font-family="Inter, sans-serif" font-size="28" font-weight="700">Normal</text>
+    <g transform="translate(78,90)">
+      <rect x="8" y="8" width="176" height="300" rx="6" fill="none" stroke="#10203a" stroke-width="8"/>
+      <rect x="28" y="28" width="136" height="260" rx="4" fill="#f7f1e4" stroke="#10203a" stroke-width="4"/>
+      <circle cx="96" cy="78" r="8" fill="none" stroke="#10203a" stroke-width="3"/>
+      <circle cx="132" cy="168" r="10" fill="none" stroke="#0b74ff" stroke-width="4"/>
+      <circle cx="132" cy="168" r="3" fill="#0b74ff"/>
+    </g>
+    <text x="28" y="470" fill="#3e516c" font-family="Inter, sans-serif" font-size="20">Marco fino y un cerrojo.</text>
+  </g>
+
+  <g transform="translate(430,160)">
+    <rect width="340" height="520" rx="24" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="28" y="48" fill="#0b74ff" font-family="Inter, sans-serif" font-size="28" font-weight="700">Blindada</text>
+    <g transform="translate(70,90)">
+      <rect x="0" y="0" width="200" height="320" rx="8" fill="none" stroke="#10203a" stroke-width="16"/>
+      <rect x="28" y="24" width="144" height="272" rx="4" fill="#e7edf5" stroke="#10203a" stroke-width="4"/>
+      <circle cx="138" cy="160" r="16" fill="none" stroke="#0b74ff" stroke-width="4"/>
+      <circle cx="138" cy="160" r="4" fill="#0b74ff"/>
+      <g fill="#0e7a5a">
+        <circle cx="186" cy="90" r="7"/>
+        <circle cx="186" cy="140" r="7"/>
+        <circle cx="186" cy="190" r="7"/>
+        <circle cx="186" cy="240" r="7"/>
+      </g>
+    </g>
+    <text x="28" y="470" fill="#3e516c" font-family="Inter, sans-serif" font-size="20">Marco de acero y bulones</text>
+    <text x="28" y="498" fill="#3e516c" font-family="Inter, sans-serif" font-size="20">en el canto.</text>
+  </g>
+
+  <g transform="translate(810,160)">
+    <rect width="340" height="520" rx="24" fill="#fffdf8" stroke="#d5cdb8"/>
+    <text x="28" y="48" fill="#0b74ff" font-family="Inter, sans-serif" font-size="28" font-weight="700">Acorazada</text>
+    <g transform="translate(62,90)">
+      <rect x="0" y="0" width="216" height="330" rx="10" fill="none" stroke="#10203a" stroke-width="10"/>
+      <rect x="16" y="16" width="184" height="298" rx="8" fill="none" stroke="#10203a" stroke-width="14"/>
+      <rect x="40" y="40" width="136" height="250" rx="4" fill="#d9e2ef" stroke="#10203a" stroke-width="4"/>
+      <circle cx="108" cy="150" r="28" fill="none" stroke="#0b74ff" stroke-width="6"/>
+      <circle cx="108" cy="150" r="10" fill="none" stroke="#0b74ff" stroke-width="3"/>
+      <path d="M108 128 v-16 M108 172 v16 M86 150 h-16 M130 150 h16" stroke="#0b74ff" stroke-width="3"/>
+    </g>
+    <text x="28" y="470" fill="#3e516c" font-family="Inter, sans-serif" font-size="20">Marco doble y escudo</text>
+    <text x="28" y="498" fill="#3e516c" font-family="Inter, sans-serif" font-size="20">alrededor de la cerradura.</text>
+  </g>
+</svg>

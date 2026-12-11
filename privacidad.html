@@ -60,7 +60,7 @@
       <h2 id="ambito">2. A quién se dirige y de dónde salen los datos</h2>
       <p>Esta política cubre a quien escribe por el formulario, por WhatsApp o por teléfono; a quien contrata una apertura o la custodia de una copia de llave; y a quien solicita unirse a la red de cerrajeros.</p>
       <p>La mayor parte de los datos los facilita la propia persona (artículo 13 del RGPD): nombre, teléfono, correo, zona, el mensaje y, si pide una apertura, el tipo de puerta, si es un portazo o una llave echada, la dirección y la franja.</p>
-      <p>Hay datos que pueden no venir de la persona, y entonces informa el artículo 14 del RGPD. Si la puerta no coincide con lo descrito, el cerrajero envía a SecurLlave una fotografía, el motivo y el precio de tarifa de ese caso, antes de tocar la cerradura. La fotografía es de la puerta o la cerradura para justificar el precio nuevo. La persona queda informada de esa posibilidad en los <a href="terminos.html#puerta-distinta">términos</a>, antes de aceptar el servicio. No se piden fotografías del cliente.</p>
+      <p>Hay datos que pueden no venir de la persona, y entonces informa el artículo 14 del RGPD. Si la puerta no coincide con lo descrito, el cerrajero envía a SecurLlave una fotografía, el motivo y el precio de tarifa de ese caso, antes de tocar la cerradura. La fotografía es de la puerta o la cerradura para justificar el precio nuevo. La persona queda informada de esa posibilidad en los <a href="terminos.html#puerta-distinta">términos</a>, antes de aceptar el servicio. No se piden fotografías de la persona. Por WhatsApp sí se pide una foto de la puerta y otra de la cerradura, para aplicar la tarifa publicada.</p>
       <p>Queda por confirmar si las llamadas se graban. Esta política no afirma que se graben. Si se graban, se avisará al empezar la llamada y se indicará la base y el plazo.</p>
 
       <h2 id="datos">3. Qué datos se tratan</h2>
@@ -70,6 +70,8 @@
       <p>Nombre, teléfono, correo, zona, plan (básico, familiar o «aún no lo sé»), número de llaves si lo indica, y notas. También queda constancia de la información básica leída y de la aceptación de los términos para el caso de que SecurLlave confirme el alta. El formulario pide la zona, no la dirección de la vivienda.</p>
       <h3>Formulario de cerrajero (<code>cerrajero</code>)</h3>
       <p>Nombre y apellidos, teléfono, correo, taller o nombre comercial si lo indica, zona principal, forma de trabajar y el texto libre. No se adjunta en este formulario el alta fiscal, el seguro, el certificado de antecedentes ni el documento de identidad: se piden en un paso posterior, antes de activar la colaboración.</p>
+      <h3>Asistente de WhatsApp</h3>
+      <p>Si escribe al número de SecurLlave, el asistente hace cinco preguntas, en este orden: la zona, qué ha pasado, cómo es la puerta (con una foto), la foto de la cerradura, y cuándo contactar junto con el nombre. Se guarda el número de WhatsApp, el nombre del perfil si WhatsApp lo envía, las respuestas, el identificador de cada foto (la imagen sigue en los servidores de Meta), el precio calculado con la tarifa pública y la hora de Madrid, y en qué pregunta va la conversación. Ese estado se guarda en Netlify Blobs, en la región de Fráncfort, solo para poder seguir el chat. Si escribe «persona» o «humano», el asistente se detiene. La primera información sobre este tratamiento va en el primer mensaje del asistente, y esta página es el detalle.</p>
       <h3>Apertura</h3>
       <p>Los datos necesarios para dar el precio y coordinar el aviso: identidad y contacto, dirección del servicio, tipo de puerta, si está cerrada de golpe o con la llave echada, franja, precio aceptado, nombre del cerrajero que acude y, si la puerta no coincide, la fotografía, el motivo y el precio nuevo. También los datos de la factura y del pago.</p>
       <h3>Custodia de la copia</h3>
@@ -94,7 +96,7 @@
               <td>Consentimiento, artículo 6.1.a) del RGPD, mediante la casilla, que no viene marcada. Puede retirarlo, sin que eso afecte a lo ya tratado. Si no marca la casilla, el formulario no se envía. Puede usar el teléfono o el correo.</td>
             </tr>
             <tr>
-              <td>Dar un precio, preparar la apertura o gestionar la solicitud de alta de custodia, y ejecutar esos contratos.</td>
+              <td>Dar un precio, también por el asistente de WhatsApp, preparar la apertura o gestionar la solicitud de alta de custodia, y ejecutar esos contratos.</td>
               <td>Medidas precontractuales o ejecución del contrato, artículo 6.1.b). La casilla de esos formularios acredita que ha leído la información; la base no es el consentimiento, porque el dato es necesario para atender lo que pide.</td>
             </tr>
             <tr>
@@ -146,17 +148,17 @@
       <p>Queda por confirmar la elaboración del registro de actividades del tratamiento del artículo 30 del RGPD y del análisis de riesgos del artículo 32. La excepción del artículo 30.5 (organizaciones de menos de 250 empleados) no encaja con un tratamiento que no es ocasional. La custodia, por lo que permite inferir una copia de llave, debe valorarse con un nivel de cuidado alto. No se afirma que ese registro ya exista.</p>
 
       <h2 id="automatizadas">6. Decisiones automatizadas</h2>
-      <p>El precio de una apertura es la tarifa publicada para el tipo de puerta y la franja en que se pide. No es un precio personalizado según un perfil. Quien escribe puede pedir que le atienda una persona, como indica la web.</p>
-      <p>Queda por confirmar si el asistente del primer contacto es una persona, un sistema automatizado o ambos. Si fuera un sistema y llegara a decidir solo, con efectos jurídicos, habría que informar de la lógica y las consecuencias según el artículo 22 del RGPD y el artículo 13.2.f). Con la información publicada, aplicar la tarifa a las respuestas del cliente y poder pasar a una persona no se presenta aquí como una decisión automatizada de ese artículo. El abogado debe confirmarlo.</p>
+      <p>El precio de una apertura es la tarifa publicada para el tipo de puerta y la franja en que se pide, con la hora de Madrid. No es un precio personalizado según un perfil. El asistente de WhatsApp aplica esa tarifa a las respuestas. Si la puerta es «no lo sé», o la llave está rota, perdida o la cerradura girada, no da una cifra: lo confirma una persona con las fotos. Quien escribe «persona» o «humano» pasa a una persona y el asistente se detiene.</p>
+      <p>Queda por confirmar con el abogado si aplicar la tarifa publicada, con la posibilidad de pasar a una persona, es una decisión automatizada del artículo 22 del RGPD y del artículo 13.2.f). Aquí no se presenta como tal: no hay un perfil, la lógica es la tabla de precios de la web y una persona puede tomar el chat en cualquier momento.</p>
 
       <h2 id="destinatarios">7. Destinatarios</h2>
       <p>No se venden los datos ni se ceden a una centralita de publicidad. Los reciben:</p>
       <ul>
         <li><strong>El cerrajero asignado</strong>, solo con lo necesario para el aviso: dirección, tipo de puerta, si es portazo o llave echada, teléfono de contacto, precio ya aceptado y el nombre con el que se ha identificado ante el cliente. No puede usarlos para ofrecer un servicio al margen de SecurLlave ni pactar otro precio en la puerta. Si la puerta no coincide, devuelve la fotografía, el motivo y el precio de tarifa.</li>
         <li><strong>Quien hace la entrega de la copia</strong>, solo con el punto neutral, el sobre precintado y la validación del PIN. No recibe la dirección de la vivienda unida a la copia.</li>
-        <li><strong>Netlify, Inc.</strong>, que aloja la web y recibe los formularios (Netlify Forms) de contacto, custodia y cerrajero.</li>
-        <li><strong>Google</strong>, porque cada envío de esos formularios se reenvía, con el mismo contenido, a un webhook de Google Apps Script que escribe en una hoja de cálculo. Los campos que viajan son el tipo de aviso (<code>lead</code>), nombre, un texto de segmento, correo, teléfono, canal, el mensaje y las notas con el resto de campos del formulario. Si usted acepta las tipografías, Google también recibe la petición de las fuentes.</li>
-        <li><strong>WhatsApp (Meta)</strong>, solo si usted escribe por ese canal. Al pulsar el enlace sale de este sitio y se aplican las condiciones de WhatsApp además de esta política, respecto de lo que SecurLlave lee para atenderle.</li>
+        <li><strong>Netlify, Inc.</strong>, que aloja la web, recibe los formularios (Netlify Forms) de contacto, custodia y cerrajero, y guarda el estado de la conversación de WhatsApp en Netlify Blobs.</li>
+        <li><strong>Google</strong>, porque cada envío de esos formularios se reenvía, con el mismo contenido, a un webhook de Google Apps Script que escribe en una hoja de cálculo. Los campos que viajan son el tipo de aviso (<code>lead</code>), nombre, un texto de segmento, correo, teléfono, canal, el mensaje y las notas con el resto de campos del formulario. El resumen del asistente de WhatsApp usa el mismo webhook y los mismos campos, y en las notas van las respuestas, los identificadores de las fotos, el precio y el número de WhatsApp. Si usted acepta las tipografías, Google también recibe la petición de las fuentes.</li>
+        <li><strong>WhatsApp (Meta)</strong>, si usted escribe por ese canal o pulsa un enlace de la web. El chat, las fotos y el número se tratan en la plataforma de WhatsApp. Se aplican también las condiciones de WhatsApp. El número de quien opera SecurLlave puede recibir una copia del resumen por el mismo canal.</li>
         <li>Administraciones, jueces y fuerzas de seguridad cuando una norma obligue a comunicar el dato.</li>
       </ul>
       <p>Queda por confirmar si la entrega de la copia la hace un cerrajero de la red o un mensajero externo. Si es una empresa externa, hay que identificarla aquí.</p>
@@ -174,7 +176,8 @@
       <ul>
         <li>Facturas y datos contables del servicio: el tiempo necesario para las obligaciones mercantiles y tributarias. Como criterio, seis años desde el último asiento, conforme al artículo 30 del Código de Comercio, sin perjuicio de la prescripción tributaria de cuatro años del artículo 66 de la Ley General Tributaria y de un plazo mayor si hay una comprobación o una reclamación abierta.</li>
         <li>Datos necesarios para atender una reclamación del contrato: hasta la prescripción de la acción. El plazo general de las acciones personales es de cinco años, artículo 1964 del Código Civil, salvo un plazo específico más largo o más corto.</li>
-        <li>Fotografías de la puerta usadas para un cambio de precio: el mismo tiempo que el cobro al que justifican y las reclamaciones de ese servicio. No se publican.</li>
+        <li>Fotografías de la puerta usadas para un cambio de precio, y las que se envían por WhatsApp para dar el precio: el mismo tiempo que el cobro al que justifican y las reclamaciones de ese servicio. No se publican. En el chat solo se guarda el identificador que asigna WhatsApp, no una copia pública.</li>
+        <li>Estado de la conversación del asistente (en qué pregunta va y las respuestas): mientras el chat sigue abierto y, si no llega a contrato, el mismo plazo propuesto de un año para las consultas. La hoja de cálculo que recibe el resumen sigue el plazo de esa consulta o, si hay servicio, el del contrato.</li>
         <li>Elección de cookies en el navegador: 12 meses, en el propio navegador. SecurLlave no la guarda en un servidor.</li>
       </ul>
       <p>Queda por confirmar el plazo interno propuesto de un año desde la última comunicación para las consultas que no llegan a contrato, y el mismo plazo para las solicitudes de cerrajeros que no se activan. Pasado ese plazo, se suprimirían o se bloquearían, salvo que una reclamación obligue a conservarlos.</p>
@@ -182,7 +185,7 @@
       <p>Cuando el plazo acaba, los datos se suprimen o se bloquean si aún pueden exigirse responsabilidades, como permite el artículo 32 de la LOPDGDD.</p>
 
       <h2 id="encargados">10. Encargados</h2>
-      <p>Netlify trata el alojamiento y los formularios por cuenta del titular. Google trata la hoja de cálculo que recibe la copia del envío. Quien entrega la copia y el cerrajero pueden ser encargados o responsables, según la calificación pendiente del apartado de destinatarios.</p>
+      <p>Netlify trata el alojamiento, los formularios y el estado del asistente de WhatsApp por cuenta del titular. Google trata la hoja de cálculo que recibe la copia del envío, también la del resumen de WhatsApp. Meta trata el canal de WhatsApp. Quien entrega la copia y el cerrajero pueden ser encargados o responsables, según la calificación pendiente del apartado de destinatarios.</p>
       <p>Queda por confirmar la firma de los contratos del artículo 28 del RGPD con Netlify y con Google, y con quien resulte encargado. No se afirma que estén firmados.</p>
 
       <h2 id="derechos">11. Derechos y reclamación ante la AEPD</h2>
@@ -231,9 +234,12 @@
     </div>
   </footer>
   <div class="dock" role="region" aria-label="Contacto rápido">
-    <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20un%20precio%20cerrado.%20Me%20he%20quedado%20fuera.">WhatsApp</a>
+    <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20privacidad-barra)">WhatsApp</a>
     <a class="btn btn-call" href="tel:+34633654734">Llamar</a>
   </div>
+  <a class="wa-float" href="https://wa.me/34633654734?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20flotante-privacidad)" aria-label="WhatsApp: me he quedado fuera de casa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </a>
   <script src="js/cookies.js"></script>
   <script src="js/site.js"></script>
 </body>
