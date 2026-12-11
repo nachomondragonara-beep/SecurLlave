@@ -122,6 +122,10 @@
     var lines = [];
     fd.forEach(function (value, key) {
       if (skip[key]) return;
+      if (typeof File !== "undefined" && value instanceof File) {
+        if (value.name) lines.push(key + ": " + value.name);
+        return;
+      }
       var text = (value || "").toString().trim();
       if (text) lines.push(key + ": " + text);
     });
@@ -136,6 +140,7 @@
   }
 
   document.querySelectorAll("form[data-netlify]").forEach(function (form) {
+    if (form.hasAttribute("data-wizard")) return;
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var bot = form.querySelector('[name="bot-field"]');
