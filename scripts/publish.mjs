@@ -32,7 +32,7 @@ async function bake(dir) {
       continue;
     }
     // Estos archivos usan los tokens como nombres. Si se sustituyen, site.js deja de ser JavaScript válido.
-    if (entry.name === "precios-public.js" || entry.name === "site.js") continue;
+    if (entry.name === "precios-public.js" || entry.name === "site.js" || entry.name === "story.js") continue;
     if (!/\.(html|js|mjs)$/.test(entry.name)) continue;
     const text = await readFile(full, "utf8");
     if (!text.includes("__WA_") && !text.includes("__P_")) continue;

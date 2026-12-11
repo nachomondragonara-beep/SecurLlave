@@ -30,10 +30,13 @@
   });
 
   var prices = window.SECURLLAVE_PRECIOS || {};
+  function priceKey(name) {
+    return "__" + "P_" + name + "__";
+  }
   var keys = {
-    golpe: { dia: "__P_GOLPE_DIA__", otra: "__P_GOLPE_OTRA__" },
-    llave: { dia: "__P_LLAVE_DIA__", otra: "__P_LLAVE_OTRA__" },
-    acorazada: { dia: "__P_ACORAZADA_DIA__", otra: "__P_ACORAZADA_OTRA__" }
+    golpe: { dia: priceKey("GOLPE_DIA"), otra: priceKey("GOLPE_OTRA") },
+    llave: { dia: priceKey("LLAVE_DIA"), otra: priceKey("LLAVE_OTRA") },
+    acorazada: { dia: priceKey("ACORAZADA_DIA"), otra: priceKey("ACORAZADA_OTRA") }
   };
   var explorer = document.querySelector("[data-explorer]");
   if (explorer) {
@@ -44,7 +47,8 @@
 
     function amount(name) {
       var raw = prices[name];
-      var n = Number(String(raw == null ? "" : raw).replace(",", "."));
+      if (raw == null || String(raw).trim() === "") return null;
+      var n = Number(String(raw).replace(",", "."));
       return Number.isFinite(n) ? n : null;
     }
 

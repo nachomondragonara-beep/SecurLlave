@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { applyPricePlaceholders } from "../lib/precios.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), "utf8");
@@ -25,7 +26,11 @@ test("la portada explica con escenas y no inventa sellos ni precios", () => {
   assert.equal(/certificado|homologado/i.test(index), false);
   assert.equal(/certificado|homologado/i.test(cerrajeros), false);
   assert.match(story, /SECURLLAVE_PRECIOS/);
-  assert.match(story, /__P_GOLPE_DIA__/);
+  assert.match(story, /priceKey\("GOLPE_DIA"\)/);
   assert.equal(story.includes("105"), false);
+  assert.match(read("scripts/publish.mjs"), /story\.js/);
+  const baked = applyPricePlaceholders(story);
+  assert.match(baked, /priceKey\("GOLPE_DIA"\)/);
+  assert.equal(baked.includes('"105"'), false);
   assert.match(read("docs/MEDIA_SLOTS.md"), /media\/hero-loop\.mp4/);
 });
