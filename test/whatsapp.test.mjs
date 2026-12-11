@@ -77,24 +77,31 @@ test("tarifa de Madrid: día, noche, fin de semana, festivo y verano", () => {
   const day = new Date("2026-12-15T09:00:00.000Z");
   assert.equal(madridParts(day).hour, 10);
   assert.equal(madridParts(day).weekday, "Tue");
-  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: day, zoneId: "hortaleza" }).amount, 89);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: day, zoneId: "hortaleza" }).amount, 105);
 
   const night = new Date("2026-12-15T21:30:00.000Z");
   assert.equal(madridParts(night).hour, 22);
-  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: night, zoneId: "hortaleza" }).amount, 129);
-  assert.equal(quoteCase({ incidentId: "llave", doorId: "normal", at: night, zoneId: "hortaleza" }).amount, 169);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: night, zoneId: "hortaleza" }).amount, 165);
+  assert.equal(quoteCase({ incidentId: "llave", doorId: "normal", at: night, zoneId: "hortaleza" }).amount, 225);
 
   const early = new Date("2026-12-15T06:30:00.000Z");
   assert.equal(madridParts(early).hour, 7);
-  assert.equal(priceBand(early, "hortaleza").kind, "night");
+  assert.equal(priceBand(early, "hortaleza").kind, "other");
+
+  const stillDay = new Date("2026-12-15T18:00:00.000Z");
+  const nightStart = new Date("2026-12-15T19:00:00.000Z");
+  assert.equal(madridParts(stillDay).hour, 19);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: stillDay, zoneId: "hortaleza" }).amount, 105);
+  assert.equal(madridParts(nightStart).hour, 20);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: nightStart, zoneId: "hortaleza" }).amount, 165);
 
   const saturday = new Date("2026-12-12T10:00:00.000Z");
-  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: saturday, zoneId: "hortaleza" }).amount, 139);
-  assert.equal(quoteCase({ incidentId: "llave", doorId: "normal", at: saturday, zoneId: "hortaleza" }).amount, 169);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: saturday, zoneId: "hortaleza" }).amount, 165);
+  assert.equal(quoteCase({ incidentId: "llave", doorId: "normal", at: saturday, zoneId: "hortaleza" }).amount, 225);
 
   const newYear = new Date("2026-01-01T10:00:00.000Z");
   assert.equal(priceBand(newYear, "hortaleza").holiday, true);
-  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: newYear, zoneId: "hortaleza" }).amount, 139);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: newYear, zoneId: "hortaleza" }).amount, 165);
 
   const maundy = new Date("2026-04-02T08:00:00.000Z");
   assert.equal(priceBand(maundy, "alcobendas").holiday, true);
@@ -104,7 +111,7 @@ test("tarifa de Madrid: día, noche, fin de semana, festivo y verano", () => {
   const sanIsidro = new Date("2026-05-15T08:00:00.000Z");
   assert.equal(priceBand(sanIsidro, "sanchinarro").holiday, true);
   assert.equal(priceBand(sanIsidro, "alcobendas").holiday, false);
-  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: sanIsidro, zoneId: "alcobendas" }).amount, 89);
+  assert.equal(quoteCase({ incidentId: "portazo", doorId: "normal", at: sanIsidro, zoneId: "alcobendas" }).amount, 105);
 
   const almudena = new Date("2026-11-09T10:00:00.000Z");
   assert.equal(priceBand(almudena, "pilar").holiday, true);
@@ -118,11 +125,11 @@ test("tarifa de Madrid: día, noche, fin de semana, festivo y verano", () => {
   assert.equal(madridParts(summerDay).hour, 8);
   assert.equal(priceBand(summerDay, "hortaleza").kind, "day");
   assert.equal(madridParts(summerNight).hour, 7);
-  assert.equal(priceBand(summerNight, "hortaleza").kind, "night");
+  assert.equal(priceBand(summerNight, "hortaleza").kind, "other");
 
   const armoured = quoteCase({ incidentId: "portazo", doorId: "acorazada", at: day, zoneId: "hortaleza" });
-  assert.equal(armoured.amount, 159);
-  assert.equal(quoteCase({ incidentId: "llave", doorId: "blindada", at: night, zoneId: "hortaleza" }).amount, 199);
+  assert.equal(armoured.amount, 249);
+  assert.equal(quoteCase({ incidentId: "llave", doorId: "blindada", at: night, zoneId: "hortaleza" }).amount, 325);
   assert.equal(quoteCase({ incidentId: "portazo", doorId: "nose", at: day, zoneId: "hortaleza" }).needsHuman, true);
   assert.equal(quoteCase({ incidentId: "rota", doorId: "normal", at: day, zoneId: "hortaleza" }).needsHuman, true);
   assert.equal(quoteCase({ incidentId: "rota", doorId: "normal", at: day, zoneId: "hortaleza" }).amount, null);
@@ -158,9 +165,9 @@ test("simulación del webhook con fotos, precio y pausa", async () => {
   assert.ok(images.every((link) => link.startsWith("https://preview.securllave.com/")));
 
   const summary = textBodies(s.fetchImpl).find((body) => body.includes("Resumen para Ana"));
-  assert.ok(summary.includes("89 €, IVA incluido"));
+  assert.ok(summary.includes("105 €, IVA incluido"));
   assert.ok(summary.includes("El precio solo cambia si la puerta no coincide con las fotos"));
-  assert.ok(summary.includes("35 €"));
+  assert.ok(summary.includes("45 €, IVA incluido"));
   assert.ok(summary.includes("https://securllave.com/terminos"));
   assert.ok(summary.includes("https://securllave.com/privacidad"));
   assert.ok(summary.includes("lugar seguro"));
@@ -174,7 +181,7 @@ test("simulación del webhook con fotos, precio y pausa", async () => {
   assert.equal(sheet.tipo, "lead");
   assert.equal(sheet.nombre, "Ana");
   assert.equal(sheet.telefono, `+${FROM}`);
-  assert.equal(sheet.precio, "89 €");
+  assert.equal(sheet.precio, "105 €");
   assert.equal(sheet.media_puerta, "media-puerta-1");
   assert.equal(sheet.media_cerradura, "media-cerradura-9");
   assert.equal(sheet.wa_id, FROM);
@@ -219,10 +226,11 @@ test("fuera de zona, sin precio, y no puedo en la cerradura", async () => {
   ];
   for (const payload of path) assert.equal((await skip.post(payload, { now })).status, 200);
   const summary = textBodies(skip.fetchImpl).find((body) => body.startsWith("Resumen para Luis"));
-  assert.match(summary, /199 €, IVA incluido/);
+  assert.match(summary, /325 €, IVA incluido/);
+  assert.match(summary, /IVA incluido/);
   assert.match(summary, /no ha podido enviarla/);
   assert.equal(skip.store.snapshot(`chat:${FROM}`).answers.lockMediaId, null);
-  assert.equal(skip.store.snapshot(`chat:${FROM}`).quote.kind, "night");
+  assert.equal(skip.store.snapshot(`chat:${FROM}`).quote.kind, "other");
 });
 
 test("no lo sé, llave rota y cerradura girada no dan cifra", async () => {
@@ -308,7 +316,10 @@ test("custodia y cerrajero no entran en las cinco preguntas", async () => {
 
   const locksmith = session();
   await locksmith.post(envelope([textMessage("k1", "Hola, soy cerrajero y quiero información de la red. (origen: cerrajeros-cabecera)")]));
-  assert.match(textBodies(locksmith.fetchImpl).join("\n"), /20 %/);
+  const locksmithText = textBodies(locksmith.fetchImpl).join("\n");
+  assert.match(locksmithText, /tarifa íntegra/);
+  assert.match(locksmithText, /sin comisiones/);
+  assert.equal(locksmithText.includes("20 %"), false);
   assert.equal(locksmith.fetchImpl.sheets()[0].json.segmento, "Cerrajero WhatsApp");
 });
 
@@ -383,8 +394,23 @@ test("el número público sale de una sola línea y se puede sustituir", async (
   assert.match(distIndex, /wa\.me\/34600111222/);
   assert.match(distIndex, /600 111 222/);
   assert.equal(distIndex.includes("__WA_"), false);
+  assert.equal(distIndex.includes("__P_"), false);
+  assert.match(distIndex, /105 €/);
+  assert.equal(distIndex.includes("89 €"), false);
+  assert.equal(distIndex.includes("35 €"), false);
   const distNumber = readFileSync(new URL("../dist/js/whatsapp-number.js", import.meta.url), "utf8");
   assert.match(distNumber, /34600111222/);
+  const docs = readFileSync(new URL("docs/WHATSAPP_SETUP.md", root), "utf8");
+  assert.match(docs, /105 €/);
+  assert.match(docs, /45 €/);
+  assert.match(docs, /8:00–20:00/);
+  assert.equal(docs.includes("89 €"), false);
+  for (const file of files) {
+    const page = readFileSync(new URL(file, root), "utf8");
+    for (const oldPrice of ["89 €", "129 €", "139 €", "159 €", "169 €", "35 €"]) {
+      assert.equal(page.includes(oldPrice), false, `${file} aún tiene ${oldPrice}`);
+    }
+  }
 });
 
 test("la hoja usa el mismo webhook que los formularios", () => {

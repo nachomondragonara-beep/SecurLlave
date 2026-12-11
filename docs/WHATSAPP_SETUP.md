@@ -12,13 +12,13 @@ Si falta alguna clave, la web sigue igual y la función responde que aún no est
 
 El precio lo calcula así, con IVA incluido, igual que la tabla de la web:
 
-| Caso | Día laborable, 8:00–22:00 | Noche, 22:00–8:00 | Fin de semana y festivo |
-| --- | --- | --- | --- |
-| Portazo, puerta normal | 89 € | 129 € | 139 € |
-| Llave echada, puerta normal | 129 € | 169 € | 169 € |
-| Puerta blindada o acorazada | 159 € | 199 € | 199 € |
+| Caso | Día laborable, lunes a viernes 8:00–20:00 | Noche, fin de semana o festivo |
+| --- | --- | --- |
+| Puerta cerrada de golpe | 105 € | 165 € |
+| Puerta cerrada con llave | 199 € | 225 € |
+| Puerta acorazada | 249 € | 325 € |
 
-Si dice «no lo sé» en la puerta, o la llave está rota, perdida o la cerradura girada, no da una cifra: el resumen dice que una persona confirma el precio con las fotos. El desplazamiento si cancelan con el cerrajero ya en la puerta sigue siendo 35 €, y solo se menciona, no se cobra en el chat.
+La noche es de 20:00 a 8:00 y vale lo mismo que el fin de semana y el festivo. Una puerta blindada usa la tarifa de la acorazada. Si dice «no lo sé», o la llave está rota, perdida o la cerradura girada, no da una cifra: una persona confirma el precio con las fotos. La salida fallida, si no se puede hacer el trabajo o si cancelan con el cerrajero ya de camino, son 45 €, IVA incluido, y solo se menciona.
 
 ## El número que ve la web
 
