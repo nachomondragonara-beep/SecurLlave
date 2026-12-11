@@ -23,9 +23,6 @@
   <meta name="twitter:description" content="Red de cerrajeros verificados en Madrid Norte. Precio cerrado con IVA antes de que salga nadie.">
   <meta name="twitter:image" content="https://securllave.com/assets/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">
   {
@@ -521,7 +518,7 @@
             </div>
           </article>
         </div>
-        <p class="fine">Esta regla está en los <a href="terminos.html">términos y condiciones</a>, que aceptas antes de pagar. El texto legal sigue en borrador, pendiente de revisión.</p>
+        <p class="fine">Esta regla está en los <a href="terminos.html">términos y condiciones</a>, que aceptas antes de pagar.</p>
       </div>
     </section>
 
@@ -631,7 +628,16 @@
                 </label>
               </div>
               <label class="field"><span>Mensaje</span><textarea name="message" required maxlength="2000" placeholder="Cuéntanos qué necesitas"></textarea></label>
-              <label class="checkline"><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído el <a href="privacidad.html">borrador de privacidad</a> y acepto que uséis estos datos para responder.</span></label>
+              <div class="privacy-layer">
+                <p><strong>Información básica sobre protección de datos</strong></p>
+                <p><strong>Responsable:</strong> Ignacio Mondragón Ara (SecurLlave). <a href="mailto:info@securllave.com">info@securllave.com</a>.</p>
+                <p><strong>Finalidad:</strong> responder a esta consulta. Si pide un servicio, preparar el contrato.</p>
+                <p><strong>Legitimación:</strong> consentimiento para la consulta. Si es un paso para contratar, medidas precontractuales.</p>
+                <p><strong>Destinatarios:</strong> Netlify, que recibe el formulario, y Google, que recibe una copia en una hoja de cálculo. No se ceden para publicidad.</p>
+                <p><strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, y reclamación ante la AEPD. Puede retirar el consentimiento.</p>
+                <p>El detalle está en la <a href="privacidad.html">política de privacidad</a>. Si la consulta pasa a ser un servicio, los <a href="terminos.html">términos</a> se aceptan antes de pagar.</p>
+              </div>
+              <label class="checkline"><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído esta información básica y consiento el tratamiento de mis datos para responder a esta consulta.</span></label>
               <button class="btn btn-call btn-block" type="submit">Enviar consulta</button>
               <p class="form-status" role="status"></p>
             </form>
@@ -673,7 +679,17 @@
               </div>
               <label class="field"><span>Cuántas llaves quieres guardar</span><input name="llaves" type="text" inputmode="numeric" maxlength="20" placeholder="Por ejemplo, 1"></label>
               <label class="field"><span>Notas</span><textarea name="message" maxlength="2000" placeholder="Horario en el que podemos verte, o cualquier duda"></textarea></label>
-              <label class="checkline"><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído el <a href="privacidad.html">borrador de privacidad</a> y acepto que uséis estos datos para gestionar el alta.</span></label>
+              <div class="privacy-layer">
+                <p><strong>Información básica sobre protección de datos</strong></p>
+                <p><strong>Responsable:</strong> Ignacio Mondragón Ara (SecurLlave). <a href="mailto:info@securllave.com">info@securllave.com</a>.</p>
+                <p><strong>Finalidad:</strong> gestionar la solicitud de alta de custodia o la lista de espera.</p>
+                <p><strong>Legitimación:</strong> medidas precontractuales. La casilla de datos confirma que ha leído esta información.</p>
+                <p><strong>Destinatarios:</strong> Netlify, que recibe el formulario, y Google, que recibe una copia en una hoja de cálculo. No se ceden para publicidad.</p>
+                <p><strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, y reclamación ante la AEPD.</p>
+                <p>El detalle está en la <a href="privacidad.html">política de privacidad</a>. Enviar el formulario es la solicitud, no el inicio del servicio. Si SecurLlave confirma el alta, se aplican los <a href="terminos.html">términos y condiciones</a>, con 14 días de desistimiento.</p>
+              </div>
+              <label class="checkline"><input type="checkbox" name="privacidad" value="leida" required><span>He leído la información básica sobre protección de datos.</span></label>
+              <label class="checkline"><input type="checkbox" name="terminos" value="aceptados" required><span>He leído y acepto los <a href="terminos.html">términos y condiciones</a>, incluida la información previa al contrato y el derecho de desistimiento de la custodia.</span></label>
               <button class="btn btn-call btn-block" type="submit">Solicitar alta</button>
               <p class="form-status" role="status"></p>
             </form>
@@ -719,8 +735,11 @@
       </div>
       <div>
         <ul class="footer-legal">
-          <li><a href="terminos.html">Términos (borrador)</a></li>
-          <li><a href="privacidad.html">Privacidad (borrador)</a></li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="terminos.html">Términos y condiciones</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
+          <li><a href="cookies.html">Política de cookies</a></li>
+          <li><button type="button" class="footer-cookie" data-cookie-settings>Configurar cookies</button></li>
           <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
           <li><a href="tel:+34633654734">633 654 734</a></li>
         </ul>
@@ -735,6 +754,7 @@
     <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20quiero%20un%20precio%20cerrado.%20Me%20he%20quedado%20fuera.">WhatsApp</a>
     <a class="btn btn-call" href="tel:+34633654734">Llamar</a>
   </div>
+  <script src="js/cookies.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

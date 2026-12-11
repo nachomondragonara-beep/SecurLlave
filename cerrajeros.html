@@ -21,9 +21,6 @@
   <meta name="twitter:description" content="Precio justo, cobro semanal, sin cuota ni exclusividad. Socios fundadores: 20 % durante 6 meses.">
   <meta name="twitter:image" content="https://securllave.com/assets/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -127,7 +124,7 @@
             <p>Los socios fundadores —las cinco primeras altas— tienen un 20 % de comisión durante 6 meses. Después, un 25 %. Sobre la base imponible y solo por trabajo hecho.</p>
           </article>
         </div>
-        <p class="fine">Orientación, pendiente del cierre con gestor: en un portazo de 89 € con IVA, la base es 73,55 €. Al 20 %, la comisión son 14,71 €. El encaje de la factura (quién emite cuál) se está revisando con abogado y gestor. No es asesoramiento fiscal.</p>
+        <p class="fine">Orientación, no asesoramiento fiscal: en un portazo de 89 € con IVA, la base es 73,55 €. Al 20 %, la comisión son 14,71 €. Quién emite cada factura entre SecurLlave y el cerrajero está marcado como pendiente en los <a href="terminos.html#factura">términos</a>.</p>
       </div>
     </section>
 
@@ -188,7 +185,7 @@
         <div>
           <p class="kicker">Alta</p>
           <h2>Cuéntanos cómo trabajas</h2>
-          <p class="section-lead">Antes de activar la colaboración pedimos alta fiscal, seguro de responsabilidad civil vigente, certificado de antecedentes e identificación. Este formulario no es un contrato: el acuerdo está pendiente de revisión legal.</p>
+          <p class="section-lead">Antes de activar la colaboración pedimos alta fiscal, seguro de responsabilidad civil vigente, certificado de antecedentes e identificación. Este formulario no es el contrato. Las condiciones publicadas están en los <a href="terminos.html#colaboradores">términos</a>. El contrato se documenta aparte, cuando las dos partes lo cierran.</p>
         </div>
         <article class="form-card" style="max-width:720px">
           <h3>Solicitud de cerrajero</h3>
@@ -228,8 +225,17 @@
               </label>
             </div>
             <label class="field"><span>Franjas, experiencia y lo que quieras preguntar</span><textarea name="message" required maxlength="2000" placeholder="Años en el oficio, si haces noche o festivos, y cualquier condición que te importe"></textarea></label>
+            <div class="privacy-layer">
+              <p><strong>Información básica sobre protección de datos</strong></p>
+              <p><strong>Responsable:</strong> Ignacio Mondragón Ara (SecurLlave). <a href="mailto:info@securllave.com">info@securllave.com</a>.</p>
+              <p><strong>Finalidad:</strong> valorar esta solicitud para la red. En este formulario no se envía el certificado de antecedentes ni la documentación: se piden en un paso posterior, como explica la <a href="privacidad.html">política de privacidad</a>.</p>
+              <p><strong>Legitimación:</strong> medidas precontractuales. La casilla confirma que ha leído esta información.</p>
+              <p><strong>Destinatarios:</strong> Netlify, que recibe el formulario, y Google, que recibe una copia en una hoja de cálculo. No se ceden para publicidad.</p>
+              <p><strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, y reclamación ante la AEPD.</p>
+            </div>
             <label class="checkline"><input type="checkbox" name="documentacion" value="entendido" required><span>Entiendo que, antes de activar la colaboración, pedís alta fiscal, seguro de responsabilidad civil vigente, antecedentes e identificación.</span></label>
-            <label class="checkline"><input type="checkbox" name="privacidad" value="aceptada" required><span>He leído el <a href="privacidad.html">borrador de privacidad</a> y acepto que uséis estos datos para valorar el alta.</span></label>
+            <label class="checkline"><input type="checkbox" name="privacidad" value="leida" required><span>He leído la información básica sobre protección de datos.</span></label>
+            <label class="checkline"><input type="checkbox" name="condiciones" value="leidas" required><span>He leído las <a href="terminos.html#colaboradores">condiciones para cerrajeros colaboradores</a> y entiendo que este formulario no formaliza el contrato de colaboración.</span></label>
             <button class="btn btn-call btn-block" type="submit">Enviar solicitud</button>
             <p class="form-status" role="status"></p>
           </form>
@@ -254,8 +260,11 @@
       </div>
       <div>
         <ul class="footer-legal">
-          <li><a href="terminos.html">Términos (borrador)</a></li>
-          <li><a href="privacidad.html">Privacidad (borrador)</a></li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="terminos.html">Términos y condiciones</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
+          <li><a href="cookies.html">Política de cookies</a></li>
+          <li><button type="button" class="footer-cookie" data-cookie-settings>Configurar cookies</button></li>
           <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
           <li><a href="tel:+34633654734">633 654 734</a></li>
         </ul>
@@ -270,6 +279,7 @@
     <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20soy%20cerrajero%20y%20quiero%20información%20de%20la%20red.">WhatsApp</a>
     <a class="btn btn-call" href="tel:+34633654734">Llamar</a>
   </div>
+  <script src="js/cookies.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
