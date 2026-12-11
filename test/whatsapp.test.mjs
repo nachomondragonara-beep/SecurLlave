@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { advance } from "../lib/whatsapp/flow.mjs";
 import { handleRequest } from "../lib/whatsapp/handler.mjs";
 import {
@@ -323,7 +325,7 @@ test("cada enlace de WhatsApp lleva saludo y origen, y hay botón flotante", () 
   assert.ok(files.includes("index.html"));
   for (const file of files) {
     const html = readFileSync(new URL(file, root), "utf8");
-    const links = [...html.matchAll(/https:\/\/wa\.me\/34633654734\?text=([^"']+)/g)];
+    const links = [...html.matchAll(/https:\/\/wa\.me\/__WA_DIGITS__\?text=([^"']+)/g)];
     assert.ok(links.length > 0, file);
     assert.match(html, /class="wa-float"/, file);
     for (const link of links) {
@@ -333,7 +335,7 @@ test("cada enlace de WhatsApp lleva saludo y origen, y hay botón flotante", () 
     }
   }
   const index = readFileSync(new URL("index.html", root), "utf8");
-  const decoded = [...index.matchAll(/https:\/\/wa\.me\/34633654734\?text=([^"']+)/g)].map((link) => decodeURIComponent(link[1]));
+  const decoded = [...index.matchAll(/https:\/\/wa\.me\/__WA_DIGITS__\?text=([^"']+)/g)].map((link) => decodeURIComponent(link[1]));
   assert.ok(decoded.some((text) => text.includes("origen: inicio-custodia")));
   assert.ok(decoded.some((text) => text.includes("custodia de llaves")));
   assert.ok(decoded.some((text) => text.includes("origen: inicio-hero")));
@@ -345,6 +347,44 @@ test("cada enlace de WhatsApp lleva saludo y origen, y hay botón flotante", () 
   const locks = readFileSync(new URL("img/whatsapp/cerraduras.png", root));
   assert.equal(doors.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
   assert.equal(locks.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+});
+
+test("el número público sale de una sola línea y se puede sustituir", async () => {
+  const { applyWhatsappPlaceholders, whatsappIdentity, WHATSAPP_PUBLIC_NUMBER } = await import("../lib/whatsapp/phone.mjs");
+  const numberFile = readFileSync(new URL("js/whatsapp-number.js", root), "utf8");
+  const phoneFile = readFileSync(new URL("lib/whatsapp/phone.mjs", root), "utf8");
+  assert.match(phoneFile, new RegExp(`WHATSAPP_PUBLIC_NUMBER = "${WHATSAPP_PUBLIC_NUMBER}"`));
+  assert.match(numberFile, new RegExp(`SECURLLAVE_WHATSAPP = "${WHATSAPP_PUBLIC_NUMBER}"`));
+  const current = whatsappIdentity();
+  assert.equal(current.digits, "34633654734");
+  assert.equal(current.display, "633 654 734");
+  const next = whatsappIdentity("34 611 222 333");
+  assert.equal(next.digits, "34611222333");
+  assert.equal(next.display, "611 222 333");
+  const html = applyWhatsappPlaceholders(
+    '<a href="https://wa.me/__WA_DIGITS__">__WA_DISPLAY__</a>',
+    next,
+  );
+  assert.equal(html, '<a href="https://wa.me/34611222333">611 222 333</a>');
+  const files = readdirSync(root).filter((name) => name.endsWith(".html"));
+  for (const file of files) {
+    const page = readFileSync(new URL(file, root), "utf8");
+    assert.equal(page.includes("34633654734"), false, file);
+    assert.equal(page.includes("633 654 734"), false, file);
+    assert.match(page, /js\/whatsapp-number\.js/, file);
+  }
+  const baked = spawnSync(process.execPath, ["scripts/publish.mjs"], {
+    cwd: fileURLToPath(root),
+    env: { ...process.env, WHATSAPP_PUBLIC_NUMBER: "34600111222" },
+    encoding: "utf8",
+  });
+  assert.equal(baked.status, 0, baked.stderr);
+  const distIndex = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+  assert.match(distIndex, /wa\.me\/34600111222/);
+  assert.match(distIndex, /600 111 222/);
+  assert.equal(distIndex.includes("__WA_"), false);
+  const distNumber = readFileSync(new URL("../dist/js/whatsapp-number.js", import.meta.url), "utf8");
+  assert.match(distNumber, /34600111222/);
 });
 
 test("la hoja usa el mismo webhook que los formularios", () => {

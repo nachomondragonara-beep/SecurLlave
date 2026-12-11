@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mensaje recibido | SecurLlave</title>
-  <meta name="description" content="Hemos recibido tu mensaje. Si es urgente, WhatsApp o llama al 633 654 734.">
+  <meta name="description" content="Hemos recibido tu mensaje. Si es urgente, WhatsApp o llama al __WA_DISPLAY__.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#020D24">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,16 +14,16 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html"><span class="brand-name">SecurLlave</span></a>
-      <a class="btn btn-call" href="tel:+34633654734" style="display:inline-flex">Llamar</a>
+      <a class="btn btn-call" href="tel:+__WA_DIGITS__" style="display:inline-flex">Llamar</a>
     </div>
   </header>
   <main class="section">
     <div class="wrap" style="max-width:640px">
       <p class="kicker">Recibido</p>
       <h1>Ya tenemos tu mensaje.</h1>
-      <p class="lede">Si te has quedado fuera, no esperes al correo: escribe por WhatsApp o llama al 633 654 734. Te damos el precio antes de que salga nadie.</p>
+      <p class="lede">Si te has quedado fuera, no esperes al correo: escribe por WhatsApp o llama al __WA_DISPLAY__. Te damos el precio antes de que salga nadie.</p>
       <div class="hero-actions">
-        <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20gracias-hero)">WhatsApp</a>
+        <a class="btn btn-wa" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20gracias-hero)">WhatsApp</a>
         <a class="btn btn-ghost" href="index.html">Volver al inicio</a>
       </div>
     </div>
@@ -51,7 +51,7 @@
           <li><a href="cookies.html">Política de cookies</a></li>
           <li><button type="button" class="footer-cookie" data-cookie-settings>Configurar cookies</button></li>
           <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
-          <li><a href="tel:+34633654734">633 654 734</a></li>
+          <li><a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a></li>
         </ul>
       </div>
     </div>
@@ -60,12 +60,13 @@
     </div>
   </footer>
   <div class="dock" role="region" aria-label="Contacto rápido">
-    <a class="btn btn-wa" href="https://wa.me/34633654734?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20gracias-barra)">WhatsApp</a>
-    <a class="btn btn-call" href="tel:+34633654734">Llamar</a>
+    <a class="btn btn-wa" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20gracias-barra)">WhatsApp</a>
+    <a class="btn btn-call" href="tel:+__WA_DIGITS__">Llamar</a>
   </div>
-  <a class="wa-float" href="https://wa.me/34633654734?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20flotante-gracias)" aria-label="WhatsApp: me he quedado fuera de casa">
+  <a class="wa-float" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20flotante-gracias)" aria-label="WhatsApp: me he quedado fuera de casa">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
   </a>
+  <script src="js/whatsapp-number.js"></script>
   <script src="js/cookies.js"></script>
 </body>
 </html>
