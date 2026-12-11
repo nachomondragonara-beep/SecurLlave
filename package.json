@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/sync-whatsapp-number.mjs && node --test test/whatsapp.test.mjs test/alta-cerrajero.test.mjs",
+    "test": "node scripts/sync-whatsapp-number.mjs && node --test test/whatsapp.test.mjs test/alta-cerrajero.test.mjs test/story.test.mjs",
     "simulate": "node test/simulate.mjs",
     "render:whatsapp": "node scripts/render-whatsapp-images.mjs"
   },
