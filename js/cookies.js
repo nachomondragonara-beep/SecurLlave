@@ -89,6 +89,21 @@
     '</div>';
   document.body.appendChild(banner);
 
+  function syncFloat() {
+    var root = document.documentElement;
+    if (banner.hidden || window.matchMedia("(min-width: 980px)").matches) {
+      root.style.setProperty("--cookie-stack", "0px");
+      return;
+    }
+    var height = Math.ceil(banner.getBoundingClientRect().height);
+    root.style.setProperty("--cookie-stack", (height + 12) + "px");
+  }
+
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(syncFloat).observe(banner);
+  }
+  window.addEventListener("resize", syncFloat);
+
   var layer1 = document.getElementById("cookie-layer-1");
   var layer2 = document.getElementById("cookie-layer-2");
   var fontsBox = document.getElementById("cookie-fonts");
@@ -111,6 +126,7 @@
       banner.setAttribute("aria-labelledby", "cookie-title");
       closeBtn.hidden = true;
     }
+    syncFloat();
   }
 
   function hide() {
@@ -118,6 +134,7 @@
     document.body.classList.remove("has-cookie-banner");
     if (opener && typeof opener.focus === "function") opener.focus();
     opener = null;
+    syncFloat();
   }
 
   function decide(fonts) {

@@ -3,6 +3,47 @@
 (function () {
   document.documentElement.classList.add("js");
 
+  function waDigits() {
+    return String(window.SECURLLAVE_WHATSAPP || "").replace(/\D/g, "");
+  }
+
+  function waDisplay(digits) {
+    var national = digits.indexOf("34") === 0 && digits.length === 11 ? digits.slice(2) : digits;
+    if (national.length !== 9) return national;
+    return national.slice(0, 3) + " " + national.slice(3, 6) + " " + national.slice(6);
+  }
+
+  function fillWhatsappNumber() {
+    var digits = waDigits();
+    if (!digits) return;
+    var display = waDisplay(digits);
+    var walk = function (node) {
+      if (node.nodeType === 3) {
+        if (node.nodeValue.indexOf("__WA_") !== -1) {
+          node.nodeValue = node.nodeValue.split("__WA_DISPLAY__").join(display).split("__WA_DIGITS__").join(digits);
+        }
+        return;
+      }
+      if (node.nodeType !== 1 || node.tagName === "SCRIPT" && node.src) return;
+      if (node.attributes) {
+        for (var i = 0; i < node.attributes.length; i += 1) {
+          var attr = node.attributes[i];
+          if (attr.value.indexOf("__WA_") !== -1) {
+            attr.value = attr.value.split("__WA_DIGITS__").join(digits).split("__WA_DISPLAY__").join(display);
+          }
+        }
+      }
+      var child = node.firstChild;
+      while (child) {
+        var next = child.nextSibling;
+        walk(child);
+        child = next;
+      }
+    };
+    walk(document.documentElement);
+  }
+  fillWhatsappNumber();
+
   var SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzwTfyIuDz29_s1_yEUzLrjKBQGL_aBVET4pMndQ0s8SYlP_shxvBwvL-GYnwwDNlHUqA/exec";
 
   function enviarAGoogleSheets(payload) {
@@ -158,7 +199,7 @@
           form.reset();
           showStatus(form, "ok", form.getAttribute("data-success") || "Mensaje enviado. Te respondemos en breve.");
         } else {
-          showStatus(form, "err", "No se ha podido enviar. Escríbenos a info@securllave.com o llama al 633 654 734.");
+          showStatus(form, "err", "No se ha podido enviar. Escríbenos a info@securllave.com o llama al " + (waDisplay(waDigits()) || "teléfono de la web") + ".");
         }
       });
     });
