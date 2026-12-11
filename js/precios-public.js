@@ -6,7 +6,6 @@ window.SECURLLAVE_PRECIOS = {
   "__P_DIA_DESDE__": "8:00",
   "__P_DIA_HASTA__": "20:00",
   "__P_GOLPE_BASE__": "86,78",
-  "__P_GOLPE_COMISION20__": "17,36",
   "__P_GOLPE_DIA__": "105",
   "__P_GOLPE_OTRA__": "165",
   "__P_HASTA__": "325",

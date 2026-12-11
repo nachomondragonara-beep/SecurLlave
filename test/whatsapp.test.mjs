@@ -316,7 +316,10 @@ test("custodia y cerrajero no entran en las cinco preguntas", async () => {
 
   const locksmith = session();
   await locksmith.post(envelope([textMessage("k1", "Hola, soy cerrajero y quiero información de la red. (origen: cerrajeros-cabecera)")]));
-  assert.match(textBodies(locksmith.fetchImpl).join("\n"), /20 %/);
+  const locksmithText = textBodies(locksmith.fetchImpl).join("\n");
+  assert.match(locksmithText, /tarifa íntegra/);
+  assert.match(locksmithText, /sin comisiones/);
+  assert.equal(locksmithText.includes("20 %"), false);
   assert.equal(locksmith.fetchImpl.sheets()[0].json.segmento, "Cerrajero WhatsApp");
 });
 
