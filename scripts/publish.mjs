@@ -1,6 +1,7 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyPricePlaceholders } from "../lib/precios.mjs";
 import { applyWhatsappPlaceholders, whatsappIdentity } from "../lib/whatsapp/phone.mjs";
 import { spawnSync } from "node:child_process";
 
@@ -30,10 +31,11 @@ async function bake(dir) {
       await bake(full);
       continue;
     }
+    if (entry.name === "precios-public.js") continue;
     if (!/\.(html|js|mjs)$/.test(entry.name)) continue;
     const text = await readFile(full, "utf8");
-    if (!text.includes("__WA_")) continue;
-    await writeFile(full, applyWhatsappPlaceholders(text, phone));
+    if (!text.includes("__WA_") && !text.includes("__P_")) continue;
+    await writeFile(full, applyPricePlaceholders(applyWhatsappPlaceholders(text, phone)));
   }
 }
 await bake(dist);

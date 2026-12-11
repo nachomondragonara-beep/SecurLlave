@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cerrajero de confianza en Madrid Norte | SecurLlave</title>
-  <meta name="description" content="Cerrajero verificado en Madrid Norte con precio cerrado antes de salir. Portazo desde 89 €, IVA incluido. WhatsApp o llama al __WA_DISPLAY__.">
+  <meta name="description" content="Cerrajero verificado en Madrid Norte con precio cerrado antes de salir. Portazo desde __P_GOLPE_DIA__ €, IVA incluido. WhatsApp o llama al __WA_DISPLAY__.">
   <link rel="canonical" href="https://securllave.com/">
   <meta name="theme-color" content="#020D24">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     "telephone": "+__WA_DIGITS__",
     "email": "info@securllave.com",
     "currenciesAccepted": "EUR",
-    "priceRange": "89-199 EUR",
+    "priceRange": "__P_DESDE__-__P_HASTA__ EUR",
     "address": {
       "@type": "PostalAddress",
       "addressRegion": "Comunidad de Madrid",
@@ -55,13 +55,12 @@
       "@type": "OfferCatalog",
       "name": "Apertura con precio cerrado, IVA incluido",
       "itemListElement": [
-        {"@type": "Offer", "name": "Portazo, día laborable", "price": "89", "priceCurrency": "EUR"},
-        {"@type": "Offer", "name": "Portazo, noche", "price": "129", "priceCurrency": "EUR"},
-        {"@type": "Offer", "name": "Portazo, fin de semana o festivo", "price": "139", "priceCurrency": "EUR"},
-        {"@type": "Offer", "name": "Llave echada, día laborable", "price": "129", "priceCurrency": "EUR"},
-        {"@type": "Offer", "name": "Llave echada, noche, fin de semana o festivo", "price": "169", "priceCurrency": "EUR"},
-        {"@type": "Offer", "name": "Puerta blindada, día laborable", "price": "159", "priceCurrency": "EUR"},
-        {"@type": "Offer", "name": "Puerta blindada, noche, fin de semana o festivo", "price": "199", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta cerrada de golpe, día laborable", "price": "__P_GOLPE_DIA__", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta cerrada de golpe, noche, fin de semana o festivo", "price": "__P_GOLPE_OTRA__", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta cerrada con llave, día laborable", "price": "__P_LLAVE_DIA__", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta cerrada con llave, noche, fin de semana o festivo", "price": "__P_LLAVE_OTRA__", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta acorazada, día laborable", "price": "__P_ACORAZADA_DIA__", "priceCurrency": "EUR"},
+        {"@type": "Offer", "name": "Puerta acorazada, noche, fin de semana o festivo", "price": "__P_ACORAZADA_OTRA__", "priceCurrency": "EUR"},
         {"@type": "Offer", "name": "Custodia de llave, hasta 2 llaves", "price": "29", "priceCurrency": "EUR"},
         {"@type": "Offer", "name": "Custodia de llave, hasta 5 llaves", "price": "59", "priceCurrency": "EUR"},
         {"@type": "Offer", "name": "Envío urgente de llave a punto neutral", "price": "24.90", "priceCurrency": "EUR"}
@@ -149,12 +148,12 @@
             <p class="ticket-kicker">Ejemplo · portazo de día</p>
             <p class="stamp">Antes de salir</p>
           </div>
-          <p class="ticket-price"><strong>89 €</strong><span>IVA incluido</span></p>
+          <p class="ticket-price"><strong>__P_GOLPE_DIA__ €</strong><span>IVA incluido</span></p>
           <p class="ticket-note">Si la puerta es la que nos cuentas, este es el precio. No se renegocia en el rellano.</p>
           <dl>
-            <div><dt>Portazo · noche</dt><dd>129 €</dd></div>
-            <div><dt>Portazo · fin de semana o festivo</dt><dd>139 €</dd></div>
-            <div><dt>Llave echada · día</dt><dd>129 €</dd></div>
+            <div><dt>Portazo · noche, fin de semana o festivo</dt><dd>__P_GOLPE_OTRA__ €</dd></div>
+            <div><dt>Cerrada con llave · día</dt><dd>__P_LLAVE_DIA__ €</dd></div>
+            <div><dt>Acorazada · día</dt><dd>__P_ACORAZADA_DIA__ €</dd></div>
           </dl>
         </aside>
         <div class="paths">
@@ -193,7 +192,7 @@
               <g transform="translate(168,78)">
                 <rect width="230" height="132" rx="18" fill="#F4EFE4"/>
                 <text x="22" y="36" fill="#5d6d86" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.5">PORTAZO · DÍA</text>
-                <text x="22" y="86" fill="#10203A" font-family="JetBrains Mono, monospace" font-size="48" font-weight="700">89 €</text>
+                <text x="22" y="86" fill="#10203A" font-family="JetBrains Mono, monospace" font-size="48" font-weight="700">__P_GOLPE_DIA__ €</text>
                 <text x="22" y="110" fill="#0B74FF" font-family="Inter, sans-serif" font-size="14">IVA incluido · con factura</text>
               </g>
             </svg>
@@ -257,7 +256,7 @@
             <span class="step-index" aria-hidden="true">!</span>
             <article class="step-card">
               <h3>Si la puerta no es la que contaste</h3>
-              <p>No se toca la cerradura. El cerrajero envía foto, motivo y el precio de tarifa. Tú aceptas o cancelas. Si cancelas y ya está allí, pagas solo 35 € de desplazamiento.</p>
+              <p>No se toca la cerradura. El cerrajero envía foto, motivo y el precio de tarifa. Tú aceptas o cancelas. Si no se puede hacer el trabajo o cancelas con el cerrajero ya de camino, la salida fallida son __P_SALIDA__ €, IVA incluido.</p>
               <a href="#puerta-distinta">Ver este paso con calma</a>
             </article>
           </li>
@@ -437,33 +436,30 @@
       <div class="wrap">
         <p class="kicker">Tarifa</p>
         <h2>Precios cerrados, con IVA</h2>
-        <p class="section-lead">El precio depende de la puerta que nos describes y de la franja en la que pides el servicio. Día laborable: lunes a viernes, de 8:00 a 22:00. Noche: de 22:00 a 8:00.</p>
+        <p class="section-lead">El precio que ves es el que pagas, IVA incluido. Día laborable: lunes a viernes, de __P_DIA_DESDE__ a __P_DIA_HASTA__. Noche, fin de semana y festivo son la misma franja. La noche es de __P_DIA_HASTA__ a __P_DIA_DESDE__.</p>
         <div class="price-cards">
           <article class="price-card">
-            <h3>Portazo</h3>
+            <h3>Cerrada de golpe</h3>
             <p>Puerta cerrada de golpe, sin la llave echada.</p>
             <dl>
-              <div><dt>Día laborable</dt><dd>89 €</dd></div>
-              <div><dt>Noche</dt><dd>129 €</dd></div>
-              <div><dt>Fin de semana y festivo</dt><dd>139 €</dd></div>
+              <div><dt>Día laborable</dt><dd>__P_GOLPE_DIA__ €</dd></div>
+              <div><dt>Noche, fin de semana y festivo</dt><dd>__P_GOLPE_OTRA__ €</dd></div>
             </dl>
           </article>
           <article class="price-card">
-            <h3>Llave echada</h3>
+            <h3>Cerrada con llave</h3>
             <p>La llave está dada por dentro.</p>
             <dl>
-              <div><dt>Día laborable</dt><dd>129 €</dd></div>
-              <div><dt>Noche</dt><dd>169 €</dd></div>
-              <div><dt>Fin de semana y festivo</dt><dd>169 €</dd></div>
+              <div><dt>Día laborable</dt><dd>__P_LLAVE_DIA__ €</dd></div>
+              <div><dt>Noche, fin de semana y festivo</dt><dd>__P_LLAVE_OTRA__ €</dd></div>
             </dl>
           </article>
           <article class="price-card">
-            <h3>Puerta blindada</h3>
-            <p>Puerta blindada o de alta seguridad.</p>
+            <h3>Puerta acorazada</h3>
+            <p>Puerta acorazada o blindada de alta seguridad.</p>
             <dl>
-              <div><dt>Día laborable</dt><dd>159 €</dd></div>
-              <div><dt>Noche</dt><dd>199 €</dd></div>
-              <div><dt>Fin de semana y festivo</dt><dd>199 €</dd></div>
+              <div><dt>Día laborable</dt><dd>__P_ACORAZADA_DIA__ €</dd></div>
+              <div><dt>Noche, fin de semana y festivo</dt><dd>__P_ACORAZADA_OTRA__ €</dd></div>
             </dl>
           </article>
         </div>
@@ -473,34 +469,30 @@
             <thead>
               <tr>
                 <th scope="col">Servicio</th>
-                <th scope="col">Día laborable<small>lun–vie · 8:00–22:00</small></th>
-                <th scope="col">Noche<small>22:00–8:00</small></th>
-                <th scope="col">Fin de semana y festivo<small>sábado, domingo y festivos</small></th>
+                <th scope="col">Día laborable<small>lun–vie · __P_DIA_DESDE__–__P_DIA_HASTA__</small></th>
+                <th scope="col">Noche, fin de semana y festivo<small>__P_DIA_HASTA__–__P_DIA_DESDE__ · sáb, dom y festivos</small></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Portazo<span>Cerrada de golpe</span></th>
-                <td>89 €</td>
-                <td>129 €</td>
-                <td>139 €</td>
+                <th scope="row">Cerrada de golpe<span>Sin la llave echada</span></th>
+                <td>__P_GOLPE_DIA__ €</td>
+                <td>__P_GOLPE_OTRA__ €</td>
               </tr>
               <tr>
-                <th scope="row">Llave echada<span>Llave dada por dentro</span></th>
-                <td>129 €</td>
-                <td>169 €</td>
-                <td>169 €</td>
+                <th scope="row">Cerrada con llave<span>Llave dada por dentro</span></th>
+                <td>__P_LLAVE_DIA__ €</td>
+                <td>__P_LLAVE_OTRA__ €</td>
               </tr>
               <tr>
-                <th scope="row">Puerta blindada<span>Blindada o alta seguridad</span></th>
-                <td>159 €</td>
-                <td>199 €</td>
-                <td>199 €</td>
+                <th scope="row">Puerta acorazada<span>Acorazada o blindada</span></th>
+                <td>__P_ACORAZADA_DIA__ €</td>
+                <td>__P_ACORAZADA_OTRA__ €</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="fine">Festivos: nacionales, de la Comunidad de Madrid y locales de la zona. Si en ese momento no hay un cerrajero de guardia, te lo decimos antes de cobrar. <strong>Desplazamiento fallido: 35 €</strong> solo si cancelas cuando el cerrajero ya está en la dirección. Si cancelas antes de que salga, no pagas ese desplazamiento.</p>
+        <p class="fine">Todos los importes llevan el IVA incluido. Festivos: nacionales, de la Comunidad de Madrid y locales de la zona. Si en ese momento no hay un cerrajero de guardia, te lo decimos antes de cobrar. <strong>Salida fallida: __P_SALIDA__ €</strong>, IVA incluido, si no se puede hacer el trabajo o si cancelas cuando el cerrajero ya va de camino. Si cancelas antes de que salga, no pagas ese desplazamiento.</p>
       </div>
     </section>
 
@@ -564,8 +556,8 @@
           <article class="reveal">
             <span class="n">4</span>
             <div>
-              <h3>35 € si ya está allí</h3>
-              <p>Si cancelas con el cerrajero ya en la dirección, pagas solo el desplazamiento: 35 €. Si cancelas antes de que haya salido, no pagas ese concepto.</p>
+              <h3>__P_SALIDA__ € si ya va de camino</h3>
+              <p>Si no se puede hacer el trabajo, o cancelas cuando el cerrajero ya va de camino, la salida fallida son __P_SALIDA__ €, IVA incluido. Si cancelas antes de que haya salido, no pagas ese concepto.</p>
             </div>
           </article>
         </div>
@@ -597,7 +589,7 @@
         <div class="faq">
           <details class="faq-item" open>
             <summary>¿El precio puede cambiar al llegar?</summary>
-            <div>Solo si la puerta no es la que describiste. En ese caso no se toca la cerradura: hay foto, motivo y un precio nuevo, y tú aceptas o cancelas. Si cancelas con el cerrajero ya allí, son 35 € de desplazamiento.</div>
+            <div>Solo si la puerta no es la que describiste. En ese caso no se toca la cerradura: hay foto, motivo y un precio nuevo, y tú aceptas o cancelas. Si no se puede hacer el trabajo o cancelas con el cerrajero ya de camino, la salida fallida son __P_SALIDA__ €, IVA incluido.</div>
           </details>
           <details class="faq-item">
             <summary>¿A quién pago?</summary>
@@ -613,7 +605,7 @@
           </details>
           <details class="faq-item">
             <summary>¿A qué hora es de día y de noche?</summary>
-            <div>Día laborable: lunes a viernes, de 8:00 a 22:00. Noche: de 22:00 a 8:00. Fin de semana: sábado y domingo. Festivo: nacionales, de la Comunidad de Madrid y locales de la zona. El precio es el de la franja en la que pides el servicio.</div>
+            <div>Día laborable: lunes a viernes, de __P_DIA_DESDE__ a __P_DIA_HASTA__. Noche, fin de semana y festivo son la misma franja. La noche es de __P_DIA_HASTA__ a __P_DIA_DESDE__. Festivo: nacionales, de la Comunidad de Madrid y locales de la zona. El precio es el de la franja en la que pides el servicio, IVA incluido.</div>
           </details>
           <details class="faq-item">
             <summary>¿Garantizáis una hora de llegada?</summary>
@@ -809,6 +801,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
   </a>
   <script src="js/whatsapp-number.js"></script>
+  <script src="js/precios-public.js"></script>
   <script src="js/cookies.js"></script>
   <script src="js/site.js"></script>
 </body>

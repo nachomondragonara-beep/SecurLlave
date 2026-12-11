@@ -13,24 +13,43 @@
     return national.slice(0, 3) + " " + national.slice(3, 6) + " " + national.slice(6);
   }
 
-  function fillWhatsappNumber() {
+  function tokenMap() {
+    var map = {};
     var digits = waDigits();
-    if (!digits) return;
-    var display = waDisplay(digits);
+    if (digits) {
+      map.__WA_DIGITS__ = digits;
+      map.__WA_DISPLAY__ = waDisplay(digits);
+    }
+    var prices = window.SECURLLAVE_PRECIOS || {};
+    Object.keys(prices).forEach(function (key) {
+      map[key] = String(prices[key]);
+    });
+    return Object.keys(map).sort(function (a, b) { return b.length - a.length; }).map(function (key) {
+      return { key: key, value: map[key] };
+    });
+  }
+
+  function applyToken(text, pairs) {
+    var out = text;
+    for (var i = 0; i < pairs.length; i += 1) {
+      if (out.indexOf(pairs[i].key) !== -1) out = out.split(pairs[i].key).join(pairs[i].value);
+    }
+    return out;
+  }
+
+  function fillPublicFigures() {
+    var pairs = tokenMap();
+    if (!pairs.length) return;
     var walk = function (node) {
       if (node.nodeType === 3) {
-        if (node.nodeValue.indexOf("__WA_") !== -1) {
-          node.nodeValue = node.nodeValue.split("__WA_DISPLAY__").join(display).split("__WA_DIGITS__").join(digits);
-        }
+        if (node.nodeValue.indexOf("__") !== -1) node.nodeValue = applyToken(node.nodeValue, pairs);
         return;
       }
       if (node.nodeType !== 1 || node.tagName === "SCRIPT" && node.src) return;
       if (node.attributes) {
         for (var i = 0; i < node.attributes.length; i += 1) {
           var attr = node.attributes[i];
-          if (attr.value.indexOf("__WA_") !== -1) {
-            attr.value = attr.value.split("__WA_DIGITS__").join(digits).split("__WA_DISPLAY__").join(display);
-          }
+          if (attr.value.indexOf("__") !== -1) attr.value = applyToken(attr.value, pairs);
         }
       }
       var child = node.firstChild;
@@ -42,7 +61,7 @@
     };
     walk(document.documentElement);
   }
-  fillWhatsappNumber();
+  fillPublicFigures();
 
   var SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzwTfyIuDz29_s1_yEUzLrjKBQGL_aBVET4pMndQ0s8SYlP_shxvBwvL-GYnwwDNlHUqA/exec";
 

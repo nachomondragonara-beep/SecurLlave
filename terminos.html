@@ -55,7 +55,7 @@
         <li><a href="#perfeccion">7. Cómo se cierra el contrato y cómo se paga</a></li>
         <li><a href="#ejecucion">8. Cómo se hace la apertura</a></li>
         <li><a href="#puerta-distinta">9. Si la puerta no es la descrita</a></li>
-        <li><a href="#cancelacion">10. Cancelación y 35 €</a></li>
+        <li><a href="#cancelacion">10. Cancelación y __P_SALIDA__ €</a></li>
         <li><a href="#desistimiento">11. Desistimiento y reparación urgente</a></li>
         <li><a href="#custodia">12. Custodia de la copia de llave</a></li>
         <li><a href="#factura">13. Factura</a></li>
@@ -174,7 +174,7 @@
 
       <h2 id="precio">5. Precio, impuestos y franjas</h2>
       <p>El precio que se comunica antes de que salga el cerrajero es el precio final del caso descrito, IVA incluido, con factura. No se renegocia en la puerta si la situación es la que el cliente describió.</p>
-      <p>Día laborable: lunes a viernes, de 8:00 a 22:00. Noche: de 22:00 a 8:00. Fin de semana: sábado y domingo. Festivo: fiestas nacionales, de la Comunidad de Madrid y locales de la zona. El precio es el de la franja en la que se pide el servicio. Si en ese momento no hay un cerrajero de guardia, se dice antes de cobrar.</p>
+      <p>Día laborable: lunes a viernes, de __P_DIA_DESDE__ a __P_DIA_HASTA__. Noche, fin de semana y festivo son una sola franja. La noche es de __P_DIA_HASTA__ a __P_DIA_DESDE__. Festivo: fiestas nacionales, de la Comunidad de Madrid y locales de la zona. El precio es el de la franja en la que se pide el servicio, IVA incluido. Si en ese momento no hay un cerrajero de guardia, se dice antes de cobrar.</p>
       <div class="table-scroll">
         <table>
           <caption class="sr-only">Tarifa de apertura con IVA incluido</caption>
@@ -182,35 +182,31 @@
             <tr>
               <th scope="col">Servicio</th>
               <th scope="col">Día laborable</th>
-              <th scope="col">Noche</th>
-              <th scope="col">Fin de semana y festivo</th>
+              <th scope="col">Noche, fin de semana y festivo</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Portazo, cerrada de golpe</th>
-              <td>89 €</td>
-              <td>129 €</td>
-              <td>139 €</td>
+              <th scope="row">Puerta cerrada de golpe</th>
+              <td>__P_GOLPE_DIA__ €</td>
+              <td>__P_GOLPE_OTRA__ €</td>
             </tr>
             <tr>
-              <th scope="row">Llave echada</th>
-              <td>129 €</td>
-              <td>169 €</td>
-              <td>169 €</td>
+              <th scope="row">Puerta cerrada con llave</th>
+              <td>__P_LLAVE_DIA__ €</td>
+              <td>__P_LLAVE_OTRA__ €</td>
             </tr>
             <tr>
-              <th scope="row">Puerta blindada o de alta seguridad</th>
-              <td>159 €</td>
-              <td>199 €</td>
-              <td>199 €</td>
+              <th scope="row">Puerta acorazada</th>
+              <td>__P_ACORAZADA_DIA__ €</td>
+              <td>__P_ACORAZADA_OTRA__ €</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>Desplazamiento fallido: 35 €, IVA incluido, solo en el caso del apartado 10.</p>
+      <p>Salida fallida: __P_SALIDA__ €, IVA incluido, solo en el caso del apartado 10.</p>
       <p>Custodia: plan básico, 29 € al año, hasta 2 llaves. Plan familiar, 59 € al año, hasta 5 llaves, con posibilidad de autorizar envíos a familiares o técnicos. Envío urgente de la copia: 24,90 €, IVA incluido, con un objetivo de unos 45 minutos desde que se confirma el punto neutral y sale quien entrega. Ese tiempo es un objetivo, no un minuto garantizado.</p>
-      <p>Queda por confirmar con la asesoría fiscal el tipo de IVA, el régimen del titular y quién emite cada factura entre SecurLlave y el cerrajero. Los precios de cara al cliente se publican con IVA incluido. El ejemplo de la página de cerrajeros (89 €, base 73,55 €) es coherente con un 21 %, y es una orientación, no un asesoramiento fiscal.</p>
+      <p>Queda por confirmar con la asesoría fiscal el régimen del titular y quién emite cada factura entre SecurLlave y el cerrajero. Los precios de cara al cliente se publican con el IVA del 21 % incluido. El ejemplo de la página de cerrajeros (__P_GOLPE_DIA__ €, base __P_GOLPE_BASE__ €) usa ese 21 %, y es una orientación, no un asesoramiento fiscal.</p>
 
       <h2 id="descripcion">6. Lo que tiene que describir el cliente</h2>
       <p>Antes de aceptar, el cliente indica con veracidad el tipo de puerta, si está cerrada de golpe o con la llave echada, la dirección y la franja. Si se le pide una foto de la cerradura y puede hacerla con seguridad, la envía. Describir mal la puerta a sabiendas lleva al apartado 9. Un error de buena fe también lleva a ese apartado: no se toca la cerradura y el cliente acepta el precio nuevo o cancela.</p>
@@ -238,11 +234,11 @@
         <li>Sin aceptación no se trabaja y no se cobra un extra por el trabajo no hecho. Si el cerrajero ya está en la dirección y el cliente cancela, se aplica el apartado 10.</li>
       </ol>
 
-      <h2 id="cancelacion">10. Cancelación y 35 €</h2>
-      <p>Si el cliente cancela antes de que el cerrajero haya salido hacia la dirección, no paga el desplazamiento. Lo que ya hubiera pagado por ese servicio se devuelve.</p>
-      <p>Si el cliente cancela cuando el cerrajero ya está en la dirección, y la cerradura no se ha tocado, paga 35 € (IVA incluido) por el desplazamiento y se devuelve el resto.</p>
-      <p>Esos 35 € no son una penalización por desistir. El artículo 102.2 del TRLGDCU anula las cláusulas que penalizan el desistimiento o imponen renunciar a él. Los 35 € son el precio publicado del desplazamiento ya realizado. Cuando el desistimiento existe y el servicio ha empezado a petición del cliente, ese importe es el gasto razonable y proporcional del artículo 108.3, y no puede equivaler a una penalización. Cuando la apertura es la reparación urgente del apartado 11, el desistimiento de esa operación no existe y los 35 € son el precio de cancelar con el cerrajero ya en la dirección.</p>
-      <p>Queda por confirmar que 35 € encaja como gasto razonable del artículo 108.3 en los casos en que el desistimiento sí existe, y como precio del desplazamiento cuando se aplica el artículo 103.h). También el plazo de devolución según la pasarela. No se añaden otros supuestos de cobro (cliente ausente, dirección errónea o entrada por sus medios) porque no están en las condiciones publicadas.</p>
+      <h2 id="cancelacion">10. Cancelación y __P_SALIDA__ €</h2>
+      <p>Si el cliente cancela antes de que el cerrajero haya salido hacia la dirección, no paga la salida fallida. Lo que ya hubiera pagado por ese servicio se devuelve.</p>
+      <p>La salida fallida son __P_SALIDA__ €, IVA incluido, si no se puede hacer el trabajo o si el cliente cancela cuando el cerrajero ya va de camino. Si la cerradura no se ha tocado, se devuelve el resto de lo pagado por esa apertura.</p>
+      <p>Esos __P_SALIDA__ € no son una penalización por desistir. El artículo 102.2 del TRLGDCU anula las cláusulas que penalizan el desistimiento o imponen renunciar a él. Los __P_SALIDA__ € son el precio publicado de la salida fallida. Cuando el desistimiento existe y el servicio ha empezado a petición del cliente, ese importe es el gasto razonable y proporcional del artículo 108.3, y no puede equivaler a una penalización. Cuando la apertura es la reparación urgente del apartado 11, el desistimiento de esa operación no existe y los __P_SALIDA__ € son el precio de cancelar con el cerrajero ya de camino, o de no poder hacer el trabajo.</p>
+      <p>Queda por confirmar que __P_SALIDA__ € encaja como gasto razonable del artículo 108.3 en los casos en que el desistimiento sí existe, y como precio de la salida fallida cuando se aplica el artículo 103.h). También el plazo de devolución según la pasarela. No se añaden otros supuestos de cobro (cliente ausente, dirección errónea o entrada por sus medios) más allá de no poder hacer el trabajo o de cancelar con el cerrajero ya de camino.</p>
 
       <h2 id="desistimiento">11. Desistimiento y reparación urgente</h2>
       <p class="callout">Si usted pide expresamente que un cerrajero acuda a hacer una reparación o un mantenimiento urgente —quedarse fuera es el caso habitual—, el artículo 103.h) del TRLGDCU dice que no tiene derecho de desistimiento sobre esa operación. Hay que saberlo antes de aceptar. Sí conserva el desistimiento sobre un servicio adicional o un bien distinto de las piezas imprescindibles para esa reparación, por ejemplo un cambio de bombín que no estuviera dentro de lo pedido.</p>
@@ -308,13 +304,13 @@
         <li>SecurLlave no promete un número de avisos.</li>
         <li>El cliente ya ha aceptado la tarifa. El cerrajero no regatea en la puerta ni cobra al cliente. Si la puerta coincide, abre a ese precio, sin taladrar cuando se puede. El cliente conoce su nombre antes de que salga.</li>
         <li>Si la puerta no coincide, envía foto, motivo y el precio de la tarifa para ese caso, y no empieza ni habla de otro precio hasta que el cliente acepta por SecurLlave.</li>
-        <li>Si el cliente cancela con el cerrajero ya en la dirección, no se hace el trabajo. El cliente paga 35 € de desplazamiento y SecurLlave lo liquida en el pago semanal.</li>
+        <li>Si no se puede hacer el trabajo, o el cliente cancela con el cerrajero ya de camino, no se hace la apertura. El cliente paga __P_SALIDA__ € de salida fallida, IVA incluido, y SecurLlave lo liquida en el pago semanal.</li>
         <li>SecurLlave cobra al cliente y paga al cerrajero por transferencia, con carácter semanal, los servicios cerrados. También en la custodia, en cuanto al cobro semanal que la página de cerrajeros anuncia.</li>
         <li>La comisión ordinaria publicada es el 25 % de la base imponible, solo si hay servicio hecho. Los socios fundadores —las cinco primeras altas— tienen un 20 % durante 6 meses y, pasado ese plazo, el 25 %, sobre la misma base y solo por trabajo hecho.</li>
         <li>Antes de activar la colaboración se piden alta fiscal, seguro de responsabilidad civil vigente, certificado de antecedentes e identificación. Esos documentos no se suben en el formulario.</li>
         <li>Los datos del aviso (dirección, tipo de puerta, teléfono, precio) se usan solo para ese aviso.</li>
       </ul>
-      <p>Queda por confirmar que quien no es socio fundador empieza en el 25 %. Confirmar si ese porcentaje se aplica también a la custodia, al envío urgente de 24,90 € y al desplazamiento de 35 €: la página publica el 20 % y el 25 % para el trabajo de apertura, sobre la base imponible. Confirmar el día de la liquidación semanal, la cuenta de abono y qué ocurre si el cliente impaga o se retrocede el cargo. Confirmar la validez, la duración y la consecuencia de una cláusula de no desintermediación más amplia que la prohibición, ya publicada, de cobrar al cliente al margen de SecurLlave. Una cláusula de no captación entre empresarios tiene que revisarse con la normativa de competencia y de condiciones generales entre profesionales. No se escribe aquí un pacto de no competencia con plazo y penalización que el titular no ha definido.</p>
+      <p>Queda por confirmar que quien no es socio fundador empieza en el 25 %. Confirmar si ese porcentaje se aplica también a la custodia, al envío urgente de 24,90 € y a la salida fallida de __P_SALIDA__ €: la página publica el 20 % y el 25 % para el trabajo de apertura, sobre la base imponible. El precio al cliente de la apertura es otro cálculo: la mediana de Madrid sin IVA, más el mayor entre el 25 % y 20 €, y después el IVA del 21 %. Confirmar el día de la liquidación semanal, la cuenta de abono y qué ocurre si el cliente impaga o se retrocede el cargo. Confirmar la validez, la duración y la consecuencia de una cláusula de no desintermediación más amplia que la prohibición, ya publicada, de cobrar al cliente al margen de SecurLlave. Una cláusula de no captación entre empresarios tiene que revisarse con la normativa de competencia y de condiciones generales entre profesionales. No se escribe aquí un pacto de no competencia con plazo y penalización que el titular no ha definido.</p>
       <p>La relación con el cerrajero, cuando se firme, es mercantil o civil entre profesionales, no de consumo, salvo que en un caso concreto el cerrajero actúe como consumidor, lo que no es el supuesto de quien entra en la red para prestar el oficio. La ley aplicable será la española y, si la norma lo permite, los juzgados de Madrid.</p>
 
       <h2 id="cambios">18. Cambios de la tarifa y de estas condiciones</h2>
@@ -365,6 +361,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
   </a>
   <script src="js/whatsapp-number.js"></script>
+  <script src="js/precios-public.js"></script>
   <script src="js/cookies.js"></script>
   <script src="js/site.js"></script>
 </body>
