@@ -855,6 +855,67 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: 
 .form-status.ok { background: var(--green-soft); color: var(--green-2); }
 .form-status.err { background: rgba(255, 80, 80, 0.1); color: var(--danger); }
 
+.alta-shell [hidden] { display: none !important; }
+@media (max-width: 979px) {
+  body:has(.alta-shell) .wa-float { display: none; }
+}
+.test-banner {
+  margin: 0;
+  padding: 10px 16px;
+  background: #3a2a0c;
+  color: #ffe8b0;
+  border-bottom: 2px solid #e3b341;
+}
+.wizard-progress {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 4px 0 8px;
+}
+.wizard-progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+}
+.wizard-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+.wizard-step {
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  min-inline-size: 0;
+}
+.wizard-title { font-size: 1.25rem; margin: 0 0 6px; scroll-margin-top: calc(var(--header) + 16px); }
+.alta-form { scroll-margin-top: calc(var(--header) + 12px); }
+.wizard-step > p { color: var(--muted); margin-bottom: 12px; }
+.wizard-ask { font-weight: 650; margin: 4px 0 8px; }
+.wizard-callout {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  color: var(--text);
+}
+.choice-grid { display: grid; gap: 2px 16px; margin-bottom: 12px; }
+.svc {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 12px 4px;
+  margin-bottom: 10px;
+}
+.svc-rates { display: grid; gap: 8px; margin-top: 4px; }
+.field-error { color: var(--danger); font-size: 0.82rem; margin: -4px 0 10px; }
+input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: var(--danger); }
+.wizard-actions { display: flex; gap: 10px; margin-top: 8px; }
+.wizard-actions .btn { flex: 1; }
+.wizard-step input[type="file"] { padding: 10px; font-size: 0.88rem; }
+.thanks-steps { margin: 8px 0 14px; padding-left: 1.2rem; color: var(--muted); }
+.thanks-steps li + li { margin-top: 8px; }
+.thanks-steps strong { color: var(--text); }
+#alta-gracias .btn { margin-top: 14px; }
+#alta-gracias > p { color: var(--muted); margin-top: 8px; }
+
 .band {
   margin: 10px 0 30px;
   padding: 22px;
@@ -1100,6 +1161,8 @@ body.has-cookie-banner {
   .hero-actions { flex-direction: row; flex-wrap: wrap; }
   .hero-actions .btn { min-width: 200px; }
   .two { grid-template-columns: 1fr 1fr; }
+  .choice-grid { grid-template-columns: 1fr 1fr; }
+  .svc-rates { grid-template-columns: 1fr 1fr 1fr; }
   .paths, .plans, .price-cards, .check-grid, .zone-grid, .benefit-grid { grid-template-columns: 1fr 1fr; }
   .faq { grid-template-columns: 1fr 1fr; align-items: start; }
   .form-grid { grid-template-columns: 1fr 1fr; align-items: start; }
