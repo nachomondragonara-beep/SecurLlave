@@ -19,12 +19,12 @@ Documento de rodaje, exportación e integración para sustituir los 6 placeholde
 
 | ID | Sección (`index.html`) | Nombre de archivo en `assets/media/` | Tipo | Proporción y resolución | Peso máximo | Estado |
 |---|---|---|---|---|---|---|
-| **M-01** | Hero Split (`#contenido`) | `hero-entrega-punto-neutral.mp4`<br>`hero-entrega-punto-neutral.webp` (poster) | Vídeo loop mudo (15–25 s) + Poster | **16:10** · `1600 × 1000 px` | `< 3 MB` (MP4)<br>`< 180 KB` (WebP) | [ ] Pendiente |
-| **M-02** | Cómo funciona · Paso 1 (`#como-funciona`) | `paso-1-punto-neutral.webp`<br>`paso-1-punto-neutral.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 150 KB` | [ ] Pendiente |
-| **M-03** | Cómo funciona · Paso 2 (`#como-funciona`) | `paso-2-sobre-void-firma.webp`<br>`paso-2-sobre-void-firma.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 150 KB` | [ ] Pendiente |
-| **M-04** | Cómo funciona · Paso 3 (`#como-funciona`) | `paso-3-entrega-pin-2fa.webp`<br>`paso-3-entrega-pin-2fa.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 150 KB` | [ ] Pendiente |
-| **M-05** | Seguridad en 5 Capas (`#seguridad`) | `demo-sobre-void-real.mp4`<br>`demo-sobre-void-real.webp` (poster) | Vídeo demostrativo (30–45 s) + Poster | **4:5** vertical · `1080 × 1350 px` | `< 4 MB` (MP4)<br>`< 180 KB` (WebP) | [ ] Pendiente |
-| **M-06** | Sobre Nosotros (`#nosotros`) | `sobre-nosotros-nacho-mondragon.webp`<br>`sobre-nosotros-nacho-mondragon.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 160 KB` | [ ] Pendiente |
+| **M-01** | Hero Split (`#contenido`) | `hero-entrega-punto-neutral.mp4`<br>`hero-entrega-punto-neutral.webp` (poster) | Vídeo loop mudo (15–25 s) + Poster | **16:10** · `1600 × 1000 px` | `< 3 MB` (MP4)<br>`< 180 KB` (WebP) | [x] Integrado |
+| **M-02** | Cómo funciona · Paso 1 (`#como-funciona`) | `paso-1-punto-neutral.webp`<br>`paso-1-punto-neutral.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 150 KB` | [x] Integrado |
+| **M-03** | Cómo funciona · Paso 2 (`#como-funciona`) | `paso-2-sobre-void-firma.webp`<br>`paso-2-sobre-void-firma.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 150 KB` | [x] Integrado |
+| **M-04** | Cómo funciona · Paso 3 (`#como-funciona`) | `paso-3-entrega-pin-2fa.webp`<br>`paso-3-entrega-pin-2fa.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 150 KB` | [x] Integrado |
+| **M-05** | Seguridad en 5 Capas (`#seguridad`) | `demo-sobre-void-real.mp4`<br>`demo-sobre-void-real.webp` (poster) | Vídeo demostrativo (30–45 s) + Poster | **4:5** vertical · `1080 × 1350 px` | `< 4 MB` (MP4)<br>`< 180 KB` (WebP) | [x] Integrado |
+| **M-06** | Sobre Nosotros (`#nosotros`) | `sobre-nosotros-nacho-mondragon.webp`<br>`sobre-nosotros-nacho-mondragon.jpg` (fallback) | Fotografía | **4:3** · `1200 × 900 px` | `< 160 KB` | [x] Integrado |
 
 ---
 

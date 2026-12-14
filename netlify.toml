@@ -1,8 +1,0 @@
-"$schema" = "https://open-api.netlify.com/netlify.schema.json"
-
-[build]
-  publish = "dist"
-  command = "npm test && node scripts/publish.mjs"
-
-[functions]
-  node_bundler = "esbuild"
