@@ -2,72 +2,174 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mensaje recibido | SecurLlave</title>
-  <meta name="description" content="Hemos recibido tu mensaje. Si es urgente, WhatsApp o llama al __WA_DISPLAY__.">
+  <title>Solicitud recibida | SecurLlave</title>
+  <meta name="description" content="Hemos recibido tu solicitud de custodia de llaves en Madrid. Te escribimos enseguida para acordar tu Punto Neutral o puedes hablarnos al __WA_DISPLAY__.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#020D24">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido principal</a>
+
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html"><span class="brand-name">SecurLlave</span></a>
-      <a class="btn btn-call" href="tel:+__WA_DIGITS__" style="display:inline-flex">Llamar</a>
-    </div>
-  </header>
-  <main class="section">
-    <div class="wrap" style="max-width:640px">
-      <p class="kicker">Recibido</p>
-      <h1>Ya tenemos tu mensaje.</h1>
-      <p class="lede">Si te has quedado fuera, no esperes al correo: escribe por WhatsApp o llama al __WA_DISPLAY__. Te damos el precio antes de que salga nadie.</p>
-      <div class="hero-actions">
-        <a class="btn btn-wa" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20gracias-hero)">WhatsApp</a>
-        <a class="btn btn-ghost" href="index.html">Volver al inicio</a>
+      <a class="brand" href="index.html" aria-label="SecurLlave, inicio">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0B2545"/>
+          <path d="M32 11L15 17.5V30.5C15 41.8 22.2 50.2 32 53.5C41.8 50.2 49 41.8 49 30.5V17.5L32 11Z" stroke="#7CE8C8" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="26" r="5.5" stroke="#FFFFFF" stroke-width="3.4"/>
+          <path d="M32 31.5V45M32 38H37.5M32 43H36.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SecurLlave</span>
+          <span class="brand-tag">Custodia segura · Madrid</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Principal">
+        <a href="index.html#como-funciona">Cómo funciona</a>
+        <a href="index.html#seguridad">Seguridad</a>
+        <a href="index.html#planes">Planes</a>
+        <a href="index.html#empresas">Empresas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-header-cta" href="index.html">Volver al inicio</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Menú
+        </button>
       </div>
     </div>
+
+    <nav id="menu-panel" class="menu-panel" aria-label="Menú móvil">
+      <a href="index.html">Volver al inicio</a>
+      <a href="index.html#como-funciona">Cómo funciona</a>
+      <a href="index.html#seguridad">Seguridad en 5 Capas</a>
+      <a href="index.html#planes">Planes desde __P_PLAN_BASICO €</a>
+      <a href="index.html#empresas">Empresas</a>
+      <a href="index.html#faq">Preguntas frecuentes</a>
+      <a class="menu-cta" href="index.html#solicitar">Guardar mi llave</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="section section-soft">
+    <div class="wrap">
+      <article class="thanks-card">
+        <p class="kicker">
+          <span class="dot" aria-hidden="true"></span>
+          Solicitud recibida · Madrid
+        </p>
+        <h1>¡Gracias! Ya tenemos tu mensaje.</h1>
+        <p class="thanks-lead">
+          Te escribiremos personalmente desde Madrid para coordinar tu cita en un <strong>Punto Neutral</strong> de tu barrio o responder tu consulta. Recuerda que no tienes que pagar nada por adelantado.
+        </p>
+
+        <ul class="thanks-steps" aria-label="Próximos pasos de tu custodia">
+          <li>
+            <span class="ico-ok" aria-hidden="true">✓</span>
+            <span><strong>1. Elegimos un Punto Neutral contigo:</strong> una cafetería, plaza o comercio cercano en tu barrio, sin acercarnos nunca a tu portal.</span>
+          </li>
+          <li>
+            <span class="ico-ok" aria-hidden="true">✓</span>
+            <span><strong>2. Precintado VOID y firma cruzada:</strong> en persona introduces tu llave de repuesto en el sobre opaco inviolable y firmas sobre el cierre.</span>
+          </li>
+          <li>
+            <span class="ico-ok" aria-hidden="true">✓</span>
+            <span><strong>3. Privacidad Zero-Address activa:</strong> tu sobre se archiva únicamente con un código aleatorio <code>X.X.X</code> y definimos tu Palabra Clave verbal.</span>
+          </li>
+        </ul>
+
+        <div class="zero-address-banner" role="note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L19 6V12C19 16.5 16 19.8 12 21.2C8 19.8 5 16.5 5 12V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.8 12.2L11 14.4L15.4 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p><strong>¿Quieres agilizar la cita o pedir el envío de una llave ya custodiada?</strong> Escríbenos ahora por WhatsApp o llámanos al <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a> (recuerda indicar solo tu barrio o Punto Neutral, nunca tu calle).</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20custodia%20de%20llaves.%20(origen%3A%20gracias-hero)">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            Hablar por WhatsApp
+          </a>
+          <a class="btn btn-outline" href="index.html">Volver al inicio</a>
+        </div>
+      </article>
+    </div>
   </main>
+
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="brand" href="index.html"><span class="brand-name">SecurLlave</span></a>
-        <p style="margin-top:10px;max-width:36ch">Red de cerrajeros independientes en Madrid Norte. El cliente paga a SecurLlave.</p>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#12325B"/>
+            <path d="M32 11L15 17.5V30.5C15 41.8 22.2 50.2 32 53.5C41.8 50.2 49 41.8 49 30.5V17.5L32 11Z" stroke="#7CE8C8" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="32" cy="26" r="5.5" stroke="#FFFFFF" stroke-width="3.4"/>
+            <path d="M32 31.5V45M32 38H37.5M32 43H36.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">SecurLlave</span>
+        </a>
+        <p class="footer-tagline">
+          Custodia física segura de llaves en Madrid con privacidad Zero-Address, sobre precintado VOID con tu firma y entrega en Punto Neutral mediante PIN 2FA.
+        </p>
       </div>
+
       <div>
+        <p class="footer-heading">Servicio</p>
         <ul class="footer-links">
-          <li><a href="index.html#fuera">Me he quedado fuera</a></li>
-          <li><a href="index.html#custodia">Guarda tu llave</a></li>
-          <li><a href="index.html#precios">Precios</a></li>
-          <li><a href="index.html#zonas">Zonas</a></li>
-          <li><a href="cerrajeros.html">Únete a la red</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="index.html#seguridad">Seguridad en 5 Capas</a></li>
+          <li><a href="index.html#planes">Planes desde __P_PLAN_BASICO €/año</a></li>
+          <li><a href="index.html#empresas">Soluciones Empresas (B2B)</a></li>
+          <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="index.html#nosotros">Sobre nosotros</a></li>
         </ul>
       </div>
+
       <div>
+        <p class="footer-heading">Contacto y legal</p>
         <ul class="footer-legal">
+          <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
+          <li><a href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20gracias-pie)">WhatsApp: __WA_DISPLAY__</a></li>
+          <li><a href="tel:+__WA_DIGITS__">Teléfono: __WA_DISPLAY__</a></li>
           <li><a href="aviso-legal.html">Aviso legal</a></li>
-          <li><a href="terminos.html">Términos y condiciones</a></li>
           <li><a href="privacidad.html">Política de privacidad</a></li>
           <li><a href="cookies.html">Política de cookies</a></li>
+          <li><a href="terminos.html">Términos y condiciones</a></li>
           <li><button type="button" class="footer-cookie" data-cookie-settings>Configurar cookies</button></li>
-          <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
-          <li><a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a></li>
         </ul>
       </div>
     </div>
+
     <div class="wrap footer-meta">
-      <p>© 2026 SecurLlave · securllave.com · securllave.es · securllave.app</p>
+      <p>© 2026 SecurLlave · Ignacio Mondragón Ara · Madrid</p>
+      <p>securllave.com · securllave.es · securllave.app</p>
     </div>
   </footer>
-  <div class="dock" role="region" aria-label="Contacto rápido">
-    <a class="btn btn-wa" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20gracias-barra)">WhatsApp</a>
-    <a class="btn btn-call" href="tel:+__WA_DIGITS__">Llamar</a>
+
+  <div class="dock" role="region" aria-label="Acciones rápidas">
+    <a class="btn btn-primary" href="index.html#solicitar">Guardar mi llave</a>
+    <a class="btn btn-outline" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20gracias-barra)">WhatsApp</a>
   </div>
-  <a class="wa-float" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20flotante-gracias)" aria-label="WhatsApp: me he quedado fuera de casa">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+
+  <a class="wa-float" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20flotante-gracias)" aria-label="Hablar por WhatsApp sobre custodia de llaves">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    </svg>
   </a>
+
   <script src="js/whatsapp-number.js"></script>
   <script src="js/precios-public.js"></script>
   <script src="js/cookies.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

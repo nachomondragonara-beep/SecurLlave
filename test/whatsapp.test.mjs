@@ -309,7 +309,10 @@ test("custodia y cerrajero no entran en las cinco preguntas", async () => {
   const custody = session();
   await custody.post(envelope([textMessage("c1", "Hola, quiero información de la custodia de llaves. (origen: inicio-custodia)")]));
   const said = textBodies(custody.fetchImpl).join("\n");
-  assert.match(said, /29 €/);
+  assert.match(said, /7 € al año/);
+  assert.match(said, /23 € al año/);
+  assert.equal(said.includes("29 €"), false);
+  assert.equal(said.includes("59 €"), false);
   assert.match(said, /privacidad/);
   assert.equal(said.includes("1/5"), false);
   assert.equal(custody.fetchImpl.sheets()[0].json.segmento, "Custodia WhatsApp");
@@ -350,10 +353,10 @@ test("cada enlace de WhatsApp lleva saludo y origen, y hay botón flotante", () 
   assert.ok(decoded.some((text) => text.includes("origen: inicio-custodia")));
   assert.ok(decoded.some((text) => text.includes("custodia de llaves")));
   assert.ok(decoded.some((text) => text.includes("origen: inicio-hero")));
-  assert.match(index, /img\/whatsapp\/puertas\.png/);
-  assert.match(index, /img\/whatsapp\/cerraduras\.png/);
-  assert.match(index, /¿Dónde estás\?/);
-  assert.match(index, /¿Qué ha pasado\?/);
+  assert.doesNotMatch(index, /cerraj|apertura|fresad|duplicad/i);
+  assert.match(index, /Zero-Address/);
+  assert.match(index, /VOID/);
+  assert.match(index, /Punto Neutral/);
   const doors = readFileSync(new URL("img/whatsapp/puertas.png", root));
   const locks = readFileSync(new URL("img/whatsapp/cerraduras.png", root));
   assert.equal(doors.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
@@ -395,11 +398,35 @@ test("el número público sale de una sola línea y se puede sustituir", async (
   assert.match(distIndex, /600 111 222/);
   assert.equal(distIndex.includes("__WA_"), false);
   assert.equal(distIndex.includes("__P_"), false);
-  assert.match(distIndex, /105 €/);
+  assert.match(distIndex, /7 €/);
+  assert.match(distIndex, /23 €/);
+  assert.match(distIndex, /A medida/);
+  assert.match(distIndex, /24,90 €/);
+  assert.doesNotMatch(distIndex, /cerraj/i);
   assert.equal(distIndex.includes("89 €"), false);
   assert.equal(distIndex.includes("35 €"), false);
+  assert.equal(distIndex.includes("29 €"), false);
+  assert.equal(distIndex.includes("59 €"), false);
+  const distTerminos = readFileSync(new URL("../dist/terminos.html", import.meta.url), "utf8");
+  assert.equal(distTerminos.includes("__P_"), false);
+  assert.match(distTerminos, /Plan Básico, 7 € al año/);
+  assert.match(distTerminos, /Plan Intermedio, 23 € al año/);
   const distNumber = readFileSync(new URL("../dist/js/whatsapp-number.js", import.meta.url), "utf8");
   assert.match(distNumber, /34600111222/);
+  const preciosPublic = readFileSync(new URL("js/precios-public.js", root), "utf8");
+  assert.match(preciosPublic, /"__P_PLAN_BASICO": "7"/);
+  assert.match(preciosPublic, /"__P_PLAN_INTERMEDIO": "23"/);
+  assert.match(preciosPublic, /"__P_PLAN_EMPRESA": "A medida"/);
+  const { CUSTODY_PLANS, PLAN_BASICO_EUR, PLAN_INTERMEDIO_EUR, applyPricePlaceholders } = await import("../lib/precios.mjs");
+  assert.equal(PLAN_BASICO_EUR, 7);
+  assert.equal(PLAN_INTERMEDIO_EUR, 23);
+  assert.equal(CUSTODY_PLANS.basico.priceEur, 7);
+  assert.equal(CUSTODY_PLANS.intermedio.priceEur, 23);
+  assert.equal(CUSTODY_PLANS.empresa.priceLabel, "A medida");
+  assert.equal(
+    applyPricePlaceholders("Básico __P_PLAN_BASICO € / Intermedio __P_PLAN_INTERMEDIO__ € / Empresa __P_PLAN_EMPRESA"),
+    "Básico 7 € / Intermedio 23 € / Empresa A medida",
+  );
   const docs = readFileSync(new URL("docs/WHATSAPP_SETUP.md", root), "utf8");
   assert.match(docs, /105 €/);
   assert.match(docs, /45 €/);
@@ -407,7 +434,7 @@ test("el número público sale de una sola línea y se puede sustituir", async (
   assert.equal(docs.includes("89 €"), false);
   for (const file of files) {
     const page = readFileSync(new URL(file, root), "utf8");
-    for (const oldPrice of ["89 €", "129 €", "139 €", "159 €", "169 €", "35 €"]) {
+    for (const oldPrice of ["89 €", "129 €", "139 €", "159 €", "169 €", "35 €", "29 €", "59 €"]) {
       assert.equal(page.includes(oldPrice), false, `${file} aún tiene ${oldPrice}`);
     }
   }

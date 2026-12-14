@@ -1,5 +1,5 @@
-/* SecurLlave: menú, aparición al hacer scroll y envío de formularios.
-   El webhook de Google Apps Script se mantiene con el mismo contrato (tipo "lead"). */
+/* SecurLlave: menú, preselección de planes, aparición al hacer scroll y envío de formularios.
+   El webhook de Google Apps Script mantiene el contrato JSON con tipo "lead". */
 (function () {
   document.documentElement.classList.add("js");
 
@@ -24,32 +24,28 @@
     Object.keys(prices).forEach(function (key) {
       map[key] = String(prices[key]);
     });
-    return Object.keys(map).sort(function (a, b) { return b.length - a.length; }).map(function (key) {
-      return { key: key, value: map[key] };
+    return map;
+  }
+
+  function applyToken(text, map) {
+    return text.replace(/__(?:WA|P)_[A-Z0-9_]+/g, function (match) {
+      return Object.prototype.hasOwnProperty.call(map, match) ? map[match] : match;
     });
   }
 
-  function applyToken(text, pairs) {
-    var out = text;
-    for (var i = 0; i < pairs.length; i += 1) {
-      if (out.indexOf(pairs[i].key) !== -1) out = out.split(pairs[i].key).join(pairs[i].value);
-    }
-    return out;
-  }
-
   function fillPublicFigures() {
-    var pairs = tokenMap();
-    if (!pairs.length) return;
+    var map = tokenMap();
+    if (!Object.keys(map).length) return;
     var walk = function (node) {
       if (node.nodeType === 3) {
-        if (node.nodeValue.indexOf("__") !== -1) node.nodeValue = applyToken(node.nodeValue, pairs);
+        if (node.nodeValue.indexOf("__") !== -1) node.nodeValue = applyToken(node.nodeValue, map);
         return;
       }
       if (node.nodeType !== 1 || node.tagName === "SCRIPT" && node.src) return;
       if (node.attributes) {
         for (var i = 0; i < node.attributes.length; i += 1) {
           var attr = node.attributes[i];
-          if (attr.value.indexOf("__") !== -1) attr.value = applyToken(attr.value, pairs);
+          if (attr.value.indexOf("__") !== -1) attr.value = applyToken(attr.value, map);
         }
       }
       var child = node.firstChild;
@@ -96,6 +92,19 @@
     });
   }
 
+  document.querySelectorAll("[data-plan-slot]").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      var slot = trigger.getAttribute("data-plan-slot");
+      var selectId = slot === "empresa" && trigger.getAttribute("href") === "#form-contacto"
+        ? "select-plan-contacto"
+        : "select-plan-custodia";
+      var select = document.getElementById(selectId);
+      if (!select) return;
+      var opt = select.querySelector('[data-plan-option="' + slot + '"]');
+      if (opt) select.value = opt.value;
+    });
+  });
+
   var revealables = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
     revealables.forEach(function (el) { el.classList.add("is-in"); });
@@ -117,9 +126,19 @@
     return (fd.get(name) || "").toString().trim();
   }
 
-  function notesFrom(fd) {
-    var skip = { "form-name": 1, "bot-field": 1, name: 1, email: 1, phone: 1 };
+  function classifyPlan(raw) {
+    var lower = String(raw || "").toLowerCase();
+    if (lower.indexOf("intermedio") !== -1) return "Intermedio";
+    if (lower.indexOf("empresa") !== -1) return "Empresa";
+    if (lower.indexOf("básico") !== -1 || lower.indexOf("basico") !== -1) return "Básico";
+    return raw ? "Consulta" : "Particular";
+  }
+
+  function notesFrom(fd, planValue, zonaValue) {
+    var skip = { "form-name": 1, "bot-field": 1, name: 1, email: 1, phone: 1, plan: 1, profile: 1, zona: 1 };
     var lines = [];
+    if (planValue) lines.push("plan: " + planValue);
+    if (zonaValue) lines.push("barrio_cp: " + zonaValue);
     fd.forEach(function (value, key) {
       if (skip[key]) return;
       if (typeof File !== "undefined" && value instanceof File) {
@@ -130,6 +149,66 @@
       if (text) lines.push(key + ": " + text);
     });
     return lines.join("\n");
+  }
+
+  function buildLeadPayload(formName, fd) {
+    var nombre = field(fd, "name");
+    var email = field(fd, "email");
+    var telefono = field(fd, "phone");
+    var zona = field(fd, "zona");
+    var rawPlan = field(fd, "plan") || field(fd, "profile");
+    var planNivel = classifyPlan(rawPlan);
+    var planDetalle = rawPlan || "Particular";
+    var mensajeUsuario = field(fd, "message");
+    var notas = notesFrom(fd, rawPlan, zona);
+
+    var canal = formName === "custodia" ? "Web Custodia" : "Web Contacto";
+    var segmento = formName === "custodia"
+      ? ("Custodia · " + (planNivel !== "Particular" ? planNivel : planDetalle))
+      : planDetalle;
+    var empresa = formName === "custodia"
+      ? ("Custodia (" + planNivel + ")")
+      : (planNivel === "Empresa" ? "Empresa" : planNivel);
+
+    var headerParts = [];
+    if (rawPlan) headerParts.push("Plan: " + rawPlan);
+    if (zona) headerParts.push("Barrio/CP: " + zona);
+    var mensajeFinal = mensajeUsuario
+      ? (headerParts.length ? "[" + headerParts.join(" · ") + "] " + mensajeUsuario : mensajeUsuario)
+      : notas;
+
+    return {
+      tipo: "lead",
+      nombre: nombre,
+      empresa: empresa,
+      email: email,
+      telefono: telefono,
+      plan: planDetalle,
+      plan_nivel: planNivel,
+      zona: zona,
+      barrio_cp: zona,
+      segmento: segmento,
+      canal: canal,
+      responsable: "info@securllave.com",
+      mensaje: mensajeFinal,
+      notas: notas || mensajeUsuario
+    };
+  }
+
+  function buildNetlifyParams(formName, fd) {
+    var rawPlan = field(fd, "plan") || field(fd, "profile");
+    var body = new URLSearchParams();
+    fd.forEach(function (value, key) {
+      if (typeof File !== "undefined" && value instanceof File) return;
+      if (key === "plan" && !String(value || "").trim() && rawPlan) {
+        body.append("plan", rawPlan);
+        return;
+      }
+      body.append(key, value);
+    });
+    if (!body.has("plan") && rawPlan) body.append("plan", rawPlan);
+    if (!body.has("form-name")) body.append("form-name", formName);
+    return body;
   }
 
   function showStatus(form, kind, message) {
@@ -159,62 +238,29 @@
 
       var fd = new FormData(form);
       var formName = form.getAttribute("name") || "contacto";
-      var nombre = field(fd, "name");
-      var email = field(fd, "email");
-      var telefono = field(fd, "phone");
-      var mensaje = field(fd, "message");
-      var perfil = field(fd, "profile") || "Particular";
-      var notas = notesFrom(fd);
-      var segmento = perfil;
-      var canal = "Web Contacto";
-      var empresa = perfil;
-
-      if (formName === "custodia") {
-        segmento = "Custodia / lista de espera";
-        canal = "Web Custodia";
-        empresa = "Custodia";
-      } else if (formName === "cerrajero") {
-        segmento = "Cerrajero (oferta)";
-        canal = "Web Cerrajeros";
-        empresa = perfil || "Cerrajero";
-      }
-
-      var payload = {
-        tipo: "lead",
-        nombre: nombre,
-        empresa: empresa,
-        email: email,
-        telefono: telefono,
-        segmento: segmento,
-        canal: canal,
-        responsable: "info@securllave.com",
-        mensaje: mensaje || notas,
-        notas: notas || mensaje
-      };
+      var payload = buildLeadPayload(formName, fd);
+      var body = buildNetlifyParams(formName, fd);
 
       var sheetsOk = false;
       var netlifyOk = false;
 
-      enviarAGoogleSheets(payload).then(function () {
+      var sheetsReq = enviarAGoogleSheets(payload).then(function () {
         sheetsOk = true;
       }).catch(function (err) {
         console.warn("Sheets webhook warning:", err);
-      }).then(function () {
-        var body = new URLSearchParams();
-        fd.forEach(function (value, key) {
-          body.append(key, value);
-        });
-        if (!body.has("form-name")) body.append("form-name", formName);
-        return fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: body.toString()
-        }).then(function (res) {
-          netlifyOk = res.ok;
-        });
+      });
+
+      var netlifyReq = fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
+      }).then(function (res) {
+        netlifyOk = res.ok;
       }).catch(function (err) {
         console.warn("Netlify Forms warning:", err);
-      }).then(function () {
+      });
+
+      Promise.all([sheetsReq, netlifyReq]).then(function () {
         if (button) {
           button.disabled = false;
           button.textContent = original;

@@ -6,22 +6,35 @@ import { applyWhatsappPlaceholders, whatsappIdentity } from "../lib/whatsapp/pho
 import { spawnSync } from "node:child_process";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-spawnSync(process.execPath, ["scripts/sync-whatsapp-number.mjs"], { cwd: root, stdio: "inherit" });
+const sync = spawnSync(process.execPath, ["scripts/sync-whatsapp-number.mjs"], { cwd: root, stdio: "inherit" });
+if (sync.status !== 0) {
+  throw new Error(`Falló sync-whatsapp-number.mjs (código ${sync.status})`);
+}
 const phone = whatsappIdentity(process.env.WHATSAPP_PUBLIC_NUMBER || "");
 const dist = path.join(root, "dist");
+const RETIRED_HTML = new Set(["cerrajeros.html", "alta-cerrajero.html"]);
+const RETIRED_JS = new Set(["alta-cerrajero.js", "alta-validate.js"]);
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
 const names = await readdir(root);
 for (const name of names) {
-  if (name.endsWith(".html")) await cp(path.join(root, name), path.join(dist, name));
+  if (name.endsWith(".html") && !RETIRED_HTML.has(name)) {
+    await cp(path.join(root, name), path.join(dist, name));
+  }
 }
 for (const name of ["robots.txt", "sitemap.xml", "_redirects"]) {
   await cp(path.join(root, name), path.join(dist, name));
 }
-for (const dir of ["css", "js", "assets", "img"]) {
+for (const dir of ["css", "assets", "img"]) {
   await cp(path.join(root, dir), path.join(dist, dir), { recursive: true });
+}
+await mkdir(path.join(dist, "js"), { recursive: true });
+for (const name of await readdir(path.join(root, "js"))) {
+  if (!RETIRED_JS.has(name)) {
+    await cp(path.join(root, "js", name), path.join(dist, "js", name), { recursive: true });
+  }
 }
 
 async function bake(dir) {
@@ -36,7 +49,12 @@ async function bake(dir) {
     if (!/\.(html|js|mjs)$/.test(entry.name)) continue;
     const text = await readFile(full, "utf8");
     if (!text.includes("__WA_") && !text.includes("__P_")) continue;
-    await writeFile(full, applyPricePlaceholders(applyWhatsappPlaceholders(text, phone)));
+    const baked = applyPricePlaceholders(applyWhatsappPlaceholders(text, phone));
+    const unresolved = baked.match(/__(?:WA|P)_[A-Z0-9_]+/);
+    if (unresolved) {
+      throw new Error(`Token sin hornear en ${path.relative(root, full)}: ${unresolved[0]}`);
+    }
+    await writeFile(full, baked);
   }
 }
 await bake(dist);

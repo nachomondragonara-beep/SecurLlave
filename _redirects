@@ -1,7 +1,9 @@
-/cerrajeros   /cerrajeros.html   200
-/alta-cerrajero /alta-cerrajero.html 200
-/terminos     /terminos.html     200
-/privacidad   /privacidad.html   200
-/aviso-legal  /aviso-legal.html  200
-/cookies      /cookies.html      200
-/gracias      /gracias.html      200
+/cerrajeros          /                  301!
+/cerrajeros.html     /                  301!
+/alta-cerrajero      /                  301!
+/alta-cerrajero.html /                  301!
+/terminos            /terminos.html     200
+/privacidad          /privacidad.html   200
+/aviso-legal         /aviso-legal.html  200
+/cookies             /cookies.html      200
+/gracias             /gracias.html      200

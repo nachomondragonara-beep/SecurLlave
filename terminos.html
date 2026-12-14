@@ -5,361 +5,326 @@
   <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Términos y condiciones | SecurLlave</title>
-  <meta name="description" content="Términos y condiciones de SecurLlave para consumidores: precio cerrado con IVA, pago a SecurLlave, cancelación, desistimiento y la excepción de reparación urgente del artículo 103 del TRLGDCU, custodia de llaves y condiciones de la red de cerrajeros.">
+  <meta name="description" content="Términos y condiciones de SecurLlave para la custodia física segura de llaves en Madrid: protocolo Zero-Address, sobre precintado VOID, planes anuales con IVA incluido, entregas en Punto Neutral con PIN 2FA y derecho de desistimiento de 14 días.">
   <link rel="canonical" href="https://securllave.com/terminos">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#020D24">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="skip" href="#contenido">Saltar al contenido principal</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="SecurLlave, inicio">
-        <span class="brand-name">SecurLlave</span>
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0B2545"/>
+          <path d="M32 11L15 17.5V30.5C15 41.8 22.2 50.2 32 53.5C41.8 50.2 49 41.8 49 30.5V17.5L32 11Z" stroke="#7CE8C8" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="26" r="5.5" stroke="#FFFFFF" stroke-width="3.4"/>
+          <path d="M32 31.5V45M32 38H37.5M32 43H36.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SecurLlave</span>
+          <span class="brand-tag">Custodia segura · Madrid</span>
+        </span>
       </a>
+
       <nav class="nav-desktop" aria-label="Principal">
         <a href="aviso-legal.html">Aviso legal</a>
         <a href="terminos.html" aria-current="page">Términos</a>
         <a href="privacidad.html">Privacidad</a>
         <a href="cookies.html">Cookies</a>
       </nav>
+
       <div class="header-actions">
-        <a class="btn btn-ghost" href="index.html">Inicio</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">Menú</button>
+        <a class="btn btn-primary btn-header-cta" href="index.html#solicitar">Guardar mi llave</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Menú
+        </button>
       </div>
     </div>
-    <nav id="menu-panel" class="menu-panel" aria-label="Móvil">
-      <a href="index.html">Inicio</a>
+
+    <nav id="menu-panel" class="menu-panel" aria-label="Menú móvil">
+      <a href="index.html">Volver al inicio</a>
       <a href="aviso-legal.html">Aviso legal</a>
       <a href="terminos.html" aria-current="page">Términos y condiciones</a>
       <a href="privacidad.html">Política de privacidad</a>
       <a href="cookies.html">Política de cookies</a>
-      <a href="cerrajeros.html">Cerrajeros</a>
+      <a class="menu-cta" href="index.html#solicitar">Guardar mi llave</a>
     </nav>
   </header>
+
   <main class="prose" id="contenido">
     <div class="wrap">
-      <p class="kicker">Contratación</p>
+      <p class="kicker">Condiciones de contratación · Custodia física</p>
       <h1>Términos y condiciones</h1>
-      <p>Última actualización: <time datetime="2026-12">diciembre 2026</time>.</p>
-      <p>Estas condiciones regulan la contratación con personas consumidoras de la apertura de puertas y de la custodia de una copia de llave, y publican las condiciones informativas de la red de cerrajeros. Se han redactado sobre el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios, aprobado por el Real Decreto Legislativo 1/2007 (TRLGDCU), en la versión consolidada aplicable en diciembre de 2026, la Ley 7/1998 de condiciones generales de la contratación, y los artículos 23 y siguientes de la Ley 34/2002 (LSSI-CE) para la contratación por medios electrónicos.</p>
-      <ul class="toc">
-        <li><a href="#identificacion">1. Quién contrata</a></li>
-        <li><a href="#papel">2. Qué papel tiene SecurLlave</a></li>
-        <li><a href="#servicios">3. Servicios y zona</a></li>
+      <p class="prose-meta">Última actualización: <time datetime="2026-12">diciembre 2026</time></p>
+      <p>Estas condiciones regulan la contratación del servicio de <strong>custodia física segura de llaves en Madrid</strong> ofrecido por SecurLlave a personas consumidoras y, en lo aplicable, a clientes empresariales. Se redactan conforme al texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios, aprobado por el Real Decreto Legislativo 1/2007 (TRLGDCU), la Ley 7/1998 sobre condiciones generales de la contratación y la Ley 34/2002 (LSSI-CE).</p>
+
+      <ul class="toc" aria-label="Índice de los términos y condiciones">
+        <li><a href="#identificacion">1. Quién presta el servicio y ámbito</a></li>
+        <li><a href="#objeto">2. Objeto del servicio: Guarda Llaves Puro</a></li>
+        <li><a href="#zonas">3. Zona operativa y Puntos Neutrales</a></li>
         <li><a href="#precontractual">4. Información previa al contrato</a></li>
-        <li><a href="#precio">5. Precio, impuestos y franjas</a></li>
-        <li><a href="#descripcion">6. Lo que tiene que describir el cliente</a></li>
-        <li><a href="#perfeccion">7. Cómo se cierra el contrato y cómo se paga</a></li>
-        <li><a href="#ejecucion">8. Cómo se hace la apertura</a></li>
-        <li><a href="#puerta-distinta">9. Si la puerta no es la descrita</a></li>
-        <li><a href="#cancelacion">10. Cancelación y __P_SALIDA__ €</a></li>
-        <li><a href="#desistimiento">11. Desistimiento y reparación urgente</a></li>
-        <li><a href="#custodia">12. Custodia de la copia de llave</a></li>
-        <li><a href="#factura">13. Factura</a></li>
-        <li><a href="#responsabilidad">14. Responsabilidad</a></li>
-        <li><a href="#valoraciones">15. Valoraciones</a></li>
-        <li><a href="#reclamaciones">16. Reclamaciones, hojas y arbitraje</a></li>
-        <li><a href="#colaboradores">17. Cerrajeros colaboradores</a></li>
-        <li><a href="#cambios">18. Cambios de la tarifa y de estas condiciones</a></li>
-        <li><a href="#ley">19. Ley, idioma y juzgados</a></li>
+        <li><a href="#planes-precios">5. Planes anuales, precios e impuestos</a></li>
+        <li><a href="#contratacion-pago">6. Solicitud web, alta presencial y pago</a></li>
+        <li><a href="#protocolo">7. Protocolo de seguridad en 5 Capas y llaves admitidas</a></li>
+        <li><a href="#entregas">8. Solicitud de entrega en Punto Neutral y personas autorizadas</a></li>
+        <li><a href="#duracion-baja">9. Duración anual, ausencia de renovación tácita y baja</a></li>
+        <li><a href="#desistimiento">10. Derecho de desistimiento (14 días naturales)</a></li>
+        <li><a href="#factura">11. Facturación</a></li>
+        <li><a href="#responsabilidad">12. Responsabilidad, incidencias y garantías</a></li>
+        <li><a href="#reclamaciones">13. Reclamaciones, hojas oficiales y arbitraje</a></li>
+        <li><a href="#cambios">14. Cambios de tarifas y condiciones</a></li>
+        <li><a href="#ley">15. Ley aplicable, idioma y jurisdicción</a></li>
       </ul>
 
-      <h2 id="identificacion">1. Quién contrata</h2>
-      <p>El prestador es Ignacio Mondragón Ara, persona física, autónomo, NIF 51195804N, nombre comercial SecurLlave, con domicilio en Avenida Isabel de Valois, 76, 28050 Madrid. Correo: <a href="mailto:info@securllave.com">info@securllave.com</a>. Teléfono: <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>, a tarifa de su operador, sin sobrecoste. El mismo domicilio sirve para las reclamaciones. Más datos, en el <a href="aviso-legal.html">aviso legal</a>.</p>
-      <p>Estas condiciones se dirigen a consumidores: personas físicas que actúan con un propósito ajeno a su actividad comercial, empresarial, oficio o profesión (artículo 3 del TRLGDCU). Quien contrata para su actividad profesional no queda cubierto por las normas imperativas de consumo; en ese caso se aplica lo que se pacte por escrito y, en su defecto, el Código Civil y el Código de Comercio.</p>
+      <h2 id="identificacion">1. Quién presta el servicio y ámbito</h2>
+      <p>El prestador directo del servicio es <strong>Ignacio Mondragón Ara</strong>, empresario individual (autónomo), NIF 51195804N, que opera bajo el nombre comercial <strong>SecurLlave</strong>, con domicilio a efectos legales y de reclamaciones en Avenida Isabel de Valois, 76, 28050 Madrid. Correo electrónico: <a href="mailto:info@securllave.com">info@securllave.com</a>. Teléfono y WhatsApp: <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a> (sin tarificación adicional). Más datos identificativos en el <a href="aviso-legal.html">aviso legal</a>.</p>
+      <p>Estas condiciones están redactadas prioritariamente para personas consumidoras (artículo 3 del TRLGDCU). En el <strong>Plan Empresa (B2B)</strong>, para clientes que contratan dentro de su actividad empresarial o profesional (aseguradoras de hogar, gestores de alquiler temporal, flotas de renting de vehículos o grandes tenedores), regirán las condiciones particulares acordadas por escrito en su presupuesto comercial y, supletoriamente, estas condiciones, el Código de Comercio y el Código Civil.</p>
 
-      <h2 id="papel">2. Qué papel tiene SecurLlave</h2>
-      <p>SecurLlave es una plataforma de intermediación en Madrid Norte. Coordina una red de cerrajeros independientes, cierra el precio con el cliente antes de que nadie salga y cobra el importe íntegro. Después paga al cerrajero. A efectos de facturación frente al cliente, SecurLlave actúa como principal: el cliente contrata y paga a SecurLlave, no al cerrajero en la puerta.</p>
-      <p>El trabajo material de apertura lo hace un cerrajero de la red, cuyo nombre se comunica antes de que salga. SecurLlave no tiene un taller propio. Esa organización no quita al cliente los derechos que la ley reconoce frente al empresario con quien contrata. Esos derechos no se desplazan al cerrajero para hacer más difícil la reclamación.</p>
-
-      <h2 id="servicios">3. Servicios y zona</h2>
-      <p>Hay dos servicios distintos. La custodia no va incluida en la apertura.</p>
+      <h2 id="objeto">2. Objeto del servicio: Guarda Llaves Puro</h2>
+      <p>SecurLlave presta exclusivamente un servicio presencial de <strong>custodia física disociada y logística bajo demanda de llaves y mandos de acceso</strong> que el propio cliente ya posee y entrega voluntariamente.</p>
       <ul>
-        <li><strong>Apertura</strong> de la puerta que el cliente describe, al precio cerrado de la tarifa para ese caso, en las zonas publicadas.</li>
-        <li><strong>Custodia</strong> de una copia de llave, con entrega en un punto neutral mediante un PIN.</li>
+        <li>SecurLlave actúa como prestador directo frente al cliente, sin intermediar trabajos en el domicilio ni acudir jamás a la puerta o portal del inmueble.</li>
+        <li>SecurLlave <strong>no fabrica ni talla llaves</strong>, ni realiza intervenciones técnicas sobre puertas o sistemas de cierre.</li>
+        <li>El servicio comprende: (a) la recogida inicial en mano en un Punto Neutral público de la zona operativa, (b) el precintado delante del cliente en sobre opaco inviolable <code>VOID</code> con su firma cruzada y su custodia durante __P_CUSTODIA_MESES meses bajo código anónimo <code>X.X.X</code>, y (c) cuando el cliente lo solicite aparte, el transporte y entrega del sobre cerrado en un Punto Neutral tras verificar su Palabra Clave y un código PIN 2FA de un solo uso.</li>
       </ul>
-      <p>Las zonas son Sanchinarro, Hortaleza, Las Tablas, Barrio del Pilar, Alcobendas, San Sebastián de los Reyes y La Moraleja. No se cubre toda la ciudad de Madrid. Si la dirección queda fuera, se dice antes de cobrar.</p>
-      <p>El precio cerrado de la apertura no incluye, salvo que se haya dicho dentro del precio aceptado, el cambio de bombín, materiales ni un trabajo distinto del descrito.</p>
+
+      <h2 id="zonas">3. Zona operativa y Puntos Neutrales</h2>
+      <p>El servicio de recogida inicial y de entregas urgentes bajo demanda se presta en <strong>Madrid Norte</strong> (Sanchinarro, Hortaleza, Las Tablas, Barrio del Pilar, Alcobendas y San Sebastián de los Reyes) y <strong>Madrid Capital</strong>. Si un código postal quedase fuera de cobertura operativa en el momento de la solicitud, se informará expresamente al interesado antes de formalizar ningún alta ni realizar cobro alguno.</p>
+      <p>Por seguridad <strong>Zero-Address</strong>, tanto la recogida inicial como cualquier entrega o devolución posterior se realizan siempre en un <strong>Punto Neutral</strong> público acordado con el cliente (cafetería, plaza, estación o establecimiento abierto en su barrio), nunca en el portal ni en la puerta del domicilio.</p>
 
       <h2 id="precontractual">4. Información previa al contrato</h2>
-      <p>Antes de que el cliente quede obligado, SecurLlave facilita la información del artículo 97.1 del TRLGDCU, y la del artículo 60 para cualquier contrato con consumidores. Esta página forma parte del contrato (artículo 97.5) y no se cambia para un servicio ya aceptado, salvo el caso de la puerta distinta. Corresponde a SecurLlave probar que la información se dio.</p>
+      <p>Antes de que la persona consumidora asuma cualquier obligación de pago, SecurLlave pone a su disposición toda la información precontractual exigida por los artículos 60 y 97.1 del TRLGDCU:</p>
       <div class="table-scroll">
         <table>
-          <caption class="sr-only">Dónde está cada dato del artículo 97.1 del TRLGDCU</caption>
+          <caption class="sr-only">Resumen de información precontractual del artículo 97.1 del TRLGDCU</caption>
           <thead>
             <tr>
-              <th scope="col">Información</th>
-              <th scope="col">Dónde está</th>
+              <th scope="col">Aspecto legal</th>
+              <th scope="col">Detalle aplicable en SecurLlave</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Características del servicio (letra a)</td>
-              <td>Apartados 3, 5, 8, 9 y 12, y la página de precios del sitio.</td>
+              <td>Características esenciales del servicio</td>
+              <td>Custodia física anual de llaves en sobre precintado <code>VOID</code> bajo regla Zero-Address y entregas bajo demanda en Punto Neutral con PIN 2FA (apartados 2, 7 y 8).</td>
             </tr>
             <tr>
-              <td>Identidad, nombre comercial, dirección, teléfono y correo (letras b, c y d)</td>
-              <td>Apartado 1. La dirección de reclamaciones es la misma.</td>
+              <td>Identidad, domicilio y contacto</td>
+              <td>Ignacio Mondragón Ara (SecurLlave), Av. Isabel de Valois, 76, 28050 Madrid · <a href="mailto:info@securllave.com">info@securllave.com</a> · __WA_DISPLAY__ (apartado 1).</td>
             </tr>
             <tr>
-              <td>Precio total con impuestos (letra e)</td>
-              <td>Apartado 5. Los precios publicados llevan el IVA incluido. No hay un porte postal distinto del envío urgente de la copia (24,90 €).</td>
+              <td>Precio total con impuestos incluidos</td>
+              <td>Planes anuales desde __P_PLAN_BASICO €/año y envío urgente opcional a __P_ENVIO_URGENTE € por uso, todos con IVA del __P_IVA % incluido (apartado 5).</td>
             </tr>
             <tr>
-              <td>Precio personalizado por decisión automatizada (letra f)</td>
-              <td>No se aplica. El precio es la tarifa publicada para el tipo de puerta y la franja. No se calcula según un perfil de la persona. Quien atiende puede ser una persona desde el primer momento si el cliente lo pide.</td>
+              <td>Personalización automatizada de precios</td>
+              <td>No existe. Todos los consumidores acceden exactamente a las mismas tarifas públicas.</td>
             </tr>
             <tr>
-              <td>Coste del medio de comunicación (letra g)</td>
-              <td>El teléfono no tiene tarificación adicional. WhatsApp depende de la tarifa de datos del cliente, sin un sobreprecio de SecurLlave.</td>
+              <td>Modalidades de contratación y pago</td>
+              <td>El formulario web es una solicitud sin pago en línea; el alta se confirma tras acordar la cita en Punto Neutral y aceptar expresamente el servicio (apartado 6).</td>
             </tr>
             <tr>
-              <td>Pago, ejecución y reclamaciones (letra h)</td>
-              <td>Apartados 7, 8 y 16.</td>
+              <td>Duración y renovación</td>
+              <td>Vigencia anual (__P_CUSTODIA_MESES meses) desde la confirmación del alta. Sin renovación automática por silencio (apartado 9).</td>
             </tr>
             <tr>
-              <td>Idioma (letra i)</td>
+              <td>Derecho de desistimiento</td>
+              <td>14 días naturales desde la celebración del contrato, con modelo oficial incluido en el apartado 10.</td>
+            </tr>
+            <tr>
+              <td>Idioma del contrato</td>
               <td>Castellano.</td>
             </tr>
             <tr>
-              <td>Desistimiento, su ausencia y el coste proporcional si el servicio empieza durante el plazo (letras j, l y m)</td>
-              <td>Apartado 11, con el modelo de formulario. En la apertura urgente pedida por el cliente no hay desistimiento de esa operación (artículo 103.h). En la custodia sí lo hay.</td>
-            </tr>
-            <tr>
-              <td>Coste de devolver bienes (letra k)</td>
-              <td>La apertura no envía un bien. En la custodia, el objeto sigue siendo la copia guardada. Queda por confirmar el coste, si lo hay, de recoger o destruir la copia cuando el cliente desiste después de hecha.</td>
-            </tr>
-            <tr>
-              <td>Garantía legal de conformidad de bienes o de contenidos digitales (letra n)</td>
-              <td>La apertura y la custodia, tal como están descritas, son servicios presenciales. No son un bien, un contenido digital ni un servicio digital. La obligación es hacer el servicio conforme a lo aceptado y a esta información. Queda por confirmar con el abogado que no queda dentro de los artículos 114 y siguientes del TRLGDCU.</td>
-            </tr>
-            <tr>
-              <td>Garantía comercial y posventa (letra ñ)</td>
-              <td>Queda por confirmar. No hay una garantía comercial adicional publicada, ni un plazo de posventa distinto de la reclamación del apartado 16. Si el titular quiere ofrecerla, hay que describirla aquí antes de usarla en la publicidad.</td>
-            </tr>
-            <tr>
-              <td>Códigos de conducta (letra o)</td>
-              <td>Queda por confirmar. No consta adhesión a un código de conducta.</td>
-            </tr>
-            <tr>
-              <td>Duración y, si hay renovación, el aviso de quince días (letra p)</td>
-              <td>La apertura es un servicio puntual. La custodia publicada es anual y, hasta que se confirme otra cosa, no se renueva por silencio. Si en el futuro hubiera renovación automática, el artículo 97.1.p) obliga a avisar con quince días de antelación al fin del plazo para decir que no se renueva.</td>
-            </tr>
-            <tr>
-              <td>Obligaciones mínimas del cliente (letra q)</td>
-              <td>Describir la puerta con veracidad, estar localizable en la dirección y la franja, y pagar el precio aceptado.</td>
-            </tr>
-            <tr>
-              <td>Depósitos o garantías financieras (letra r)</td>
-              <td>No se pide fianza. Queda por confirmar si la pasarela de pago, cuando exista, retiene una preautorización y en qué momento se cobra o se libera.</td>
-            </tr>
-            <tr>
-              <td>Funcionalidad e interoperabilidad de contenidos digitales (letras s y t)</td>
-              <td>No se contrata contenido digital.</td>
-            </tr>
-            <tr>
-              <td>Resolución extrajudicial (letra u)</td>
-              <td>Apartado 16. La adhesión a una junta arbitral está pendiente, así que el arbitraje no es obligatorio para el titular salvo que acepte el caso.</td>
+              <td>Reclamaciones y resolución alternativa</td>
+              <td>Atención directa en un máximo de un mes, hojas de reclamaciones de la Comunidad de Madrid e información sobre arbitraje de consumo (apartado 13).</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>Si el cliente dice que necesita la información de otra manera (por teléfono, más despacio, o con una lectura del precio y del desistimiento), se le facilita antes de aceptar. El artículo 97.1 pide una atención especial cuando la persona consumidora es vulnerable.</p>
-      <p>En WhatsApp o por teléfono el espacio es corto. Antes de cerrar, y como mínimo, se dicen las características, la identidad de SecurLlave, el precio total con IVA, si hay o no desistimiento y la duración (artículo 98.4). El resto, incluido este texto y el modelo de formulario, se facilita con un enlace o por correo. Si es SecurLlave quien llama para cerrar el contrato, al empezar dirá quién llama y que la llamada es para contratar, y el cliente solo quedará obligado cuando acepte por escrito, incluido un SMS o un mensaje equivalente (artículo 98.5 y 98.6). La falta de respuesta no es aceptación (artículo 101).</p>
-      <p>Queda por confirmar el soporte duradero en el que queda la aceptación cuando el contrato se cierra por WhatsApp o por teléfono (el mensaje con el precio, la franja, el enlace a estos términos y el sí del cliente), y cómo se conserva. El artículo 98.7 exige confirmar el contrato en un soporte duradero antes de empezar el servicio, salvo que toda la información del artículo 97.1 ya se hubiera dado en ese soporte. El artículo 100 permite al consumidor anular el contrato si falta esa confirmación. También está pendiente archivar el contrato electrónico y decir cómo el cliente accede después a su copia (artículo 27 de la LSSI-CE).</p>
-      <p>A partir del 25 de enero de 2027 entra en vigor el artículo 106 bis del TRLGDCU, añadido por el Real Decreto-ley 44/2026, de 24 de noviembre. Obligará, en los contratos a distancia celebrados mediante una interfaz en línea, a una función de desistimiento intuitiva, etiquetada de forma inequívoca (la ley pone como ejemplo «desistir del contrato aquí») y no más complicada que la contratación. En diciembre de 2026 la apertura no se cierra en un botón de compra de esta web. Queda por confirmar si el formulario de custodia, o un pago que se añada en la web, entra en ese artículo y, si entra, hay que tener la función antes de esa fecha. Hasta entonces, el desistimiento se ejerce por el correo o por el formulario del apartado 11.</p>
+      <p>Cuando el alta se cierre con apoyo de comunicaciones a distancia (correo electrónico o WhatsApp), SecurLlave remitirá al cliente confirmación del contrato y enlace permanente a estas condiciones en soporte duradero conforme al artículo 98.7 del TRLGDCU. Asimismo, de cara a la entrada en vigor del artículo 106 bis del TRLGDCU el 25 de enero de 2027 para contratos celebrados íntegramente mediante interfaz en línea, mientras el alta no se abone mediante botón de compra directa en la web el ejercicio del desistimiento y de la baja está disponible de forma directa por correo electrónico o mediante el formulario del apartado 10.</p>
 
-      <h2 id="precio">5. Precio, impuestos y franjas</h2>
-      <p>El precio que se comunica antes de que salga el cerrajero es el precio final del caso descrito, IVA incluido, con factura. No se renegocia en la puerta si la situación es la que el cliente describió.</p>
-      <p>Día laborable: lunes a viernes, de __P_DIA_DESDE__ a __P_DIA_HASTA__. Noche, fin de semana y festivo son una sola franja. La noche es de __P_DIA_HASTA__ a __P_DIA_DESDE__. Festivo: fiestas nacionales, de la Comunidad de Madrid y locales de la zona. El precio es el de la franja en la que se pide el servicio, IVA incluido. Si en ese momento no hay un cerrajero de guardia, se dice antes de cobrar.</p>
+      <h2 id="planes-precios">5. Planes anuales, precios e impuestos</h2>
+      <p>Todos los precios dirigidos a consumidores llevan incluido el <strong>IVA del __P_IVA %</strong>:</p>
       <div class="table-scroll">
         <table>
-          <caption class="sr-only">Tarifa de apertura con IVA incluido</caption>
+          <caption class="sr-only">Tarifas de custodia anual y envíos bajo demanda con IVA incluido</caption>
           <thead>
             <tr>
-              <th scope="col">Servicio</th>
-              <th scope="col">Día laborable</th>
-              <th scope="col">Noche, fin de semana y festivo</th>
+              <th scope="col">Concepto</th>
+              <th scope="col">Capacidad / Alcance</th>
+              <th scope="col">Precio con IVA (__P_IVA %)</th>
+              <th scope="col">Base sin IVA</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Puerta cerrada de golpe</th>
-              <td>__P_GOLPE_DIA__ €</td>
-              <td>__P_GOLPE_OTRA__ €</td>
+              <th scope="row">Plan Básico</th>
+              <td>Custodia de __P_PLAN_BASICO_LLAVES durante __P_CUSTODIA_MESES meses + recogida inicial en Punto Neutral + sobre <code>VOID</code></td>
+              <td>__P_PLAN_BASICO € / año</td>
+              <td>__P_PLAN_BASICO_BASE €</td>
             </tr>
             <tr>
-              <th scope="row">Puerta cerrada con llave</th>
-              <td>__P_LLAVE_DIA__ €</td>
-              <td>__P_LLAVE_OTRA__ €</td>
+              <th scope="row">Plan Intermedio</th>
+              <td>Custodia de __P_PLAN_INTERMEDIO_LLAVES durante __P_CUSTODIA_MESES meses + recogida inicial en Punto Neutral + sobre <code>VOID</code> + entregas autorizadas a terceros con PIN 2FA</td>
+              <td>__P_PLAN_INTERMEDIO € / año</td>
+              <td>__P_PLAN_INTERMEDIO_BASE €</td>
             </tr>
             <tr>
-              <th scope="row">Puerta acorazada</th>
-              <td>__P_ACORAZADA_DIA__ €</td>
-              <td>__P_ACORAZADA_OTRA__ €</td>
+              <th scope="row">Plan Empresa (B2B)</th>
+              <td>__P_PLAN_EMPRESA_LLAVES: aseguradoras de hogar, alquileres temporales, flotas de renting y grandes tenedores</td>
+              <td>__P_PLAN_EMPRESA</td>
+              <td>Según presupuesto B2B</td>
+            </tr>
+            <tr>
+              <th scope="row">Envío urgente bajo demanda</th>
+              <td>Entrega física de tu sobre custodiado en Punto Neutral con validación de Palabra Clave + PIN 2FA (objetivo orientativo ~45 min)</td>
+              <td>__P_ENVIO_URGENTE € / uso</td>
+              <td>__P_ENVIO_URGENTE_BASE €</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>Salida fallida: __P_SALIDA__ €, IVA incluido, solo en el caso del apartado 10.</p>
-      <p>Custodia: plan básico, 29 € al año, hasta 2 llaves. Plan familiar, 59 € al año, hasta 5 llaves, con posibilidad de autorizar envíos a familiares o técnicos. Envío urgente de la copia: 24,90 €, IVA incluido, con un objetivo de unos 45 minutos desde que se confirma el punto neutral y sale quien entrega. Ese tiempo es un objetivo, no un minuto garantizado.</p>
-      <p>Queda por confirmar con la asesoría fiscal el régimen del titular y quién emite cada factura entre SecurLlave y el cerrajero. Los precios de cara al cliente se publican con el IVA del 21 % incluido. Un portazo de día de __P_GOLPE_DIA__ € tiene una base de __P_GOLPE_BASE__ €. Es una orientación, no un asesoramiento fiscal.</p>
+      <p>Resumen de planes de custodia: Plan Básico, __P_PLAN_BASICO € al año (__P_PLAN_BASICO_LLAVES durante __P_CUSTODIA_MESES meses, recogida inicial en Punto Neutral incluida). Plan Intermedio, __P_PLAN_INTERMEDIO € al año (__P_PLAN_INTERMEDIO_LLAVES durante __P_CUSTODIA_MESES meses, recogida inicial en Punto Neutral y posibilidad de autorizar entregas a familiares o personas de confianza con PIN 2FA). Plan Empresa: __P_PLAN_EMPRESA, bajo propuesta comercial. El envío urgente por uso cuesta __P_ENVIO_URGENTE €, IVA incluido, y únicamente se factura si el cliente llega a solicitar y confirmar una entrega; si durante los __P_CUSTODIA_MESES meses no necesita ningún envío, no abona ningún importe adicional.</p>
 
-      <h2 id="descripcion">6. Lo que tiene que describir el cliente</h2>
-      <p>Antes de aceptar, el cliente indica con veracidad el tipo de puerta, si está cerrada de golpe o con la llave echada, la dirección y la franja. Si se le pide una foto de la cerradura y puede hacerla con seguridad, la envía. Describir mal la puerta a sabiendas lleva al apartado 9. Un error de buena fe también lleva a ese apartado: no se toca la cerradura y el cliente acepta el precio nuevo o cancela.</p>
+      <h2 id="contratacion-pago">6. Solicitud web, alta presencial y pago</h2>
+      <p>Los botones de los formularios de la web («Solicitar recogida en Punto Neutral» y «Enviar consulta») <strong>no constituyen un pedido en línea con obligación inmediata de pago</strong> en el sentido del artículo 98.2 del TRLGDCU, ni realizan ningún cargo bancario.</p>
+      <p>Tras recibir la solicitud, SecurLlave contacta personalmente con el interesado para acordar día, hora y Punto Neutral en su barrio e informarle del medio de pago habilitado antes de cerrar el alta. El contrato de custodia queda perfeccionado cuando el cliente acepta expresamente el plan y estas condiciones, entrega su llave precintada y firmada en la cita presencial en Punto Neutral y abona el precio anual a SecurLlave.</p>
 
-      <h2 id="perfeccion">7. Cómo se cierra el contrato y cómo se paga</h2>
-      <p>La apertura se perfecciona cuando el cliente, antes de que salga el cerrajero, acepta el precio de forma expresa y acepta estos términos. La aceptación puede ser una casilla, una respuesta clara en WhatsApp o el medio que se habilite. Sin esa aceptación no se despacha al cerrajero. El silencio no vale.</p>
-      <p>El cliente paga a SecurLlave, no al cerrajero en la puerta ni por fuera. Queda fuera de estas condiciones pactar o abonar un precio distinto directamente con el cerrajero. El sitio informa de que el pago es a SecurLlave antes de que empiece el trabajo.</p>
-      <p>Los formularios de la web no son el pedido de pago. «Enviar consulta» y «Solicitar alta» no son un botón de «pedido con obligación de pago». Si en el futuro el pago se hace pulsando un botón en la web, ese botón tendrá que decir «pedido con obligación de pago» o una fórmula igual de clara, y justo antes se mostrarán las características, el precio total, la duración y la obligación mínima, como exige el artículo 98.2 del TRLGDCU. Si el botón no lo dice, el cliente no queda obligado.</p>
-      <p>Queda por confirmar el medio de pago, el proveedor de la pasarela y el momento exacto del cargo o de la liberación. El artículo 98.3 pide indicar las modalidades de pago a más tardar al inicio del procedimiento de compra. Hasta que existan, se dirán en el canal (WhatsApp, teléfono o correo) antes de que el cliente acepte. También está pendiente el plazo técnico de una devolución según esa pasarela. Cuando hay desistimiento, el máximo legal para reembolsar es de 14 días naturales desde que SecurLlave conoce la decisión (artículo 107), por el mismo medio de pago, salvo que el cliente acepte otro y sin coste por el cambio de medio.</p>
-
-      <h2 id="ejecucion">8. Cómo se hace la apertura</h2>
-      <p>Antes de salir se comunica el nombre del cerrajero y una hora prevista. La hora es una previsión, no un compromiso de minuto: depende de quién esté de guardia. Si no hay nadie, se dice antes de cobrar.</p>
-      <p>Se abre sin taladrar ni romper la cerradura cuando es técnicamente posible. Si no hay otra salida, se comunica y no se taladra sin la aceptación del cliente y el precio de ese caso.</p>
-      <p>El cerrajero puede pedir una comprobación razonable de que quien llama puede autorizar la apertura. Si hay duda, no abre y avisa a SecurLlave.</p>
-      <p>Después del servicio se puede pedir una valoración. No se filtra ni se condiciona a decir solo lo positivo.</p>
-
-      <h2 id="puerta-distinta">9. Si la puerta no es la descrita</h2>
-      <p>Si al llegar la puerta, la cerradura o la situación no coinciden con lo descrito, se aplica esta cláusula, que hay que aceptar antes de pagar:</p>
+      <h2 id="protocolo">7. Protocolo de seguridad en 5 Capas y llaves admitidas</h2>
+      <p>El cliente participa directamente en la verificación física de su custodia conforme a las siguientes reglas contractuales:</p>
       <ol>
-        <li>El cerrajero no toca la cerradura.</li>
-        <li>Envía a SecurLlave una fotografía, el motivo de la diferencia y el nuevo precio, tomado de la tarifa publicada para ese caso. No puede inventar un precio distinto ni pactarlo en la puerta.</li>
-        <li>SecurLlave comunica al cliente el nuevo precio, el motivo y la fotografía antes de cualquier trabajo distinto.</li>
-        <li>El cliente acepta o cancela. El trabajo distinto solo se hace si hay una aceptación expresa. Se guarda la hora, el texto de la aceptación y el precio.</li>
-        <li>Si el cliente acepta, el precio aplicable es el nuevo y SecurLlave ajusta el cobro. SecurLlave no asume por su cuenta la diferencia.</li>
-        <li>Sin aceptación no se trabaja y no se cobra un extra por el trabajo no hecho. Si el cerrajero ya está en la dirección y el cliente cancela, se aplica el apartado 10.</li>
+        <li><strong>Prohibición de facilitar la dirección (Zero-Address):</strong> el cliente se compromete a no escribir ni comunicar su dirección exacta (calle, portal o piso), ni a adherir etiquetas con direcciones sobre las llaves introducidas en el sobre.</li>
+        <li><strong>Precintado <code>VOID</code> y firma manuscrita:</strong> en el Punto Neutral de recogida, el propio cliente introduce sus llaves en un sobre opaco acolchado con precinto térmico de seguridad <code>VOID</code> y estampa su firma manuscrita cruzando la solapa. El cliente puede fotografiar con su teléfono su firma sobre el precinto como comprobante personal.</li>
+        <li><strong>Objetos admitidos y excluidos:</strong> únicamente se admite la custodia de llaves mecánicas, tarjetas o llaveros magnéticos de acceso y segundas llaves o mandos de vehículos que quepan sin forzar el sobre <code>VOID</code> (1 unidad en Plan Básico; de 2 a 5 unidades agrupadas en Plan Intermedio). Queda terminantemente prohibido introducir dinero en efectivo, joyas, dispositivos de memoria digital, documentación oficial o sustancias peligrosas o ilícitas.</li>
+        <li><strong>Custodia anónima <code>X.X.X</code> y bases separadas:</strong> el sobre se archiva físicamente en Madrid identificado solo por un código numérico aleatorio <code>X.X.X</code>, separado de los datos de contacto del titular, tal como detalla la <a href="privacidad.html#custodia-seguridad">política de privacidad</a>.</li>
       </ol>
 
-      <h2 id="cancelacion">10. Cancelación y __P_SALIDA__ €</h2>
-      <p>Si el cliente cancela antes de que el cerrajero haya salido hacia la dirección, no paga la salida fallida. Lo que ya hubiera pagado por ese servicio se devuelve.</p>
-      <p>La salida fallida son __P_SALIDA__ €, IVA incluido, si no se puede hacer el trabajo o si el cliente cancela cuando el cerrajero ya va de camino. Si la cerradura no se ha tocado, se devuelve el resto de lo pagado por esa apertura.</p>
-      <p>Esos __P_SALIDA__ € no son una penalización por desistir. El artículo 102.2 del TRLGDCU anula las cláusulas que penalizan el desistimiento o imponen renunciar a él. Los __P_SALIDA__ € son el precio publicado de la salida fallida. Cuando el desistimiento existe y el servicio ha empezado a petición del cliente, ese importe es el gasto razonable y proporcional del artículo 108.3, y no puede equivaler a una penalización. Cuando la apertura es la reparación urgente del apartado 11, el desistimiento de esa operación no existe y los __P_SALIDA__ € son el precio de cancelar con el cerrajero ya de camino, o de no poder hacer el trabajo.</p>
-      <p>Queda por confirmar que __P_SALIDA__ € encaja como gasto razonable del artículo 108.3 en los casos en que el desistimiento sí existe, y como precio de la salida fallida cuando se aplica el artículo 103.h). También el plazo de devolución según la pasarela. No se añaden otros supuestos de cobro (cliente ausente, dirección errónea o entrada por sus medios) más allá de no poder hacer el trabajo o de cancelar con el cerrajero ya de camino.</p>
-
-      <h2 id="desistimiento">11. Desistimiento y reparación urgente</h2>
-      <p class="callout">Si usted pide expresamente que un cerrajero acuda a hacer una reparación o un mantenimiento urgente —quedarse fuera es el caso habitual—, el artículo 103.h) del TRLGDCU dice que no tiene derecho de desistimiento sobre esa operación. Hay que saberlo antes de aceptar. Sí conserva el desistimiento sobre un servicio adicional o un bien distinto de las piezas imprescindibles para esa reparación, por ejemplo un cambio de bombín que no estuviera dentro de lo pedido.</p>
-      <p>La visita la pide el cliente. No es una visita no solicitada del empresario en el domicilio, así que no se aplica la ampliación a treinta días del artículo 102.1. El plazo, cuando el desistimiento existe, es de catorce días naturales.</p>
-      <h3>Cuándo sí hay desistimiento</h3>
+      <h2 id="entregas">8. Solicitud de entrega en Punto Neutral y personas autorizadas</h2>
+      <p>Cuando el titular necesite recibir su sobre custodiado, lo solicitará por teléfono o WhatsApp al <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a> indicando el barrio y Punto Neutral público donde desea recibirlo.</p>
       <ul>
-        <li><strong>Custodia.</strong> Catorce días naturales desde que se celebra el contrato. El formulario de la web es la solicitud. El contrato se celebra cuando SecurLlave confirma el alta, no al enviar el formulario. Si en esos catorce días la copia aún no se ha hecho, se devuelve todo lo pagado por ese alta. Si el cliente pide que la copia se haga durante el plazo, SecurLlave le pedirá una solicitud expresa de empezar y una declaración de que, una vez ejecutado por completo el contrato, pierde el desistimiento (artículos 98.8 y 103.a). Si desiste cuando ya hay una parte hecha, solo paga lo proporcional a esa parte (artículo 108.3), siempre que SecurLlave pueda probar que informó de ese coste y que el cliente pidió empezar.</li>
-        <li><strong>Apertura que no sea la reparación urgente pedida como tal.</strong> También catorce días desde el contrato. Si el cliente quiere que el cerrajero salga durante ese plazo, hará falta la misma solicitud expresa y la misma declaración del artículo 98.8. Cuando la apertura encargada se ha ejecutado por completo con ese consentimiento y ese conocimiento, el derecho se pierde (artículo 103.a). Antes de que el cerrajero salga, puede desistir y no paga el desplazamiento.</li>
-        <li><strong>Lo añadido en una visita urgente</strong> que el cliente no había pedido de forma específica (artículo 103.h), segundo inciso): catorce días sobre ese añadido, no sobre la urgencia ya pedida.</li>
+        <li><strong>Doble verificación anti-suplantación:</strong> antes de despachar el sobre, SecurLlave verificará la <strong>Palabra Clave verbal secreta</strong> definida por el titular en el alta y generará un <strong>código PIN 2FA de un solo uso</strong> que deberá exhibirse o cantarse al mensajero en el Punto Neutral antes de la entrega en mano.</li>
+        <li><strong>Tiempo orientativo y garantía sobre el envío:</strong> el tiempo estimado de entrega en las zonas activas es de unos 45 minutos contados desde que se confirma el Punto Neutral y sale el mensajero. Se trata de un objetivo operativo sujeto al tráfico y disponibilidad del momento; si en el instante de la llamada no fuera posible atender ese margen temporal, se informará al cliente antes de confirmar ni cobrar el envío. Si un envío confirmado no llegara a entregarse por causa imputable a SecurLlave, no se cobrará el importe de __P_ENVIO_URGENTE € (o se reembolsará íntegramente si ya se hubiera abonado).</li>
+        <li><strong>Autorización a terceros (Plan Intermedio y Plan Empresa):</strong> el titular podrá autorizar expresamente que la entrega en Punto Neutral se realice a un familiar, huésped, empleado o persona de confianza, comunicando previamente su nombre e identificándola para la validación del PIN 2FA único. El titular puede revocar esa autorización en cualquier momento antes de que se efectúe la entrega física.</li>
+        <li><strong>Re-precintado tras un uso:</strong> una vez entregado el sobre <code>VOID</code> y verificada por el cliente la integridad de su firma, el cliente abre su propio sobre. Si desea que la llave vuelva a quedar custodiada dentro de su año de vigencia, se acordará una nueva recogida en Punto Neutral con un nuevo sobre <code>VOID</code> firmado.</li>
       </ul>
-      <p>Si SecurLlave no informa del desistimiento cuando existe, el plazo se alarga doce meses desde el fin del plazo inicial, y pasa a catorce días desde que se informe si se informa dentro de esos doce meses (artículo 105).</p>
-      <h3>Cómo desistir</h3>
-      <p>Basta una declaración inequívoca, enviada antes de que acabe el plazo, a <a href="mailto:info@securllave.com">info@securllave.com</a> o al domicilio del apartado 1. Puede usar el modelo. No hace falta dar un motivo. SecurLlave acusará recibo por el mismo canal. El reembolso se hará en catorce días naturales desde que SecurLlave conozca la decisión, por el mismo medio de pago (artículo 107).</p>
+
+      <h2 id="duracion-baja">9. Duración anual, ausencia de renovación tácita y baja</h2>
+      <p>Los planes Básico e Intermedio tienen una duración de <strong>__P_CUSTODIA_MESES meses</strong> desde la confirmación del alta. <strong>El contrato no se renueva automáticamente por silencio:</strong> antes del vencimiento anual, SecurLlave avisará al titular por si desea renovar un nuevo periodo anual, continuando únicamente si media aceptación expresa.</p>
+      <p>La llave pertenece en todo momento al cliente. El titular puede solicitar la <strong>baja anticipada y devolución definitiva</strong> de su sobre cerrado en cualquier momento escribiendo a <a href="mailto:info@securllave.com">info@securllave.com</a> o al <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>: se concertará sin coste adicional de devolución una cita programada en un Punto Neutral de la zona operativa para entregarle su sobre <code>VOID</code> intacto previa validación del PIN 2FA (o proceder a su destrucción inutilizable si el titular así lo instruye por escrito) y suprimir sus datos activos. Fuera del plazo legal de desistimiento del apartado 10, la baja voluntaria anticipada a mitad de año no conlleva devolución prorrateada de la cuota anual ya iniciada, salvo incumplimiento de SecurLlave.</p>
+
+      <h2 id="desistimiento">10. Derecho de desistimiento (14 días naturales)</h2>
+      <p class="callout">Como persona consumidora, usted dispone de un plazo de <strong>14 días naturales</strong> desde la fecha de celebración del contrato de custodia para desistir libremente del mismo, sin necesidad de indicar el motivo y sin penalización alguna, conforme a los artículos 102 y siguientes del TRLGDCU.</p>
+      <ul>
+        <li>Si usted ejerce el desistimiento antes de que se haya realizado la cita presencial de recogida y precintado en Punto Neutral, se le reembolsará el 100 % de cualquier importe que hubiera abonado.</li>
+        <li>Si usted solicita expresamente que la recogida en Punto Neutral y la custodia comiencen durante el plazo de los 14 días naturales de desistimiento (artículo 98.8 del TRLGDCU) y decide desistir dentro de dichos 14 días, le devolveremos su sobre <code>VOID</code> intacto en un Punto Neutral y le reembolsaremos el importe abonado descontando, en su caso, únicamente la parte estrictamente proporcional a los días de servicio efectivamente prestados hasta su comunicación (artículo 108.3 del TRLGDCU).</li>
+      </ul>
+      <h3>Cómo ejercer el desistimiento y plazo de reembolso</h3>
+      <p>Para desistir basta con enviar antes de que venza el plazo de 14 días naturales una declaración inequívoca por correo electrónico a <a href="mailto:info@securllave.com">info@securllave.com</a> o por correo postal al domicilio del apartado 1 (puede utilizar opcionalmente el modelo legal inferior). SecurLlave acusará recibo en soporte duradero, coordinará en su caso la devolución inmediata de su sobre en Punto Neutral y efectuará el reembolso que corresponda en un máximo de <strong>14 días naturales</strong> desde que fue informado de su decisión, utilizando el mismo medio de pago empleado por usted (artículo 107 del TRLGDCU).</p>
+
       <div class="model">
-        <p><strong>Modelo de formulario de desistimiento</strong></p>
-        <p>Solo debe cumplimentarlo y enviarlo si desea desistir del contrato. Es el modelo del anexo del TRLGDCU, con los datos del prestador.</p>
-        <p>— A la atención de Ignacio Mondragón Ara (SecurLlave), Avenida Isabel de Valois, 76, 28050 Madrid, info@securllave.com, teléfono __WA_DISPLAY__:</p>
-        <p>— Por la presente le comunico/comunicamos (*) que desisto de mi / desistimos de nuestro (*) contrato de prestación del siguiente servicio:</p>
-        <p>— Pedido el / recibido el (*):</p>
+        <p><strong>Modelo oficial de formulario de desistimiento</strong></p>
+        <p>(Solo debe cumplimentar y enviar el presente formulario si desea desistir del contrato, conforme al anexo B del TRLGDCU).</p>
+        <p>— A la atención de Ignacio Mondragón Ara (SecurLlave), Avenida Isabel de Valois, 76, 28050 Madrid, correo electrónico info@securllave.com, teléfono __WA_DISPLAY__:</p>
+        <p>— Por la presente le comunico/comunicamos (*) que desisto de mi / desistimos de nuestro (*) contrato de prestación del servicio de custodia física de llaves (Plan contratado: _____________):</p>
+        <p>— Contratado el día:</p>
         <p>— Nombre del consumidor y usuario o de los consumidores y usuarios:</p>
-        <p>— Domicilio del consumidor y usuario o de los consumidores y usuarios:</p>
-        <p>— Firma del consumidor y usuario o de los consumidores y usuarios (solo si el presente formulario se presenta en papel):</p>
+        <p>— Correo electrónico o teléfono de contacto (no es necesario indicar dirección de la vivienda custodiada):</p>
+        <p>— Firma del consumidor y usuario (solo si el presente formulario se presenta en papel):</p>
         <p>— Fecha:</p>
         <p>(*) Táchese lo que no proceda.</p>
       </div>
 
-      <h2 id="custodia">12. Custodia de la copia de llave</h2>
-      <p>Si SecurLlave confirma el alta, la copia se hace en presencia del cliente. La copia física se guarda sin el nombre ni la dirección de la vivienda. La relación entre la copia y el cliente se conserva aparte, con acceso limitado. La entrega es en un punto neutral elegido por el cliente, nunca en su portal, en un sobre precintado, contra un PIN de un solo uso. El detalle de seguridad está en la <a href="privacidad.html#custodia-seguridad">política de privacidad</a>.</p>
-      <p>El plan básico cubre hasta 2 llaves y el familiar hasta 5, a los precios del apartado 5, por un año desde la confirmación del alta. No se renueva por silencio. Antes de que acabe el año, SecurLlave puede ofrecer la renovación; solo continúa si el cliente la acepta. El cliente puede darse de baja escribiendo a info@securllave.com. Si se da de baja, se acuerda la devolución o la destrucción de la copia. Hasta ese momento SecurLlave sigue custodiándola con la misma regla de separación.</p>
-      <p>El envío urgente se cobra solo si se pide y se confirma el punto. Si la entrega no llega a hacerse por causa imputable a SecurLlave, no se cobra ese envío o se devuelve si ya se cobró. El objetivo de unos 45 minutos se cuenta desde la confirmación del punto y la salida, no desde el primer mensaje.</p>
-      <p>En el plan familiar, solo el cliente puede autorizar que la copia se entregue a un familiar o a un técnico. La autorización tiene que identificar a esa persona. Puede revocarla antes de que salga la entrega.</p>
-      <p>Si la copia se pierde, se extravía o hay un indicio de uso indebido, SecurLlave lo comunica al cliente sin dilación indebida para que pueda cambiar el bombín. Esa comunicación no sustituye la responsabilidad que corresponda.</p>
-      <p>Queda por confirmar el procedimiento concreto de la autorización a terceros (qué dato identifica a la persona, cómo se comprueba y cómo se revoca), el coste de hacer la copia si el cliente desiste cuando ya está hecha, y la consecuencia si el retraso de una entrega imputable a SecurLlave supera el objetivo de unos 45 minutos, más allá de no cobrar el envío no realizado. También está pendiente confirmar que la custodia no es una actividad reservada de seguridad privada; véase el aviso legal. Mientras esa autorización no esté clara, el servicio no debe ofrecerse como una actividad que exigiera un título del que el titular no disponga.</p>
+      <h2 id="factura">11. Facturación</h2>
+      <p>SecurLlave emite factura por cada cuota anual contratada y, en su caso, por cada envío urgente bajo demanda realizado, remitiéndola en formato electrónico al correo facilitado por el cliente (o en papel si el consumidor así lo solicita expresamente, sin coste adicional, conforme al artículo 63.3 del TRLGDCU).</p>
 
-      <h2 id="factura">13. Factura</h2>
-      <p>SecurLlave cobra al cliente el importe íntegro del servicio aceptado y emite la factura al cliente, porque factura como principal. El cerrajero no cobra en la puerta.</p>
-      <p>Queda por confirmar con la asesoría quién factura a quién entre SecurLlave y el cerrajero, la serie de facturas y el tratamiento del IVA. La página de cerrajeros advierte de que ese encaje se está revisando y de que el ejemplo numérico no es asesoramiento fiscal.</p>
+      <h2 id="responsabilidad">12. Responsabilidad, incidencias y garantías</h2>
+      <p>Frente al consumidor responde directamente el titular de SecurLlave por la custodia diligente del sobre precintado <code>VOID</code>, por el mantenimiento de la disociación <strong>Zero-Address</strong> y por la entrega exclusiva mediante el protocolo de Palabra Clave y PIN 2FA.</p>
+      <p>En el supuesto extraordinario de extravío del sobre o de detectarse cualquier deterioro o alteración del precinto térmico <code>VOID</code>, SecurLlave lo comunicará al titular sin dilación indebida para que pueda adoptar las medidas preventivas oportunas sobre su acceso, asumiendo las responsabilidades que legalmente correspondan.</p>
+      <p>Dado que el diseño Zero-Address impide por completo que el sobre custodiado contenga dirección alguna, y que el cliente se obliga a introducir únicamente llaves o mandos de acceso conforme al apartado 7, SecurLlave no responderá del contenido no permitido que el cliente hubiera introducido ocultamente en contra de estas condiciones. Ninguna estipulación de este documento excluye ni limita la responsabilidad por daños personales, dolo o culpa grave, ni recorta los derechos irrenunciables reconocidos a las personas consumidoras en los artículos 82 y siguientes del TRLGDCU.</p>
 
-      <h2 id="responsabilidad">14. Responsabilidad</h2>
-      <p>Frente al consumidor, responde SecurLlave como empresario del contrato, por la prestación aceptada. Que el trabajo lo haga un cerrajero independiente no obliga al cliente a reclamarle solo a él. SecurLlave podrá repetir contra el cerrajero cuando el daño venga de su actuación, en los términos del acuerdo de colaboración.</p>
-      <p>No se limita la responsabilidad por daños personales, ni por dolo o culpa grave, ni ningún derecho que la normativa de consumo no permita excluir. Una cláusula que lo hiciera sería nula y el resto del contrato seguiría (artículos 82 y siguientes y 83 del TRLGDCU, y artículo 10 de la Ley 7/1998).</p>
-      <p>SecurLlave no responde de una descripción de la puerta que no coincida con la realidad más allá del procedimiento del apartado 9, ni de la imposibilidad técnica de abrir sin daño cuando se ha informado y el cliente no acepta el medio necesario, ni de un hecho que no se pueda impedir con la diligencia exigible. Esas frases no reducen la prueba ni trasladan al cliente una carga que la ley pone en el empresario.</p>
-      <p>Cada cerrajero que sale tiene que tener un seguro de responsabilidad civil vigente. El sitio lo exige antes de activar la colaboración. Ese seguro es del cerrajero. No se publica aquí un número de póliza porque no consta en la web.</p>
-      <p>Queda por confirmar la compañía, el número de póliza y la suma asegurada del seguro del titular, si lo tiene, y los de cada cerrajero. También el límite, si alguno fuera válido, por pérdida, robo o uso indebido de la copia custodiada. No se escribe un tope económico frente al consumidor porque, sin el seguro y sin el juicio del abogado, un tope genérico podría ser una cláusula abusiva.</p>
+      <h2 id="reclamaciones">13. Reclamaciones, hojas oficiales y arbitraje</h2>
+      <p>Puede dirigir cualquier queja, consulta o reclamación a <a href="mailto:info@securllave.com">info@securllave.com</a> o al teléfono <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>. SecurLlave dará respuesta motivada a la mayor brevedad y, en todo caso, en el plazo máximo legal de <strong>un mes</strong> desde su presentación (artículo 21.2 del TRLGDCU).</p>
+      <p>Existen hojas oficiales de reclamaciones de la Comunidad de Madrid a disposición de las personas consumidoras que las soliciten a través de los datos de contacto del apartado 1. Asimismo, puede acudir a los servicios públicos de consumo de la Comunidad de Madrid en <a href="https://www.comunidad.madrid/servicios/consumo" rel="noopener noreferrer">comunidad.madrid/servicios/consumo</a> o informarse a nivel estatal en <a href="https://www.consumo.gob.es" rel="noopener noreferrer">consumo.gob.es</a>.</p>
+      <p>Información sobre resolución alternativa de litigios en materia de consumo (Ley 7/2017 y Real Decreto 231/2008): el listado oficial europeo de entidades acreditadas puede consultarse en <a href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies" rel="noopener noreferrer">consumer-redress.ec.europa.eu/dispute-resolution-bodies</a> (y para litigios transfronterizos en la UE, en el Centro Europeo del Consumidor en España: <a href="https://portal-cec.consumo.gob.es" rel="noopener noreferrer">portal-cec.consumo.gob.es</a>). A la fecha de estas condiciones el titular no consta adherido con carácter previo general al Sistema Arbitral de Consumo, por lo que el arbitraje solo procederá si ambas partes aceptan someter el caso concreto. (Nota: la antigua plataforma europea ODR del Reglamento (UE) 524/2013 quedó clausurada definitivamente el 20 de julio de 2025 en virtud del Reglamento (UE) 2024/3228).</p>
 
-      <h2 id="valoraciones">15. Valoraciones</h2>
-      <p>Después del servicio se puede pedir una valoración. Se publica o se conserva tal como se da, sin filtrar las negativas y sin un incentivo por decir solo lo positivo.</p>
+      <h2 id="cambios">14. Cambios de tarifas y condiciones</h2>
+      <p>SecurLlave podrá actualizar los precios o condiciones publicados en el sitio web para futuras contrataciones o futuras renovaciones anuales. Cualquier modificación respetará íntegramente el precio y las condiciones ya contratadas durante los __P_CUSTODIA_MESES meses del periodo anual en curso del cliente.</p>
 
-      <h2 id="reclamaciones">16. Reclamaciones, hojas y arbitraje</h2>
-      <p>Puede reclamar en <a href="mailto:info@securllave.com">info@securllave.com</a> o en el <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>. SecurLlave contestará lo antes que pueda y, en todo caso, en el plazo de un mes, salvo que la complejidad exija decirlo antes y ampliarlo. Reclamar por aquí no cierra la vía judicial ni la administrativa.</p>
-      <p>Las personas consumidoras tienen derecho a las hojas de reclamaciones según la normativa de protección de los consumidores de la Comunidad de Madrid. Puede pedirlas. También puede acudir a la Dirección General de Consumo de la Comunidad de Madrid, a través de <a href="https://www.comunidad.madrid/servicios/consumo" rel="noopener noreferrer">comunidad.madrid/servicios/consumo</a>.</p>
-      <p>Queda por confirmar que las hojas oficiales están disponibles en el domicilio de Avenida Isabel de Valois, 76, y el cauce para enviarlas por correo si el cliente no acude en persona. Mientras tanto, la reclamación por info@securllave.com queda registrada igual.</p>
-      <p>El sistema arbitral de consumo (Real Decreto 231/2008 y Ley 7/2017, de resolución alternativa de litigios en materia de consumo) permite resolver sin coste para el consumidor si el empresario está adherido o acepta el arbitraje en ese caso. La Junta Arbitral de Consumo de la Comunidad de Madrid es la vía autonómica. La información nacional está en <a href="https://www.consumo.gob.es" rel="noopener noreferrer">consumo.gob.es</a>. El listado europeo de entidades de resolución alternativa está en <a href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies" rel="noopener noreferrer">consumer-redress.ec.europa.eu/dispute-resolution-bodies</a>. Para un conflicto transfronterizo en la Unión puede ayudar el Centro Europeo del Consumidor en España, <a href="https://portal-cec.consumo.gob.es" rel="noopener noreferrer">portal-cec.consumo.gob.es</a>.</p>
-      <p>Queda por confirmar si el titular se adhiere a la Junta Arbitral de Consumo de la Comunidad de Madrid o a otra entidad acreditada. Sin adhesión, SecurLlave no queda sometido al arbitraje salvo que acepte el caso concreto. No se afirma una adhesión que no consta. El artículo 90.1 del TRLGDCU considera abusiva la sumisión a un arbitraje distinto del arbitraje de consumo, con la salvedad legal de los órganos institucionales. Estas condiciones no imponen otro arbitraje.</p>
-      <p>La plataforma europea de resolución de litigios en línea, creada por el Reglamento (UE) n.º 524/2013, dejó de existir el 20 de julio de 2025, conforme al Reglamento (UE) 2024/3228. Por eso este sitio no enlaza a esa plataforma: no admite reclamaciones. La vía extrajudicial actual es la del párrafo anterior.</p>
-
-      <h2 id="colaboradores">17. Cerrajeros colaboradores</h2>
-      <p>Este apartado informa a quien quiere entrar en la red. No es el contrato de colaboración. Enviar el formulario de <a href="cerrajeros.html">cerrajeros</a> no perfecciona ese contrato: lo dice el propio formulario. El contrato existe solo cuando SecurLlave y el cerrajero lo documenten de forma expresa.</p>
-      <p>Queda por confirmar la redacción y la firma del contrato de colaboración, el encargo de tratamiento si el cerrajero es encargado, y la liquidación. Hasta entonces, lo que sigue es la información publicada en la web, no un acuerdo cerrado.</p>
-      <p>Condiciones publicadas, para que se conozcan antes de aceptar nada:</p>
-      <ul>
-        <li>No hay cuota de alta ni de permanencia. No se paga por el contacto. No hay exclusividad: el cerrajero puede seguir con sus clientes, con aseguradoras y con quien ya trabaje.</li>
-        <li>SecurLlave no promete un número de avisos.</li>
-        <li>El cliente ya ha aceptado la tarifa. El cerrajero no regatea en la puerta ni cobra al cliente. Si la puerta coincide, abre a ese precio, sin taladrar cuando se puede. El cliente conoce su nombre antes de que salga.</li>
-        <li>Si la puerta no coincide, envía foto, motivo y el precio de la tarifa para ese caso, y no empieza ni habla de otro precio hasta que el cliente acepta por SecurLlave.</li>
-        <li>Si no se puede hacer el trabajo, o el cliente cancela con el cerrajero ya de camino, no se hace la apertura. El cliente paga __P_SALIDA__ € de salida fallida, IVA incluido, y SecurLlave lo liquida en el pago semanal.</li>
-        <li>El cerrajero cobra íntegra la tarifa que negocia con SecurLlave, sin comisión. SecurLlave cobra al cliente y paga al cerrajero por transferencia, con carácter semanal, esa tarifa. También en la custodia, en cuanto al cobro semanal que la página de cerrajeros anuncia. El margen de SecurLlave va en el precio del cliente y no se descuenta de lo que cobra el cerrajero.</li>
-        <li>El aviso llega ya filtrado por WhatsApp, con las fotos de la puerta y de la cerradura. No se paga nada por cada aviso.</li>
-        <li>Antes de activar la colaboración se piden alta fiscal, seguro de responsabilidad civil vigente, certificado de antecedentes e identificación. Esos documentos no se suben en el formulario.</li>
-        <li>Los datos del aviso (dirección, tipo de puerta, teléfono, precio) se usan solo para ese aviso.</li>
-      </ul>
-      <p>Queda por confirmar el día de la liquidación semanal, la cuenta de abono y qué ocurre si el cliente impaga o se retrocede el cargo. También cómo se documenta la tarifa que cada cerrajero negocia, porque esa cifra es la que cobra íntegra. Confirmar la validez, la duración y la consecuencia de una cláusula de no desintermediación más amplia que la prohibición, ya publicada, de cobrar al cliente al margen de SecurLlave. Una cláusula de no captación entre empresarios tiene que revisarse con la normativa de competencia y de condiciones generales entre profesionales. No se escribe aquí un pacto de no competencia con plazo y penalización que el titular no ha definido.</p>
-      <p>La relación con el cerrajero, cuando se firme, es mercantil o civil entre profesionales, no de consumo, salvo que en un caso concreto el cerrajero actúe como consumidor, lo que no es el supuesto de quien entra en la red para prestar el oficio. La ley aplicable será la española y, si la norma lo permite, los juzgados de Madrid.</p>
-
-      <h2 id="cambios">18. Cambios de la tarifa y de estas condiciones</h2>
-      <p>SecurLlave puede actualizar la tarifa publicada para servicios todavía no aceptados. Un precio ya aceptado no cambia, salvo el apartado 9. Si cambian estas condiciones, se indicará la fecha. La versión aceptada por el cliente es la que rige su contrato.</p>
-
-      <h2 id="ley">19. Ley, idioma y juzgados</h2>
-      <p>Estas condiciones están en castellano y se rigen por la ley española. Para un consumidor, son nulos el pacto que lo someta a un juez distinto del de su domicilio, del lugar de cumplimiento de la obligación o del lugar del inmueble cuando lo sea (artículo 90.2 del TRLGDCU) y la sumisión expresa impuesta en un contrato con consumidores (artículo 54 de la Ley de Enjuiciamiento Civil). Puede demandar ante los juzgados de su domicilio. Estas condiciones no eligen un fuero distinto.</p>
-      <p>Si una cláusula fuera nula, el contrato continúa sin ella. La nulidad no la puede invocar el empresario cuando la causa es no haber informado al consumidor.</p>
-      <p>Nada de lo escrito aquí recorta un derecho imperativo. Si una frase se leyera en contra de ese derecho, prevalece la ley.</p>
+      <h2 id="ley">15. Ley aplicable, idioma y jurisdicción</h2>
+      <p>Estas condiciones se redactan en castellano y se rigen por la legislación española. Cuando el contratante tenga la condición de consumidor o usuario, serán competentes los juzgados y tribunales de su domicilio o del lugar de cumplimiento de la obligación conforme al artículo 90.2 del TRLGDCU y al artículo 54 de la Ley de Enjuiciamiento Civil, sin que exista sumisión a un fuero distinto. Si alguna cláusula fuese declarada nula, las restantes conservarán plena validez.</p>
     </div>
   </main>
+
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="brand" href="index.html"><span class="brand-name">SecurLlave</span></a>
-        <p style="margin-top:10px;max-width:36ch">Red de cerrajeros independientes en Madrid Norte. El cliente paga a SecurLlave.</p>
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#12325B"/>
+            <path d="M32 11L15 17.5V30.5C15 41.8 22.2 50.2 32 53.5C41.8 50.2 49 41.8 49 30.5V17.5L32 11Z" stroke="#7CE8C8" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="32" cy="26" r="5.5" stroke="#FFFFFF" stroke-width="3.4"/>
+            <path d="M32 31.5V45M32 38H37.5M32 43H36.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">SecurLlave</span>
+        </a>
+        <p class="footer-tagline">
+          Custodia física segura de llaves en Madrid con privacidad Zero-Address, sobre precintado VOID con tu firma y entrega en Punto Neutral mediante PIN 2FA.
+        </p>
       </div>
+
       <div>
+        <p class="footer-heading">Servicio</p>
         <ul class="footer-links">
-          <li><a href="index.html#fuera">Me he quedado fuera</a></li>
-          <li><a href="index.html#custodia">Guarda tu llave</a></li>
-          <li><a href="index.html#precios">Precios</a></li>
-          <li><a href="index.html#zonas">Zonas</a></li>
-          <li><a href="cerrajeros.html">Únete a la red</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="index.html#seguridad">Seguridad en 5 Capas</a></li>
+          <li><a href="index.html#planes">Planes desde __P_PLAN_BASICO €/año</a></li>
+          <li><a href="index.html#empresas">Soluciones Empresas (B2B)</a></li>
+          <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="index.html#nosotros">Sobre nosotros</a></li>
         </ul>
       </div>
+
       <div>
+        <p class="footer-heading">Contacto y legal</p>
         <ul class="footer-legal">
+          <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
+          <li><a href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20terminos-pie)">WhatsApp: __WA_DISPLAY__</a></li>
+          <li><a href="tel:+__WA_DIGITS__">Teléfono: __WA_DISPLAY__</a></li>
           <li><a href="aviso-legal.html">Aviso legal</a></li>
-          <li><a href="terminos.html" aria-current="page">Términos y condiciones</a></li>
           <li><a href="privacidad.html">Política de privacidad</a></li>
           <li><a href="cookies.html">Política de cookies</a></li>
+          <li><a href="terminos.html" aria-current="page">Términos y condiciones</a></li>
           <li><button type="button" class="footer-cookie" data-cookie-settings>Configurar cookies</button></li>
-          <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
-          <li><a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a></li>
         </ul>
       </div>
     </div>
+
     <div class="wrap footer-meta">
-      <p>© 2026 SecurLlave · securllave.com · securllave.es · securllave.app</p>
+      <p>© 2026 SecurLlave · Ignacio Mondragón Ara · Madrid</p>
+      <p>securllave.com · securllave.es · securllave.app</p>
     </div>
   </footer>
-  <div class="dock" role="region" aria-label="Contacto rápido">
-    <a class="btn btn-wa" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20terminos-barra)">WhatsApp</a>
-    <a class="btn btn-call" href="tel:+__WA_DIGITS__">Llamar</a>
+
+  <div class="dock" role="region" aria-label="Acciones rápidas">
+    <a class="btn btn-primary" href="index.html#solicitar">Guardar mi llave</a>
+    <a class="btn btn-outline" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20terminos-barra)">WhatsApp</a>
   </div>
-  <a class="wa-float" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20me%20he%20quedado%20fuera%20de%20casa.%20(origen%3A%20flotante-terminos)" aria-label="WhatsApp: me he quedado fuera de casa">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+
+  <a class="wa-float" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20flotante-terminos)" aria-label="Hablar por WhatsApp sobre custodia de llaves">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4 3.2V6.5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    </svg>
   </a>
+
   <script src="js/whatsapp-number.js"></script>
   <script src="js/precios-public.js"></script>
   <script src="js/cookies.js"></script>

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /cerrajeros
+Disallow: /cerrajeros.html
+Disallow: /alta-cerrajero
+Disallow: /alta-cerrajero.html
 
 Sitemap: https://securllave.com/sitemap.xml
