@@ -136,13 +136,19 @@ test("publicar no rompe site.js, hornea dist/ y excluye páginas antiguas de cer
   assert.equal(existsSync(new URL("../dist/alta-cerrajero.html", import.meta.url)), false);
   assert.equal(existsSync(new URL("../dist/js/alta-cerrajero.js", import.meta.url)), false);
   assert.equal(existsSync(new URL("../dist/js/alta-validate.js", import.meta.url)), false);
+  assert.equal(existsSync(new URL("../dist/favicon.ico", import.meta.url)), true);
+  assert.equal(existsSync(new URL("../dist/site.webmanifest", import.meta.url)), true);
+  assert.equal(existsSync(new URL("../dist/assets/brand/hoja-de-muestra", import.meta.url)), false);
   for (const kept of ["index.html", "gracias.html", "terminos.html", "privacidad.html", "aviso-legal.html", "cookies.html"]) {
     assert.equal(existsSync(new URL(`../dist/${kept}`, import.meta.url)), true, `Falta dist/${kept}`);
     const html = readFileSync(new URL(`../dist/${kept}`, import.meta.url), "utf8");
     assert.doesNotMatch(html, /cerraj|apertura|bomb[ií]n|fresad|duplicad/i, `Referencia residual en dist/${kept}`);
     assert.equal(html.includes("__WA_"), false, `Token WA sin hornear en dist/${kept}`);
     assert.equal(html.includes("__P_"), false, `Token P sin hornear en dist/${kept}`);
-    assert.match(html, /content="#FFFFFF"/, `theme-color luminoso en dist/${kept}`);
+    assert.match(html, /name="theme-color" content="#0B2545"/, `theme-color oficial en dist/${kept}`);
+    assert.match(html, /logo-securllave-dia\.svg/, `logo modo día en dist/${kept}`);
+    assert.match(html, /logo-securllave-noche\.svg/, `logo modo noche en dist/${kept}`);
+    assert.match(html, /og-image-securllave\.png/, `og:image oficial en dist/${kept}`);
   }
 });
 

@@ -24,11 +24,22 @@ for (const name of names) {
     await cp(path.join(root, name), path.join(dist, name));
   }
 }
-for (const name of ["robots.txt", "sitemap.xml", "_redirects"]) {
+for (const name of ["robots.txt", "sitemap.xml", "_redirects", "favicon.ico", "site.webmanifest"]) {
   await cp(path.join(root, name), path.join(dist, name));
 }
 for (const dir of ["css", "assets", "img"]) {
-  await cp(path.join(root, dir), path.join(dist, dir), { recursive: true });
+  await cp(path.join(root, dir), path.join(dist, dir), {
+    recursive: true,
+    filter(src) {
+      const base = path.basename(src);
+      if (base === ".DS_Store") return false;
+      const rel = path.relative(root, src).split(path.sep).join("/");
+      if (rel === "assets/brand/hoja-de-muestra" || rel.startsWith("assets/brand/hoja-de-muestra/")) {
+        return false;
+      }
+      return true;
+    },
+  });
 }
 await mkdir(path.join(dist, "js"), { recursive: true });
 for (const name of await readdir(path.join(root, "js"))) {

@@ -1,0 +1,21 @@
+{
+  "name": "SecurLlave — Custodia Segura de Llaves en Madrid",
+  "short_name": "SecurLlave",
+  "description": "Guarda llaves profesional bajo arquitectura Zero-Knowledge y Zero-Address en Madrid.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2545",
+  "icons": [
+    {
+      "src": "/assets/brand/favicons-y-pwa/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/favicons-y-pwa/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -17,22 +17,25 @@
 3. **Plan Empresa — A medida (Contacto):** Para **aseguradoras de hogar, alquileres temporales/Airbnb, flotas de renting de coches y grandes tenedores**. Botón directo a formulario/WhatsApp comercial («Contactar para mejor precio»).
 
 ## 4. Sistema Visual y Tokens CSS (`css/site.css` — sin frameworks)
-Definir exclusivamente en `:root` dentro de `css/site.css` (prohibido instalar Tailwind, Bootstrap o frameworks JS):
+Definir exclusivamente en `:root` dentro de `css/site.css` con la paleta oficial **«Confianza Diurna + Rigor Técnico»** (80 % superficies luminosas / 20 % acentos; prohibido instalar Tailwind, Bootstrap o frameworks JS):
 
-- **Superficies (luminosidad tipo Cuideo/Clutter):**
-  - `--bg-page: #FFFFFF` (fondo principal)
-  - `--bg-soft: #F7F9FC` (secciones alternas)
-  - `--bg-warm: #F4F1EA` (bloques de confianza humana / testimonios)
-  - `--bg-brand-dark: #0B2545` (únicamente para franja de seguridad destacada, CTA final y footer)
-- **Colores de marca y acción:**
-  - `--brand-primary: #0B2545` (azul marino confianza — titulares y autoridad)
-  - `--brand-accent: #1D63ED` (azul acción limpio — enlaces, badges e iconos)
-  - `--brand-trust: #0F8B6D` (verde verificación/seguridad — sellos Zero-Address, checks y CTA principal)
+- **Superficies (80 % luminosidad tipo Cuideo/Clutter):**
+  - `--bg-page: #FFFFFF` (Blanco Luminoso — fondo principal)
+  - `--bg-soft: #F7F9FC` (Gris Hielo Suave — secciones alternas)
+  - `--bg-warm: #F4F1EA` (Arena Cálida — bloques de confianza humana / seguridad)
+  - `--bg-brand-dark: #020D24` (Azul Noche Logo — únicamente para footer y bloques de contraste)
+- **Colores de marca y acción (20 % acentos):**
+  - `--brand-primary: #0B2545` (Azul Marino Confianza — titulares y autoridad)
+  - `--brand-accent: #0B74FF` (Azul Eléctrico Escudo — enlaces, focos e iconos)
+  - `--brand-trust: #0F8B6D` (Verde Verificación — checks de seguridad, sellos Zero-Address y CTAs principales)
   - `--brand-trust-hover: #0B6E56`
+- **Logotipo vectorial dual (`assets/brand/vectoriales-svg/`):**
+  - Header claro (`#FFFFFF`): `/assets/brand/vectoriales-svg/logo-securllave-dia.svg` (`width="180" height="52"`).
+  - Footer oscuro (`#020D24`): `/assets/brand/vectoriales-svg/logo-securllave-noche.svg` (`width="180" height="52"`).
 - **Tipografía y texto:**
   - `--text-main: #102033` · `--text-muted: #52657A` · `--border-subtle: #E2E8F0`
-  - Familia principal: `Plus Jakarta Sans` (titulares) e `Inter` (cuerpo), cargadas **únicamente tras consentimiento vía `js/cookies.js`**.
-  - Fallback obligatorio inmediato (RGPD): `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`.
+  - Jerarquía oficial: `Plus Jakarta Sans` (`700`/`800` en titulares), `Inter` (`400`/`500` en cuerpo) y `JetBrains Mono` (`500` en códigos anónimos `1.4.8` y PIN 2FA `4829`), cargadas **únicamente tras consentimiento vía `js/cookies.js`**.
+  - Fallback obligatorio inmediato (RGPD): `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` (y `ui-monospace, SFMono-Regular, Menlo, monospace` para códigos).
 - **Geometría y ritmo:**
   - Escala de espaciado múltiple de `8px` (`py-section: 80px` desktop / `56px` móvil).
   - Tarjetas limpias: `border-radius: 16px`, `1px solid var(--border-subtle)`, sombra suave `0 8px 24px rgba(11, 37, 69, 0.06)`.
