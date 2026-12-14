@@ -1,6 +1,6 @@
 # WhatsApp de SecurLlave: cómo encenderlo
 
-Esta guía es para Nacho. No hace falta saber programar. Los botones de la web ya abren un chat. Hoy ese chat es el 633 654 734. El asistente irá en un número nuevo, un prepago de Digi, conectado directo a la API de Meta. El asistente automático (las 5 preguntas y el precio) solo contesta cuando Meta y Netlify están conectados.
+Esta guía es para Nacho. No hace falta saber programar. Los botones de la web ya abren un chat. Hoy ese chat es el 633 654 734. El asistente irá en un número nuevo, un prepago de Digi, conectado directo a la API de Meta. El asistente automático (las 5 preguntas y el precio) solo contesta cuando Meta y Cloudflare están conectados.
 
 Si falta alguna clave, la web sigue igual y la función responde que aún no está configurada. No se cuelga el sitio.
 
@@ -34,7 +34,7 @@ Todos los enlaces de WhatsApp, el botón flotante y el texto visible salen del m
 
    Solo dígitos, con el 34, sin espacios ni signo más. Publica el sitio después.
 
-2. Sin tocar el código: en Netlify, la variable `WHATSAPP_PUBLIC_NUMBER` con el mismo formato. Márcala en los ámbitos **Builds** (para los enlaces y el texto de la web) y **Functions** (para el «llama al …» del asistente). Vuelve a publicar. Una variable guardada no entra hasta el siguiente deploy.
+2. Sin tocar el código: en Cloudflare, define la variable `WHATSAPP_PUBLIC_NUMBER` con el mismo formato (tanto en el entorno de build si usas Workers Builds como en las variables del Worker `securllave`) y vuelve a desplegar.
 
 Si pones la variable y también cambias la línea, gana la variable.
 
@@ -59,7 +59,7 @@ Anota, sin pegarlos en un correo ni en el repositorio:
 - Token temporal, solo para la prueba de hoy.
 - Secreto de la app: Ajustes de la app, Básico, Clave secreta de la app. Pulsa Mostrar. Es `WHATSAPP_APP_SECRET`.
 
-Inventa una frase larga y aleatoria para el token de verificación del webhook, por ejemplo con un generador de contraseñas. Esa frase es `WHATSAPP_VERIFY_TOKEN`. La misma frase se escribe en Meta y en Netlify. No es una clave que te dé Meta: la eliges tú.
+Inventa una frase larga y aleatoria para el token de verificación del webhook, por ejemplo con un generador de contraseñas. Esa frase es `WHATSAPP_VERIFY_TOKEN`. La misma frase se escribe en Meta y en Cloudflare. No es una clave que te dé Meta: la eliges tú.
 
 ## 2. Decirle a Meta dónde estamos
 
@@ -71,16 +71,14 @@ En WhatsApp, Configuración, Webhook:
 
 1. URL de devolución de llamada: la dirección de arriba.
 2. Token de verificación: la frase que inventaste.
-3. Pulsa Verificar y guardar. Meta hace una petición y la web tiene que devolverle el mismo código. Si Netlify aún no tiene `WHATSAPP_VERIFY_TOKEN`, falla. Pon primero las variables del paso 3 y vuelve aquí. Hace falta un despliegue nuevo después de guardar las variables: un cambio de variable no entra en la función hasta que el sitio se vuelve a publicar.
+3. Pulsa Verificar y guardar. Meta hace una petición y la web tiene que devolverle el mismo código. Si el Worker en Cloudflare aún no tiene `WHATSAPP_VERIFY_TOKEN`, falla. Pon primero las variables del paso 3 y vuelve aquí.
 4. Suscríbete al campo `messages`.
 
-La vista previa de un pull request tiene otra dirección (`https://algo--securllave.netlify.app/api/whatsapp`). No la pongas en Meta como webhook definitivo: esa vista usa un almacén distinto y desaparece. El webhook de verdad es el de securllave.com.
+Las vistas previas tienen otra dirección temporal. No la pongas en Meta como webhook definitivo: el webhook de verdad es `https://securllave.com/api/whatsapp`.
 
-## 3. Variables en Netlify
+## 3. Secretos y variables en Cloudflare
 
-En el sitio de Netlify: Project configuration, Environment variables. Añádelas ahí. No las escribas en `netlify.toml`, ni en el código, ni en un archivo que se suba a GitHub.
-
-Cada una con el ámbito que incluya Functions (en los planes que dejan elegir ámbito). Si no ves ámbitos, el valor por defecto llega a las funciones. Márcalas como secretas.
+En el panel de Cloudflare: **Compute (Workers & Pages) → `securllave` → Settings → Variables and Secrets**. Añádelas ahí como tipo **Secret** (no las escribas en `cloudflare.config.ts`, ni en el código, ni en un archivo que se suba a GitHub).
 
 | Variable | Qué es |
 | --- | --- |
@@ -90,16 +88,16 @@ Cada una con el ámbito que incluya Functions (en los planes que dejan elegir á
 | `WHATSAPP_APP_SECRET` | La clave secreta de la app. |
 | `OPERATOR_WA_NUMBER` | Tu móvil personal, con prefijo, sin espacios ni signo más. Ahí llega el resumen. No pongas el número del negocio: no puede avisarse a sí mismo. |
 
-`WHATSAPP_PUBLIC_NUMBER` no es un secreto: el número sale escrito en la página. No la marques como secreta. Si la usas, pon el mismo valor en Builds y en Functions. Si no la pones, manda la línea de `lib/whatsapp/phone.mjs`.
+`WHATSAPP_PUBLIC_NUMBER` no es un secreto: el número sale escrito en la página. Si no la pones, manda la línea de `lib/whatsapp/phone.mjs`.
 
 Opcionales, solo si hace falta:
 
 | Variable | Cuándo |
 | --- | --- |
-| `WHATSAPP_GRAPH_VERSION` | La función llama a la Graph API `v22.0`. Si Meta dice que esa versión ha caducado, pon aquí la que salga en su documentación, por ejemplo `v27.0`, y vuelve a publicar. |
+| `WHATSAPP_GRAPH_VERSION` | La función llama a la Graph API `v22.0`. Si Meta dice que esa versión ha caducado, pon aquí la que salga en su documentación, por ejemplo `v27.0`. |
 | `APPS_SCRIPT_WEBHOOK` | Solo si cambias la hoja de Google. Si no existe, se usa el webhook que ya tienen los formularios de la web. |
 
-Después de guardar, Deploys, Trigger deploy, Deploy site. Sin ese paso la función sigue con las variables viejas.
+En Cloudflare Workers, al guardar un Secret o Variable desde el panel se publica inmediatamente una nueva versión activa del Worker.
 
 ## 4. Token que no caduca, y número de pruebas
 
@@ -107,7 +105,7 @@ El token de la pantalla de inicio rápido caduca. Para el día a día:
 
 1. En [business.facebook.com](https://business.facebook.com/), Usuarios del sistema, crea un usuario del sistema con acceso a la app y a la cuenta de WhatsApp.
 2. Genera un token con el permiso `whatsapp_business_messaging`. No le pongas caducidad si Meta lo permite.
-3. Sustituye `WHATSAPP_TOKEN` en Netlify y vuelve a publicar. Tira el token temporal.
+3. Sustituye `WHATSAPP_TOKEN` en los secretos del Worker en Cloudflare. Tira el token temporal.
 
 Con el número de pruebas ya puedes hacer el ensayo del apartado 5. Cuando salga bien, registra el SIM de Digi así. Meta lo explica en [Business phone numbers](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers). No hace falta un proveedor intermedio.
 
@@ -150,7 +148,7 @@ npm test
 npm run simulate
 ```
 
-`npm test` también se ejecuta en cada publicación de Netlify. Si los tests fallan, el sitio no se publica.
+`npm test` también se ejecuta antes de cada compilación de `dist/` (`npm run build`). Si los tests fallan, el build se detiene.
 
 ## 6. Qué cuesta
 
@@ -174,10 +172,10 @@ Los dibujos salen de `https://securllave.com/img/whatsapp/puertas.png` y `cerrad
 
 ## 7. Si algo no responde
 
-- La web abre WhatsApp pero nadie contesta dentro del chat: faltan variables, el token ha caducado o el webhook no está suscrito a `messages`. En Netlify, Functions, `whatsapp`, mira el último error. Un 503 «whatsapp_not_configured» es que falta una variable. Un 403 es que el secreto o el token de verificación no coinciden.
-- Meta no verifica el webhook: la URL tiene que ser exactamente `https://securllave.com/api/whatsapp`, con el sitio ya publicado después de guardar `WHATSAPP_VERIFY_TOKEN`.
+- La web abre WhatsApp pero nadie contesta dentro del chat: faltan variables, el token ha caducado o el webhook no está suscrito a `messages`. En Cloudflare, **Workers & Pages → `securllave` → Observability / Logs**, mira el último evento. Un 503 «whatsapp_not_configured» es que falta una variable. Un 403 es que el secreto o el token de verificación no coinciden.
+- Meta no verifica el webhook: la URL tiene que ser exactamente `https://securllave.com/api/whatsapp`, con `WHATSAPP_VERIFY_TOKEN` guardado en el Worker.
 - El cliente no recibe el dibujo: abre en el navegador las dos direcciones `/img/whatsapp/`. Tienen que verse sin contraseña.
-- La hoja no recibe el resumen: el formulario normal de la web sigue usando el mismo webhook. Si el formulario llega y el WhatsApp no, mira el log de la función. El cliente sí recibe el precio aunque la hoja falle.
-- Quieres apagar solo el asistente y dejar los botones: borra `WHATSAPP_TOKEN` en Netlify y publica. Los enlaces de la web no dependen de esa variable.
+- La hoja no recibe el resumen: el formulario normal de la web sigue usando el mismo webhook. Si el formulario llega y el WhatsApp no, mira los logs del Worker. El cliente sí recibe el precio aunque la hoja falle.
+- Quieres apagar solo el asistente y dejar los botones: borra `WHATSAPP_TOKEN` en Cloudflare. Los enlaces de la web no dependen de esa variable.
 
 No hace falta mezclar este cambio con la rama principal hasta que el ensayo con el número de pruebas te convenza. El código puede estar publicado: sin las variables, el asistente no contesta y la web sigue.

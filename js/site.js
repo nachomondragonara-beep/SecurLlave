@@ -195,7 +195,7 @@
     };
   }
 
-  function buildNetlifyParams(formName, fd) {
+  function buildFormParams(formName, fd) {
     var rawPlan = field(fd, "plan") || field(fd, "profile");
     var body = new URLSearchParams();
     fd.forEach(function (value, key) {
@@ -218,7 +218,7 @@
     status.textContent = message;
   }
 
-  document.querySelectorAll("form[data-netlify]").forEach(function (form) {
+  document.querySelectorAll("form[data-cf-form]").forEach(function (form) {
     if (form.hasAttribute("data-wizard")) return;
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -239,10 +239,10 @@
       var fd = new FormData(form);
       var formName = form.getAttribute("name") || "contacto";
       var payload = buildLeadPayload(formName, fd);
-      var body = buildNetlifyParams(formName, fd);
+      var body = buildFormParams(formName, fd);
 
       var sheetsOk = false;
-      var netlifyOk = false;
+      var cfOk = false;
 
       var sheetsReq = enviarAGoogleSheets(payload).then(function () {
         sheetsOk = true;
@@ -250,22 +250,25 @@
         console.warn("Sheets webhook warning:", err);
       });
 
-      var netlifyReq = fetch("/", {
+      var cfReq = fetch("/api/forms", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "X-Securllave-Client": "js"
+        },
         body: body.toString()
       }).then(function (res) {
-        netlifyOk = res.ok;
+        cfOk = res.ok;
       }).catch(function (err) {
-        console.warn("Netlify Forms warning:", err);
+        console.warn("Cloudflare Forms warning:", err);
       });
 
-      Promise.all([sheetsReq, netlifyReq]).then(function () {
+      Promise.all([sheetsReq, cfReq]).then(function () {
         if (button) {
           button.disabled = false;
           button.textContent = original;
         }
-        if (sheetsOk || netlifyOk) {
+        if (sheetsOk || cfOk) {
           form.reset();
           showStatus(form, "ok", form.getAttribute("data-success") || "Mensaje enviado. Te respondemos en breve.");
         } else {

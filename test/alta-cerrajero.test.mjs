@@ -55,7 +55,7 @@ test("email, años e importes", () => {
   assert.equal(parseEuro("10.999"), null);
 });
 
-test("tamaño de archivos, por debajo del tope de 8 MB de Netlify", () => {
+test("tamaño de archivos: máximo 2 MB por archivo y 6 MB en total", () => {
   assert.equal(fileProblem({ name: "poliza.pdf", size: 1000, type: "application/pdf" }), "");
   assert.match(fileProblem({ name: "grande.pdf", size: 3 * 1024 * 1024 }), /2 MB/);
   assert.match(fileProblem({ name: "foto.gif", size: 1000 }), /PDF/);
@@ -75,7 +75,8 @@ test("las rutas antiguas de cerrajeros están fuera de indexación pública", ()
   const privacy = read("privacidad.html");
 
   assert.match(page, /name="alta-cerrajero"/);
-  assert.match(page, /netlify-honeypot="bot-field"/);
+  assert.match(page, /data-cf-form="true"/);
+  assert.match(page, /name="bot-field"/);
   assert.match(page, /noindex, nofollow/);
   assert.match(page, /enctype="multipart\/form-data"/);
   assert.match(page, /Hola, me acabo de dar de alta como cerrajero/);
@@ -101,13 +102,13 @@ test("las rutas antiguas de cerrajeros están fuera de indexación pública", ()
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Falta ${url} en sitemap.xml`);
   }
 
-  assert.doesNotMatch(redirects, /\/cerrajeros\.html\s+200/);
-  assert.doesNotMatch(redirects, /\/alta-cerrajero\.html\s+200/);
-  assert.match(redirects, /^\/cerrajeros\s+\/\s+301!/m);
-  assert.match(redirects, /^\/alta-cerrajero\s+\/\s+301!/m);
-  for (const route of ["terminos", "privacidad", "aviso-legal", "cookies", "gracias"]) {
-    assert.match(redirects, new RegExp(`^\\/${route}\\s+\\/${route}\\.html\\s+200$`, "m"));
-  }
+  assert.doesNotMatch(redirects, /\s200$/m, "Workers Static Assets usa html_handling en vez de rewrites 200 en _redirects");
+  assert.match(redirects, /^\/cerrajeros\s+\/\s+301$/m);
+  assert.match(redirects, /^\/cerrajeros\.html\s+\/\s+301$/m);
+  assert.match(redirects, /^\/alta-cerrajero\s+\/\s+301$/m);
+  assert.match(redirects, /^\/alta-cerrajero\.html\s+\/\s+301$/m);
+  const cfConfig = read("cloudflare.config.ts");
+  assert.match(cfConfig, /htmlHandling:\s*"auto-trailing-slash"/);
 
   assert.match(robots, /^Disallow:\s*\/cerrajeros$/m);
   assert.match(robots, /^Disallow:\s*\/cerrajeros\.html$/m);
@@ -156,6 +157,7 @@ test("sin enlaces internos ni anclas rotas en dist/", () => {
   const pages = ["index.html", "gracias.html", "terminos.html", "privacidad.html", "aviso-legal.html", "cookies.html"];
   const cleanRoutes = new Map([
     ["/", "index.html"],
+    ["/api/forms", "index.html"],
     ["/terminos", "terminos.html"],
     ["/privacidad", "privacidad.html"],
     ["/aviso-legal", "aviso-legal.html"],
@@ -201,7 +203,7 @@ test("sin enlaces internos ni anclas rotas en dist/", () => {
   }
 });
 
-test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets (tipo lead) y Netlify Forms", async () => {
+test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets (tipo lead) y Cloudflare Forms (/api/forms)", async () => {
   const code = read("js/site.js");
 
   async function submitFakeForm(formName, fields) {
@@ -210,7 +212,7 @@ test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets 
     const statusNode = { className: "", textContent: "" };
     const submitBtn = { disabled: false, textContent: "Enviar" };
     const fakeForm = {
-      hasAttribute(attr) { return attr === "data-netlify"; },
+      hasAttribute(attr) { return attr === "data-cf-form"; },
       getAttribute(attr) {
         if (attr === "name") return formName;
         if (attr === "data-success") return "OK";
@@ -254,7 +256,7 @@ test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets 
         documentElement: { classList: { add() {} }, nodeType: 1, attributes: [], firstChild: null },
         getElementById: () => null,
         querySelectorAll(sel) {
-          if (sel === "form[data-netlify]") return [fakeForm];
+          if (sel === "form[data-cf-form]") return [fakeForm];
           return [];
         },
         addEventListener() {},
@@ -271,12 +273,12 @@ test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets 
     await new Promise((r) => setTimeout(r, 10));
 
     const sheetsCall = calls.find((c) => String(c.url).includes("script.google.com"));
-    const netlifyCall = calls.find((c) => c.url === "/");
+    const cfCall = calls.find((c) => c.url === "/api/forms");
     assert.ok(sheetsCall, "envió al webhook de Sheets");
-    assert.ok(netlifyCall, "envió a Netlify Forms");
+    assert.ok(cfCall, "envió a Cloudflare Forms (/api/forms)");
     return {
       sheets: JSON.parse(sheetsCall.opts.body),
-      netlify: new URLSearchParams(netlifyCall.opts.body),
+      cf: new URLSearchParams(cfCall.opts.body),
       statusNode,
     };
   }
@@ -306,9 +308,9 @@ test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets 
     assert.match(res.sheets.segmento, new RegExp(`Custodia · ${label}`));
     assert.match(res.sheets.notas, new RegExp(`plan: ${planVal}`));
     assert.match(res.sheets.notas, /barrio_cp: Sanchinarro 28050/);
-    assert.equal(res.netlify.get("form-name"), "custodia");
-    assert.equal(res.netlify.get("plan"), planVal);
-    assert.equal(res.netlify.get("zona"), "Sanchinarro 28050");
+    assert.equal(res.cf.get("form-name"), "custodia");
+    assert.equal(res.cf.get("plan"), planVal);
+    assert.equal(res.cf.get("zona"), "Sanchinarro 28050");
   }
 
   const b2b = await submitFakeForm("contacto", {
@@ -329,8 +331,8 @@ test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets 
   assert.equal(b2b.sheets.zona, "28108 Alcobendas");
   assert.match(b2b.sheets.notas, /plan: Plan Empresa - A medida/);
   assert.match(b2b.sheets.notas, /barrio_cp: 28108 Alcobendas/);
-  assert.equal(b2b.netlify.get("form-name"), "contacto");
-  assert.equal(b2b.netlify.get("plan"), "Plan Empresa - A medida");
-  assert.equal(b2b.netlify.get("profile"), "Plan Empresa - A medida");
-  assert.equal(b2b.netlify.get("zona"), "28108 Alcobendas");
+  assert.equal(b2b.cf.get("form-name"), "contacto");
+  assert.equal(b2b.cf.get("plan"), "Plan Empresa - A medida");
+  assert.equal(b2b.cf.get("profile"), "Plan Empresa - A medida");
+  assert.equal(b2b.cf.get("zona"), "28108 Alcobendas");
 });
