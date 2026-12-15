@@ -29,7 +29,7 @@
 ## 5. Inventario Multimedia (`assets/media/`)
 | ID | Sección `index.html` | Archivo WebP / MP4 | Fallback / Poster | Proporción | Peso máx. |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| `M-01` | Hero Split | `hero-entrega-punto-neutral.webp` (o `.mp4` loop mudo) | `hero-entrega-punto-neutral.jpg` | `16:10` (`1600×1000`) | `< 180 KB` / `< 3 MB` |
+| `M-01` | Hero Split | **Animación SVG inline** (`#securllave-hero-flow` en `.sl-hero-visual`, controlada por `js/hero-animation.js`; fondo transparente, sin marco ni texto, 4 fases de 3,5 s en bucle) | Sin póster: respeta `prefers-reduced-motion` mostrando la fase 1 estática | `4:3` (`viewBox 800×600`) | Vectorial inline (sin archivo externo) |
 | `M-02` | Paso 1 · Punto Neutral | `paso-1-punto-neutral.webp` | `paso-1-punto-neutral.jpg` | `4:3` (`1200×900`) | `< 150 KB` |
 | `M-03` | Paso 2 · Sobre VOID y Firma | `paso-2-sobre-void-firma.webp` | `paso-2-sobre-void-firma.jpg` | `4:3` (`1200×900`) | `< 150 KB` |
 | `M-04` | Paso 3 · Entrega PIN 2FA | `paso-3-entrega-pin-2fa.webp` | `paso-3-entrega-pin-2fa.jpg` | `4:3` (`1200×900`) | `< 150 KB` |

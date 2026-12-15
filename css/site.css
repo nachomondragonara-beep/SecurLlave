@@ -2237,3 +2237,205 @@ input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: var(--s
     width: min(540px, calc(100% - 40px));
   }
 }
+
+/* ==========================================================================
+   ANIMACIÓN VECTORIAL HERO · SECURLLAVE (FONDO TRANSPARENTE SIN MARCO)
+   ========================================================================== */
+.sl-hero-visual {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sl-hero-svg,
+#securllave-hero-flow {
+  display: block;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Órbitas conectoras */
+.sl-orbit-track {
+  stroke: #E2E8F0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.sl-orbit-flow {
+  stroke: #0B74FF;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  opacity: 0.32;
+  transition: opacity 0.45s ease;
+  animation: slDashFlow 1.6s linear infinite;
+}
+
+@keyframes slDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Fases y halos de atención */
+.sl-stage {
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-stage-halo {
+  fill: #F7F9FC;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Estado activo controlado por JS (bucle automático 14s) */
+.sl-hero-svg[data-phase="1"] #sl-stage-1 .sl-stage-halo,
+.sl-hero-svg[data-phase="2"] #sl-stage-2 .sl-stage-halo,
+.sl-hero-svg[data-phase="3"] #sl-stage-3 .sl-stage-halo,
+.sl-hero-svg[data-phase="4"] #sl-stage-4 .sl-stage-halo {
+  opacity: 0.95;
+}
+
+.sl-hero-svg[data-phase="1"] #sl-arc-1-2,
+.sl-hero-svg[data-phase="2"] #sl-arc-2-3,
+.sl-hero-svg[data-phase="3"] #sl-arc-3-4,
+.sl-hero-svg[data-phase="4"] #sl-arc-4-1 {
+  opacity: 1;
+}
+
+/* Fase 1: Deslizamiento suave de la llave de puntos hacia el interior del sobre */
+.sl-key-actor {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-hero-svg[data-phase="1"] .sl-key-actor {
+  transform: translate(202px, 134px) rotate(48deg);
+}
+
+/* Fase 2: Aplicación del precinto rojo y trazado de firma cruzada */
+.sl-seal-strip {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.sl-sign-stroke {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.sl-hero-svg[data-phase="2"] .sl-seal-strip {
+  animation: slSealStamp 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-hero-svg[data-phase="2"] .sl-sign-a {
+  animation: slSignDrawA 0.5s ease-out forwards;
+}
+
+.sl-hero-svg[data-phase="2"] .sl-sign-b {
+  animation: slSignDrawB 0.5s 0.25s ease-out forwards;
+}
+
+@keyframes slSealStamp {
+  0% { transform: scaleX(0.25); opacity: 0.3; }
+  70% { transform: scaleX(1.04); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes slSignDrawA {
+  0% { stroke-dashoffset: 90; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes slSignDrawB {
+  0% { stroke-dashoffset: 90; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Fase 3: Pulso de custodia anónima y emblema SecurLlave */
+.sl-vault-emblem {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-hero-svg[data-phase="3"] .sl-vault-emblem {
+  transform: translate(585px, 429px) scale(1.06);
+}
+
+.sl-hero-svg[data-phase="3"] .sl-vault-leds circle {
+  animation: slLedPulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes slLedPulse {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+/* Fase 4: Validación PIN 2FA verde y llegada del sobre precintado intacto */
+.sl-returned-env {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-hero-svg[data-phase="4"] .sl-returned-env {
+  transform: translate(0, -6px);
+}
+
+.sl-hero-svg[data-phase="4"] .sl-door-handle {
+  animation: slDoorRattle 0.45s ease-in-out;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.sl-hero-svg[data-phase="4"] .sl-pin-1 { animation: slPinPop 0.3s 0.1s ease-out both; }
+.sl-hero-svg[data-phase="4"] .sl-pin-2 { animation: slPinPop 0.3s 0.22s ease-out both; }
+.sl-hero-svg[data-phase="4"] .sl-pin-3 { animation: slPinPop 0.3s 0.34s ease-out both; }
+.sl-hero-svg[data-phase="4"] .sl-pin-4 { animation: slPinPop 0.3s 0.46s ease-out both; }
+
+.sl-hero-svg[data-phase="4"] .sl-check-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slBadgePop 0.45s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slDoorRattle {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-10deg); }
+  65% { transform: rotate(6deg); }
+}
+
+@keyframes slPinPop {
+  0% { opacity: 0.25; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slBadgePop {
+  0% { transform: scale(0.75); }
+  65% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Respeto estricto a accesibilidad (movimiento reducido) */
+@media (prefers-reduced-motion: reduce) {
+  .sl-orbit-flow,
+  .sl-key-actor,
+  .sl-seal-strip,
+  .sl-sign-stroke,
+  .sl-vault-emblem,
+  .sl-vault-leds circle,
+  .sl-returned-env,
+  .sl-door-handle,
+  .sl-pin-dot,
+  .sl-check-badge {
+    animation: none !important;
+    transition: none !important;
+  }
+}
