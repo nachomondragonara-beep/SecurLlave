@@ -67,6 +67,6 @@ Definir exclusivamente en `:root` dentro de `css/site.css` con la paleta oficial
 1. **Cero frameworks ni bundlers de cliente:** Solo HTML5, `css/site.css` y JS vanilla.
 2. **Tokens dinámicos obligatorios:** Usar `__P_*` (desde `lib/precios.mjs`) y `__WA_*` (desde `lib/whatsapp/phone.mjs`). Nunca editar a mano `js/precios-public.js` ni `js/whatsapp-number.js`.
 3. **RGPD intacto:** Respetar `js/cookies.js` (no añadir `<link>` directo a Google Fonts ni trackers en `<head>`).
-4. **Formularios y webhooks intactos:** Mantener `data-netlify="true"`, `bot-field`, y el doble envío a Google Apps Script + Netlify Forms en `js/site.js` sin romper el contrato JSON (`tipo: "lead"`).
+4. **Formularios y webhooks intactos:** Mantener `data-cf-form="true"`, `bot-field`, y el doble envío a Google Apps Script + Cloudflare (`/api/forms` → D1) en `js/site.js` sin romper el contrato JSON (`tipo: "lead"`).
 5. **Páginas obsoletas de cerrajeros:** Retirar todos los enlaces públicos a `cerrajeros.html` y `alta-cerrajero.html` de la web y del `sitemap.xml`, manteniendo `npm test && node scripts/publish.mjs` 100 % en verde.
 6. **Multimedia preparada para activos reales:** Dejar contenedores `<picture>` / `<video>` semánticos y responsivos con `assets/media/` y un bloque de placeholders elegantes con comentarios `<!-- MEDIA: ... -->` indicando medidas exactas y escena para sustituir por las fotos y vídeos reales sin tocar el layout.

@@ -101,7 +101,7 @@
       <h3>Formulario «Empresas y consultas» (<code>contacto</code>)</h3>
       <p>Nombre o razón social, teléfono, correo electrónico, barrio o código postal opcional en Madrid, plan o perfil de interés, contenido de la consulta y casilla de lectura de protección de datos.</p>
       <h3>Atención y asistente por WhatsApp</h3>
-      <p>Si nos escribe por WhatsApp, tratamos su número de teléfono, el nombre visible de su perfil de WhatsApp, el barrio o Punto Neutral indicado, el motivo de su consulta o solicitud de entrega y el estado de la conversación (almacenado temporalmente en Netlify Blobs, en servidores de la Unión Europea, región de Fráncfort <code>eu-central-1</code>). Si escribe «persona» o «humano», la conversación queda en manos de atención personal directa.</p>
+      <p>Si nos escribe por WhatsApp, tratamos su número de teléfono, el nombre visible de su perfil de WhatsApp, el barrio o Punto Neutral indicado, el motivo de su consulta o solicitud de entrega y el estado de la conversación (almacenado temporalmente en Cloudflare D1, en servidores con jurisdicción en la Unión Europea <code>eu</code>). Si escribe «persona» o «humano», la conversación queda en manos de atención personal directa.</p>
       <h3>Ejecución de la custodia física y entregas en Punto Neutral</h3>
       <p>Datos identificativos y fiscales necesarios para la facturación cuando proceda, plan activo y fechas de vigencia, Punto Neutral acordado para recogida o entrega, verificación de su Palabra Clave verbal secreta (que no se incluye en comunicaciones abiertas) y validación del código PIN 2FA de un solo uso. El código aleatorio físico del sobre (formato <code>X.X.X</code>) se gestiona de forma disociada conforme al apartado 5.</p>
       <h3>Datos técnicos de navegación</h3>
@@ -169,14 +169,14 @@
       <p>No vendemos ni cedemos datos personales a terceros con fines publicitarios. Intervienen únicamente los siguientes destinatarios o proveedores necesarios para prestar el servicio:</p>
       <ul>
         <li><strong>Personal o mensajero encargado de la entrega en Punto Neutral:</strong> accede exclusivamente al Punto Neutral público acordado, al código del sobre precintado y a la comprobación del PIN 2FA de entrega. Nunca dispone de la dirección de su vivienda.</li>
-        <li><strong>Netlify, Inc.:</strong> proveedor de alojamiento web estático, recepción de los formularios <code>custodia</code> y <code>contacto</code> (Netlify Forms) y almacenamiento temporal de sesiones del canal de WhatsApp (Netlify Blobs en la región europea <code>eu-central-1</code>).</li>
+        <li><strong>Cloudflare, Inc.:</strong> proveedor de red de distribución, alojamiento web (Cloudflare Workers Static Assets), recepción de los formularios <code>custodia</code> y <code>contacto</code> y almacenamiento temporal de sesiones del canal de WhatsApp (Cloudflare D1 con jurisdicción de datos en la Unión Europea <code>eu</code>).</li>
         <li><strong>Google (Google Workspace / Apps Script / Google Sheets):</strong> cada solicitud enviada desde los formularios web o resumida desde WhatsApp registra una ficha operativa (<code>tipo: "lead"</code>) en una hoja de cálculo de gestión con nombre, contacto, barrio/CP (<code>zona</code>), plan elegido (<code>plan</code>), segmento, canal y notas. Si usted acepta las tipografías opcionales, Google también sirve los archivos de Google Fonts.</li>
         <li><strong>WhatsApp (Meta Platforms Ireland Ltd. / Meta Platforms, Inc.):</strong> cuando usted decide iniciar o mantener conversación por WhatsApp, los mensajes y su número telefónico se procesan a través de la infraestructura de WhatsApp Business Cloud API.</li>
         <li><strong>Administraciones públicas, juzgados y fuerzas y cuerpos de seguridad:</strong> únicamente cuando exista obligación legal aplicable.</li>
       </ul>
 
       <h2 id="transferencias">8. Transferencias internacionales de datos</h2>
-      <p>Proveedores tecnológicos como Netlify, Google y Meta son grupos con matriz en Estados Unidos, lo que puede implicar accesos o tratamientos fuera del Espacio Económico Europeo.</p>
+      <p>Proveedores tecnológicos como Cloudflare, Google y Meta son grupos con matriz en Estados Unidos, lo que puede implicar accesos o tratamientos fuera del Espacio Económico Europeo.</p>
       <p>Dichas transferencias se amparan, según el proveedor correspondiente, en la Decisión de Ejecución de la Comisión Europea de 10 de julio de 2023 relativa al Marco de Privacidad de Datos UE–EE. UU. (<em>EU-US Data Privacy Framework</em>) para entidades certificadas (artículo 45 del RGPD) y/o en las Cláusulas Contractuales Tipo aprobadas por la Decisión de Ejecución (UE) 2021/914 de la Comisión (artículo 46 del RGPD). Recuerde que ninguna petición a Google Fonts se realiza sin su consentimiento previo.</p>
 
       <h2 id="plazos">9. Plazos de conservación</h2>

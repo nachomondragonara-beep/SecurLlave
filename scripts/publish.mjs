@@ -24,7 +24,8 @@ for (const name of names) {
     await cp(path.join(root, name), path.join(dist, name));
   }
 }
-for (const name of ["robots.txt", "sitemap.xml", "_redirects", "favicon.ico", "site.webmanifest"]) {
+// .assetsignore va dentro de dist/: Workers Static Assets lo lee desde la carpeta publicada.
+for (const name of ["robots.txt", "sitemap.xml", "_redirects", ".assetsignore", "favicon.ico", "site.webmanifest"]) {
   await cp(path.join(root, name), path.join(dist, name));
 }
 for (const dir of ["css", "assets", "img"]) {
@@ -33,6 +34,8 @@ for (const dir of ["css", "assets", "img"]) {
     filter(src) {
       const base = path.basename(src);
       if (base === ".DS_Store") return false;
+      // Documentos internos (p. ej. assets/brand/INSTALACION-WEB.md) nunca se publican.
+      if (base.toLowerCase().endsWith(".md")) return false;
       const rel = path.relative(root, src).split(path.sep).join("/");
       if (rel === "assets/brand/hoja-de-muestra" || rel.startsWith("assets/brand/hoja-de-muestra/")) {
         return false;
