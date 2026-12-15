@@ -33,7 +33,7 @@ Contexto técnico, comercial y de despliegue de **SecurLlave** (`securllave.com`
 │   └── index.mjs          # Entrypoint del Worker (301 www -> apex, /api/forms, /api/whatsapp, /api/health y ASSETS)
 ├── migrations/
 │   └── 0001_init.sql      # Esquema SQLite idempotente de D1 (form_submissions y whatsapp_sessions)
-├── index.html             # Landing Guarda Llaves Puro (12 secciones, medios M-01..M-06 y formularios custodia/contacto)
+├── index.html             # Landing Guarda Llaves Puro (12 secciones, hero en animación SVG inline con js/hero-animation.js, medios M-01..M-06 y formularios custodia/contacto)
 ├── gracias.html           # Confirmación post-formulario (noindex)
 ├── aviso-legal.html       # LSSI-CE (Ignacio Mondragón Ara, NIF 51195804N, Madrid)
 ├── terminos.html          # Condiciones de custodia anual, Punto Neutral, PIN 2FA y desistimiento 14 días
@@ -42,7 +42,7 @@ Contexto técnico, comercial y de despliegue de **SecurLlave** (`securllave.com`
 ├── _redirects             # Solo redirecciones 301 de rutas retiradas (/cerrajeros*, /alta-cerrajero* -> /)
 ├── .assetsignore          # Excluye *.md, .DS_Store, hoja-de-muestra y páginas retiradas al publicar dist/
 ├── css/site.css           # Hoja de estilos global única
-├── js/                    # site.js, cookies.js + autogenerados whatsapp-number.js y precios-public.js
+├── js/                    # site.js, cookies.js, hero-animation.js + autogenerados whatsapp-number.js y precios-public.js
 ├── lib/
 │   ├── precios.mjs        # Planes (7 € / 23 € / A medida, envío 24,90 €), IVA 21 % y tokens __P_*
 │   ├── forms/handler.mjs  # Recepción serverless POST /api/forms -> D1 + R2 + fallback Google Sheets sin JS
