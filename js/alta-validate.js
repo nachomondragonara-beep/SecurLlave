@@ -88,7 +88,7 @@ export function fileProblem(file) {
     return name + " tiene que ser PDF, JPG, PNG o WEBP.";
   }
   if (file.size > FILE_MAX_BYTES) {
-    return name + " pasa de 2 MB. Netlify rechaza el envío si la petición supera 8 MB.";
+    return name + " pasa de 2 MB (máximo 2 MB por archivo).";
   }
   return "";
 }
@@ -103,7 +103,7 @@ export function filesProblem(files) {
     total += file.size;
   }
   if (total > FILES_TOTAL_MAX_BYTES) {
-    problems.push("Entre los archivos hay más de 6 MB. Netlify rechaza la petición si pasa de 8 MB.");
+    problems.push("Entre los archivos hay más de 6 MB (máximo 6 MB en total).");
   }
   return problems;
 }

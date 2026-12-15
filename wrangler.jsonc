@@ -1,0 +1,55 @@
+// Configuración del Worker «securllave» (securllave.com).
+// Fuente única: este archivo en GitHub. Lo despliega Workers Builds al fusionar en main
+// (build: npm ci && npm test && node scripts/publish.mjs · deploy: npx wrangler deploy).
+// No despliegues a mano desde local.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "securllave",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Estáticos generados por scripts/publish.mjs. /api/* pasa siempre por el Worker.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash"
+  },
+
+  // Base de datos en la UE: tablas form_submissions y whatsapp_sessions (migrations/0001_init.sql).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "securllave-db",
+      "database_id": "3cdb5282-74cc-40a7-bcd2-1b55a010ee36",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Adjuntos opcionales de formularios (jurisdicción UE).
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "securllave-uploads",
+      "jurisdiction": "eu"
+    }
+  ],
+
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+  // Secretos (no van aquí; se configuran en el panel o con `wrangler secret put`):
+  // WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET, OPERATOR_WA_NUMBER.
+  // Opcionales: WHATSAPP_PUBLIC_NUMBER, WHATSAPP_GRAPH_VERSION, APPS_SCRIPT_WEBHOOK.
+
+  "routes": [
+    { "pattern": "securllave.com", "custom_domain": true },
+    { "pattern": "www.securllave.com", "custom_domain": true }
+  ],
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}

@@ -1,4 +1,6 @@
-.netlify
+.cloudflare
+.wrangler
+.dev.vars
 .DS_Store
 node_modules
 dist

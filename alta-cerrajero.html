@@ -88,7 +88,7 @@
 
       <article class="form-card">
         <noscript><p>Para completar el alta hace falta JavaScript. Si no puedes activarlo, escribe a info@securllave.com.</p></noscript>
-        <form class="alta-form" name="alta-cerrajero" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-wizard="alta" novalidate>
+        <form class="alta-form" name="alta-cerrajero" method="POST" action="/api/forms" enctype="multipart/form-data" data-cf-form="true" data-wizard="alta" novalidate>
           <input type="hidden" name="form-name" value="alta-cerrajero">
           <input type="hidden" name="marca" value="">
           <p class="hp"><label>No rellenes este campo si eres una persona: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -229,7 +229,7 @@
 
           <fieldset class="wizard-step" data-step="6" data-title="Documentación" aria-labelledby="paso-6" hidden>
             <h3 id="paso-6" class="wizard-title" tabindex="-1">Documentación</h3>
-            <p>Opcional ahora. Puedes enviarla después por WhatsApp o por correo. PDF, JPG, PNG o WEBP. Cada archivo, hasta 2 MB. Los tres juntos, hasta 6 MB. Netlify rechaza el envío si la petición pasa de 8 MB.</p>
+            <p>Opcional ahora. Puedes enviarla después por WhatsApp o por correo. PDF, JPG, PNG o WEBP. Cada archivo, hasta 2 MB. Los tres juntos, hasta 6 MB. El servidor rechaza el envío si supera esos límites.</p>
             <label class="field"><span>Alta en autónomos o escrituras</span><input name="doc_alta" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>
             <label class="field"><span>Póliza del seguro de responsabilidad civil</span><input name="doc_seguro" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>
             <label class="field"><span>Foto de perfil profesional</span><input name="doc_foto" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>
@@ -242,7 +242,7 @@
               <p><strong>Responsable:</strong> Ignacio Mondragón Ara (SecurLlave). <a href="mailto:info@securllave.com">info@securllave.com</a>.</p>
               <p><strong>Finalidad:</strong> alta y gestión de cerrajeros colaboradores. El detalle está en la <a href="privacidad.html">política de privacidad</a>.</p>
               <p><strong>Legitimación:</strong> medidas precontractuales. La casilla de comunicaciones, si la marcas, es un consentimiento aparte.</p>
-              <p><strong>Destinatarios:</strong> Netlify, que recibe el formulario y los archivos, y Google, que recibe el texto en una hoja de cálculo. Los archivos no se copian a la hoja.</p>
+              <p><strong>Destinatarios:</strong> Cloudflare, que recibe el formulario y los archivos en almacenamiento europeo (D1 y R2), y Google, que recibe el texto en una hoja de cálculo. Los archivos no se copian a la hoja.</p>
               <p><strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, y reclamación ante la AEPD.</p>
             </div>
             <label class="checkline"><input type="checkbox" name="acepta_datos" value="sí"><span>He leído la información de protección de datos y la <a href="privacidad.html">política de privacidad</a>.</span></label>

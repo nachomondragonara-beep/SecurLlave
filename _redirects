@@ -1,9 +1,7 @@
-/cerrajeros          /                  301!
-/cerrajeros.html     /                  301!
-/alta-cerrajero      /                  301!
-/alta-cerrajero.html /                  301!
-/terminos            /terminos.html     200
-/privacidad          /privacidad.html   200
-/aviso-legal         /aviso-legal.html  200
-/cookies             /cookies.html      200
-/gracias             /gracias.html      200
+# Redirecciones 301 de páginas retiradas en Cloudflare Workers Static Assets.
+# Las URLs limpias (/terminos, /privacidad, /aviso-legal, /cookies, /gracias)
+# las sirve nativamente Workers Static Assets con html_handling = "auto-trailing-slash".
+/cerrajeros          /  301
+/cerrajeros.html     /  301
+/alta-cerrajero      /  301
+/alta-cerrajero.html /  301

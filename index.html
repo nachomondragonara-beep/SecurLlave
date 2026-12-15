@@ -725,11 +725,11 @@
         </div>
 
         <div class="form-grid">
-          <!-- Formulario 1: custodia (Web Custodia -> Netlify Forms + Google Sheets) -->
+          <!-- Formulario 1: custodia (Web Custodia -> Cloudflare D1 + Google Sheets) -->
           <article class="form-card is-featured" id="alta-custodia">
             <h3>Guardar mi llave (Solicitud de alta)</h3>
             <p>Coordinamos contigo la recogida inicial gratuita en un Punto Neutral de tu zona.</p>
-            <form name="custodia" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field" data-success="Solicitud recibida. Te escribimos enseguida para elegir contigo el Punto Neutral de recogida.">
+            <form name="custodia" method="POST" action="/api/forms" data-cf-form="true" data-success="Solicitud recibida. Te escribimos enseguida para elegir contigo el Punto Neutral de recogida.">
               <input type="hidden" name="form-name" value="custodia">
               <p class="hp"><label>No rellenes este campo si eres una persona: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
@@ -773,7 +773,7 @@
                 <p><strong>Información básica sobre protección de datos (RGPD)</strong></p>
                 <p><strong>Responsable:</strong> Ignacio Mondragón Ara (SecurLlave) · <a href="mailto:info@securllave.com">info@securllave.com</a>.</p>
                 <p><strong>Finalidad y legitimación:</strong> Gestionar tu solicitud precontractual de custodia física de llaves en Punto Neutral.</p>
-                <p><strong>Destinatarios:</strong> Netlify (recepción del formulario) y Google (registro operativo en hoja de cálculo). Sin cesión publicitaria.</p>
+                <p><strong>Destinatarios:</strong> Cloudflare (recepción del formulario en la Unión Europea) y Google (registro operativo en hoja de cálculo). Sin cesión publicitaria.</p>
                 <p><strong>Derechos:</strong> Acceso, rectificación, supresión y demás derechos en la <a href="privacidad.html">política de privacidad</a>. Al confirmar el alta en persona aplican los <a href="terminos.html">términos y condiciones</a> (14 días de desistimiento).</p>
               </div>
 
@@ -791,11 +791,11 @@
             </form>
           </article>
 
-          <!-- Formulario 2: contacto (Web Contacto -> Netlify Forms + Google Sheets) -->
+          <!-- Formulario 2: contacto (Web Contacto -> Cloudflare D1 + Google Sheets) -->
           <article class="form-card" id="form-contacto">
             <h3>Empresas y consultas</h3>
             <p>Presupuestos a medida para flotas, alquileres temporales, seguros o dudas previas · <a href="mailto:info@securllave.com">info@securllave.com</a></p>
-            <form name="contacto" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field" data-success="Consulta enviada. Te responderemos personalmente muy pronto.">
+            <form name="contacto" method="POST" action="/api/forms" data-cf-form="true" data-success="Consulta enviada. Te responderemos personalmente muy pronto.">
               <input type="hidden" name="form-name" value="contacto">
               <input type="hidden" name="plan" value="">
               <p class="hp"><label>No rellenes este campo si eres una persona: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -838,7 +838,7 @@
               </label>
 
               <div class="privacy-layer">
-                <p><strong>Protección de datos:</strong> Responsable: Ignacio Mondragón Ara (<a href="mailto:info@securllave.com">info@securllave.com</a>). Finalidad: responder a tu consulta comercial o informativa (consentimiento / medidas precontractuales). Destinatarios: Netlify y Google Sheets. Más información y derechos en <a href="privacidad.html">política de privacidad</a>.</p>
+                <p><strong>Protección de datos:</strong> Responsable: Ignacio Mondragón Ara (<a href="mailto:info@securllave.com">info@securllave.com</a>). Finalidad: responder a tu consulta comercial o informativa (consentimiento / medidas precontractuales). Destinatarios: Cloudflare y Google Sheets. Más información y derechos en <a href="privacidad.html">política de privacidad</a>.</p>
               </div>
 
               <label class="checkline">

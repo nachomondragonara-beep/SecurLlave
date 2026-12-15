@@ -1,0 +1,10 @@
+# Archivos de dist/ que Workers Static Assets NO debe publicar.
+# scripts/publish.mjs copia este archivo a dist/.assetsignore.
+# (_redirects y _headers los interpreta Cloudflare y nunca se sirven como archivo.)
+*.md
+.DS_Store
+assets/brand/hoja-de-muestra/
+cerrajeros.html
+alta-cerrajero.html
+js/alta-cerrajero.js
+js/alta-validate.js

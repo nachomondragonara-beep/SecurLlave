@@ -266,7 +266,7 @@ function initAlta(form) {
         + ", salida fallida " + euroText(parseEuro(inputOf("salida_" + key).value))
       );
     });
-    lines.push("Documentación (los archivos, si los hay, están en Netlify Forms, no en la hoja):");
+    lines.push("Documentación (los archivos, si los hay, están en Cloudflare R2, no en la hoja):");
     [
       ["doc_alta", "Alta fiscal o escrituras"],
       ["doc_seguro", "Póliza RC"],
@@ -367,7 +367,7 @@ function initAlta(form) {
     if (otrasWrap && otrasWrap.hidden) otrasWrap.querySelectorAll("input").forEach(mute);
 
     let sheetsOk = false;
-    let netlifyOk = false;
+    let cfOk = false;
     try {
       const webhook = "https://script.google.com/macros/s/AKfycbzwTfyIuDz29_s1_yEUzLrjKBQGL_aBVET4pMndQ0s8SYlP_shxvBwvL-GYnwwDNlHUqA/exec";
       try {
@@ -382,7 +382,10 @@ function initAlta(form) {
         console.warn("Sheets webhook warning:", err);
       }
 
-      const init = { method: "POST" };
+      const init = {
+        method: "POST",
+        headers: { "X-Securllave-Client": "js" },
+      };
       if (hasFile) {
         init.body = new FormData(form);
       } else {
@@ -392,14 +395,14 @@ function initAlta(form) {
           body.append(key, value);
         });
         if (!body.has("form-name")) body.append("form-name", "alta-cerrajero");
-        init.headers = { "Content-Type": "application/x-www-form-urlencoded" };
+        init.headers["Content-Type"] = "application/x-www-form-urlencoded";
         init.body = body.toString();
       }
       try {
-        const res = await fetch("/", init);
-        netlifyOk = res.ok;
+        const res = await fetch("/api/forms", init);
+        cfOk = res.ok;
       } catch (err) {
-        console.warn("Netlify Forms warning:", err);
+        console.warn("Cloudflare Forms warning:", err);
       }
     } finally {
       disabled.forEach(function (el) { el.disabled = false; });
@@ -410,7 +413,7 @@ function initAlta(form) {
       }
     }
 
-    if (sheetsOk || netlifyOk) {
+    if (sheetsOk || cfOk) {
       showThanks();
     } else if (errors) {
       errors.hidden = false;
