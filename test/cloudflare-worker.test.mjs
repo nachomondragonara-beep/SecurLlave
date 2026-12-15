@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { handleFormRequest } from "../lib/forms/handler.mjs";
 import { openD1SessionStore } from "../lib/storage/d1.mjs";
-import worker from "../src/worker.mjs";
+import worker from "../worker/index.mjs";
 import { FROM, SECRET, envelope, fakeFetch, listMessage, sign, textMessage } from "./harness.mjs";
 
 /**

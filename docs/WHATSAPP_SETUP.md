@@ -78,7 +78,7 @@ Las vistas previas tienen otra dirección temporal. No la pongas en Meta como we
 
 ## 3. Secretos y variables en Cloudflare
 
-En el panel de Cloudflare: **Compute (Workers & Pages) → `securllave` → Settings → Variables and Secrets**. Añádelas ahí como tipo **Secret** (no las escribas en `cloudflare.config.ts`, ni en el código, ni en un archivo que se suba a GitHub).
+En el panel de Cloudflare: **Compute (Workers & Pages) → `securllave` → Settings → Variables and Secrets**. Añádelas ahí como tipo **Secret** (no las escribas en `wrangler.jsonc`, ni en el código, ni en un archivo que se suba a GitHub).
 
 | Variable | Qué es |
 | --- | --- |

@@ -1,5 +1,9 @@
 /**
  * Punto de entrada de Cloudflare Workers para SecurLlave (securllave.com).
+ * Configuración en wrangler.jsonc (raíz). La lógica vive en lib/ y se comparte con los tests:
+ * - lib/forms/handler.mjs      → POST /api/forms
+ * - lib/whatsapp/handler.mjs   → GET/POST /api/whatsapp (sesiones en D1 vía lib/storage/d1.mjs)
+ * - www.securllave.com/*       → 301 a https://securllave.com/*
  * - Sirve los archivos estáticos de `dist/` mediante Workers Static Assets (`env.ASSETS`).
  * - Gestiona el asistente de WhatsApp Cloud API en `GET/POST /api/whatsapp` con estado en D1 (`env.DB`, UE).
  * - Gestiona la recepción de formularios web (`custodia`, `contacto`, `alta-cerrajero`) en `POST /api/forms`

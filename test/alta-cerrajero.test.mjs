@@ -107,8 +107,8 @@ test("las rutas antiguas de cerrajeros están fuera de indexación pública", ()
   assert.match(redirects, /^\/cerrajeros\.html\s+\/\s+301$/m);
   assert.match(redirects, /^\/alta-cerrajero\s+\/\s+301$/m);
   assert.match(redirects, /^\/alta-cerrajero\.html\s+\/\s+301$/m);
-  const cfConfig = read("cloudflare.config.ts");
-  assert.match(cfConfig, /htmlHandling:\s*"auto-trailing-slash"/);
+  const wranglerConfig = read("wrangler.jsonc");
+  assert.match(wranglerConfig, /"html_handling":\s*"auto-trailing-slash"/);
 
   assert.match(robots, /^Disallow:\s*\/cerrajeros$/m);
   assert.match(robots, /^Disallow:\s*\/cerrajeros\.html$/m);
