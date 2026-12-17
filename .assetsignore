@@ -8,3 +8,5 @@ cerrajeros.html
 alta-cerrajero.html
 js/alta-cerrajero.js
 js/alta-validate.js
+# Vídeo antiguo del Hero, sin uso desde el PR #11.
+assets/media/hero-entrega-punto-neutral.mp4

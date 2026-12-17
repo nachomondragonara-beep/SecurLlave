@@ -22,7 +22,7 @@ Contexto técnico, comercial y de despliegue de **SecurLlave** (`securllave.com`
 - **Persistencia en la Unión Europea:**
   - **Cloudflare D1 (`DB`):** base de datos `securllave-db` (`3cdb5282-74cc-40a7-bcd2-1b55a010ee36`, UE), esquema idempotente en `migrations/0001_init.sql` (`form_submissions` y `whatsapp_sessions`).
   - **Cloudflare R2 (`UPLOADS`):** bucket `securllave-uploads` (`jurisdiction: "eu"`) para adjuntos opcionales `multipart/form-data`.
-- **Fuentes únicas de verdad (tokens `__P_*` y `__WA_*`):** tarifas/IVA en `lib/precios.mjs` y teléfono público (`34633654734`) en `lib/whatsapp/phone.mjs`. **Nunca edites a mano** `js/precios-public.js` ni `js/whatsapp-number.js` (son autogenerados por `scripts/sync-whatsapp-number.mjs`).
+- **Fuentes únicas de verdad (tokens `__P_*` y `__WA_*`):** tarifas/IVA en `lib/precios.mjs` y teléfono público (`34747010921`) en `lib/whatsapp/phone.mjs`. **Nunca edites a mano** `js/precios-public.js` ni `js/whatsapp-number.js` (son autogenerados por `scripts/sync-whatsapp-number.mjs`).
 
 ---
 
@@ -68,7 +68,7 @@ Los formularios `custodia` y `contacto` en `index.html` usan `method="POST"`, `a
 - **Adjuntos (`multipart/form-data`):** si un formulario incluye archivos válidos (PDF/JPG/PNG/WEBP, máx. 2 MB/archivo y 6 MB total), se guardan en R2 (`securllave-uploads`, UE) y sus metadatos quedan referenciados en `files_json` en D1.
 
 ### B. WhatsApp (`wa.me` + asistente `GET/POST /api/whatsapp`)
-- **Enlaces web (`wa.me`):** abren conversación al número público (`+34 633 654 734`) con saludo y etiqueta `(origen: ...)`.
+- **Enlaces web (`wa.me`):** abren conversación al número público (`+34 747 01 09 21`) con saludo y etiqueta `(origen: ...)`.
 - **Webhook Cloud API (`/api/whatsapp`):** verifica `GET` (`WHATSAPP_VERIFY_TOKEN`) y firma HMAC-SHA256 en `POST` (`WHATSAPP_APP_SECRET`), persiste sesiones con consistencia fuerte en Cloudflare D1 (`whatsapp_sessions` vía `lib/storage/d1.mjs`), respeta pausa humana (`"persona"`/`"humano"` o `message_echoes`), registra leads en Google Sheets y notifica opcionalmente a `OPERATOR_WA_NUMBER`. Mientras los secretos no estén configurados en el Worker, responde `503` `{ ok: false, error: "whatsapp_not_configured" }` de forma segura.
 
 ### C. Redirecciones y salud

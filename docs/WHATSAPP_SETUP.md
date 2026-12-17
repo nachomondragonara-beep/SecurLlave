@@ -1,6 +1,6 @@
 # WhatsApp de SecurLlave: cómo encenderlo
 
-Esta guía es para Nacho. No hace falta saber programar. Los botones de la web ya abren un chat. Hoy ese chat es el 633 654 734. El asistente irá en un número nuevo, un prepago de Digi, conectado directo a la API de Meta. El asistente automático (las 5 preguntas y el precio) solo contesta cuando Meta y Cloudflare están conectados.
+Esta guía es para Nacho. No hace falta saber programar. Los botones de la web ya abren un chat. Hoy ese chat es el 747 01 09 21. El asistente irá en un número nuevo, un prepago de Digi, conectado directo a la API de Meta. El asistente automático (las 5 preguntas y el precio) solo contesta cuando Meta y Cloudflare están conectados.
 
 Si falta alguna clave, la web sigue igual y la función responde que aún no está configurada. No se cuelga el sitio.
 
@@ -22,9 +22,9 @@ La noche es de 20:00 a 8:00 y vale lo mismo que el fin de semana y el festivo. U
 
 ## El número que ve la web
 
-El 633 654 734 se queda en el teléfono, con la app de WhatsApp que ya usas. No lo muevas a la API y no hace falta un socio ni la opción de coexistencia de Meta (esa opción junta la app y la API en el mismo número; aquí no la usamos).
+El 747 01 09 21 se queda en el teléfono, con la app de WhatsApp que ya usas. No lo muevas a la API y no hace falta un socio ni la opción de coexistencia de Meta (esa opción junta la app y la API en el mismo número; aquí no la usamos).
 
-El asistente y los botones de la web irán a un SIM nuevo de Digi, prepago, registrado directo en la API de Meta (Cloud API). Hasta que ese número exista, la web sigue enseñando el 633 654 734.
+El asistente y los botones de la web irán a un SIM nuevo de Digi, prepago, registrado directo en la API de Meta (Cloud API). Hasta que ese número exista, la web sigue enseñando el 747 01 09 21.
 
 Todos los enlaces de WhatsApp, el botón flotante y el texto visible salen del mismo sitio. Para cambiarlo hay dos formas, y con una basta:
 
@@ -40,7 +40,7 @@ Si pones la variable y también cambias la línea, gana la variable.
 
 ## Primero el número de pruebas, luego el SIM
 
-No registres el SIM de Digi el primer día. Meta, al añadir WhatsApp a la app, te deja un número de pruebas ya conectado a la API. Con ese número ensayas las 5 preguntas. No toca el 633 654 734 ni gasta el SIM.
+No registres el SIM de Digi el primer día. Meta, al añadir WhatsApp a la app, te deja un número de pruebas ya conectado a la API. Con ese número ensayas las 5 preguntas. No toca el 747 01 09 21 ni gasta el SIM.
 
 En la pantalla API Setup, en «Para» (To), añade tu móvil personal. Meta te manda un código para confirmarlo. Puedes tener hasta 5 móviles de prueba. Hasta que el tuyo no está en esa lista, el número de pruebas no le habla.
 
@@ -55,7 +55,7 @@ Cuando las 5 preguntas te convenzan, pasas al SIM nuevo. El número de pruebas s
 
 Anota, sin pegarlos en un correo ni en el repositorio:
 
-- Identificador del número de teléfono (`phone number ID`). Es un número largo. No es el teléfono que marca la gente, ni el 633 654 734, ni el SIM de Digi.
+- Identificador del número de teléfono (`phone number ID`). Es un número largo. No es el teléfono que marca la gente, ni el 747 01 09 21, ni el SIM de Digi.
 - Token temporal, solo para la prueba de hoy.
 - Secreto de la app: Ajustes de la app, Básico, Clave secreta de la app. Pulsa Mostrar. Es `WHATSAPP_APP_SECRET`.
 

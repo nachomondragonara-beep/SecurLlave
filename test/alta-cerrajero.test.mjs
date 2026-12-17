@@ -32,9 +32,9 @@ test("NIF, NIE y CIF con letra de control", () => {
 });
 
 test("teléfono móvil español", () => {
-  assert.equal(spanishMobile("633 654 734"), "+34633654734");
-  assert.equal(spanishMobile("+34 633 654 734"), "+34633654734");
-  assert.equal(spanishMobile("0034633654734"), "+34633654734");
+  assert.equal(spanishMobile("747 01 09 21"), "+34747010921");
+  assert.equal(spanishMobile("+34 747 01 09 21"), "+34747010921");
+  assert.equal(spanishMobile("0034747010921"), "+34747010921");
   assert.equal(spanishMobile("712345678"), "+34712345678");
   assert.equal(spanishMobile("912345678"), null);
   assert.equal(spanishMobile("63365473"), null);
@@ -154,7 +154,7 @@ test("publicar no rompe site.js, hornea dist/ y excluye páginas antiguas de cer
 });
 
 test("sin enlaces internos ni anclas rotas en dist/", () => {
-  const pages = ["index.html", "gracias.html", "terminos.html", "privacidad.html", "aviso-legal.html", "cookies.html"];
+  const pages = ["index.html", "gracias.html", "terminos.html", "privacidad.html", "aviso-legal.html", "cookies.html", "donde-dejar-llave-de-repuesto.html", "me-he-dejado-las-llaves-dentro.html"];
   const cleanRoutes = new Map([
     ["/", "index.html"],
     ["/api/forms", "index.html"],
@@ -163,6 +163,8 @@ test("sin enlaces internos ni anclas rotas en dist/", () => {
     ["/aviso-legal", "aviso-legal.html"],
     ["/cookies", "cookies.html"],
     ["/gracias", "gracias.html"],
+    ["/donde-dejar-llave-de-repuesto", "donde-dejar-llave-de-repuesto.html"],
+    ["/me-he-dejado-las-llaves-dentro", "me-he-dejado-las-llaves-dentro.html"],
   ]);
   const idsByPage = new Map();
   for (const page of pages) {
@@ -248,7 +250,7 @@ test("site.js envía plan (Básico / Intermedio / Empresa) y barrio/CP a Sheets 
       Promise,
       console,
       window: {
-        SECURLLAVE_WHATSAPP: "34633654734",
+        SECURLLAVE_WHATSAPP: "34747010921",
         SECURLLAVE_PRECIOS: {},
         matchMedia: () => ({ matches: true }),
       },
