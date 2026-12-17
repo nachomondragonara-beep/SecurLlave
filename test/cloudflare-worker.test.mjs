@@ -204,7 +204,7 @@ test("Cloudflare Forms (/api/forms): multipart/form-data guarda adjuntos válido
   fd.append("form-name", "alta-cerrajero");
   fd.append("name", "TEST Carlos Ruiz");
   fd.append("nif", "12345678Z");
-  fd.append("phone", "+34633654734");
+  fd.append("phone", "+34747010921");
   fd.append("email", "carlos@example.com");
   fd.append("situacion", "Autónomo");
   fd.append("marca", "TEST");

@@ -9,7 +9,7 @@
 - **Qué somos:** Servicio de **custodia física segura de llaves en Madrid** con privacidad **Zero-Knowledge y Zero-Address**. El cliente entrega una copia que ya tiene; nosotros la recogemos en Punto Neutral y la custodiamos durante 12 meses. Cuando la necesita, se envía aparte por uso en Punto Neutral con PIN 2FA.
 - **Prohibido mencionar en toda la web:** Cerrajeros, apertura de puertas, duplicado/copia de llaves, fresado digital, bombines o alta de cerrajeros.
 - **Zona piloto:** Madrid Norte (Sanchinarro, Hortaleza, Las Tablas, Barrio del Pilar, Alcobendas, San Sebastián de los Reyes) y Madrid Capital.
-- **Contacto:** `info@securllave.com` · Teléfono/WhatsApp: `__WA_*` (`633 654 734`).
+- **Contacto:** `info@securllave.com` · Teléfono/WhatsApp: `__WA_*` (`747 01 09 21`).
 
 ## 3. Oferta y Planes (Fuente única en `lib/precios.mjs`)
 1. **Plan Básico — `__P_PLAN_BASICO` (7 €/año):** Custodia segura de **1 llave** durante 12 meses + recogida inicial en Punto Neutral. Envío urgente aparte por uso.

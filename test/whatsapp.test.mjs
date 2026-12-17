@@ -293,7 +293,7 @@ test("persona para el bot y un eco de la app también", async () => {
   const echoToCustomer = () => echo.fetchImpl.graph().filter((call) => call.json.to === FROM);
   await echo.post(envelope([textMessage("e1", "Hola, me he quedado fuera de casa.")]));
   await echo.post(envelope([], {
-    echoes: [{ from: "34633654734", to: FROM, id: "echo-1", type: "text", text: { body: "Ya te llamo" } }],
+    echoes: [{ from: "34747010921", to: FROM, id: "echo-1", type: "text", text: { body: "Ya te llamo" } }],
   }));
   const after = echoToCustomer().length;
   await echo.post(envelope([textMessage("e2", "Hortaleza")]));
@@ -370,21 +370,21 @@ test("el número público sale de una sola línea y se puede sustituir", async (
   assert.match(phoneFile, new RegExp(`WHATSAPP_PUBLIC_NUMBER = "${WHATSAPP_PUBLIC_NUMBER}"`));
   assert.match(numberFile, new RegExp(`SECURLLAVE_WHATSAPP = "${WHATSAPP_PUBLIC_NUMBER}"`));
   const current = whatsappIdentity();
-  assert.equal(current.digits, "34633654734");
-  assert.equal(current.display, "633 654 734");
+  assert.equal(current.digits, "34747010921");
+  assert.equal(current.display, "747 01 09 21");
   const next = whatsappIdentity("34 611 222 333");
   assert.equal(next.digits, "34611222333");
-  assert.equal(next.display, "611 222 333");
+  assert.equal(next.display, "611 22 23 33");
   const html = applyWhatsappPlaceholders(
     '<a href="https://wa.me/__WA_DIGITS__">__WA_DISPLAY__</a>',
     next,
   );
-  assert.equal(html, '<a href="https://wa.me/34611222333">611 222 333</a>');
+  assert.equal(html, '<a href="https://wa.me/34611222333">611 22 23 33</a>');
   const files = readdirSync(root).filter((name) => name.endsWith(".html"));
   for (const file of files) {
     const page = readFileSync(new URL(file, root), "utf8");
-    assert.equal(page.includes("34633654734"), false, file);
-    assert.equal(page.includes("633 654 734"), false, file);
+    assert.equal(page.includes("34747010921"), false, file);
+    assert.equal(page.includes("747 01 09 21"), false, file);
     assert.match(page, /js\/whatsapp-number\.js/, file);
   }
   const baked = spawnSync(process.execPath, ["scripts/publish.mjs"], {
@@ -395,7 +395,7 @@ test("el número público sale de una sola línea y se puede sustituir", async (
   assert.equal(baked.status, 0, baked.stderr);
   const distIndex = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
   assert.match(distIndex, /wa\.me\/34600111222/);
-  assert.match(distIndex, /600 111 222/);
+  assert.match(distIndex, /600 11 12 22/);
   assert.equal(distIndex.includes("__WA_"), false);
   assert.equal(distIndex.includes("__P_"), false);
   assert.match(distIndex, /7 €/);

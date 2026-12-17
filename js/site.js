@@ -10,7 +10,7 @@
   function waDisplay(digits) {
     var national = digits.indexOf("34") === 0 && digits.length === 11 ? digits.slice(2) : digits;
     if (national.length !== 9) return national;
-    return national.slice(0, 3) + " " + national.slice(3, 6) + " " + national.slice(6);
+    return national.slice(0, 3) + " " + national.slice(3, 5) + " " + national.slice(5, 7) + " " + national.slice(7);
   }
 
   function tokenMap() {

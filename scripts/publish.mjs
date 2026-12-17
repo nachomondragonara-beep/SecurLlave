@@ -14,6 +14,7 @@ const phone = whatsappIdentity(process.env.WHATSAPP_PUBLIC_NUMBER || "");
 const dist = path.join(root, "dist");
 const RETIRED_HTML = new Set(["cerrajeros.html", "alta-cerrajero.html"]);
 const RETIRED_JS = new Set(["alta-cerrajero.js", "alta-validate.js"]);
+const UNUSED_MEDIA = new Set(["assets/media/hero-entrega-punto-neutral.mp4"]);
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
@@ -40,6 +41,8 @@ for (const dir of ["css", "assets", "img"]) {
       if (rel === "assets/brand/hoja-de-muestra" || rel.startsWith("assets/brand/hoja-de-muestra/")) {
         return false;
       }
+      // Vídeo antiguo del Hero: sustituido por la animación SVG (PR #11) y sin referencias en la web.
+      if (UNUSED_MEDIA.has(rel)) return false;
       return true;
     },
   });
