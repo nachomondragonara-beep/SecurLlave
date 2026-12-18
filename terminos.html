@@ -144,11 +144,11 @@
             </tr>
             <tr>
               <td>Modalidades de contratación y pago</td>
-              <td>El formulario web es una solicitud mediante Stripe Checkout; el alta se confirma tras acordar la cita en Punto Neutral y aceptar expresamente el servicio (apartado 6).</td>
+              <td>Contratación y pago online con tarjeta mediante Stripe Checkout, pulsando el botón «Pagar y contratar» (apartado 6). La recogida de la llave se coordina después en un Punto Neutral.</td>
             </tr>
             <tr>
               <td>Duración y renovación</td>
-              <td>Vigencia anual (__P_CUSTODIA_MESES meses) desde la confirmación del alta. Renovación anual automática (cancelable en portal) por silencio (apartado 9).</td>
+              <td>Vigencia anual (__P_CUSTODIA_MESES meses). Renovación anual automática, aceptada expresamente al contratar, con aviso previo y cancelable en cualquier momento antes del vencimiento desde el portal de cliente (apartado 9).</td>
             </tr>
             <tr>
               <td>Derecho de desistimiento</td>
@@ -210,9 +210,11 @@
       </div>
       <p>Resumen de planes de custodia: Plan Básico, __P_PLAN_BASICO € al año (__P_PLAN_BASICO_LLAVES durante __P_CUSTODIA_MESES meses, recogida inicial en Punto Neutral incluida). Plan Intermedio, __P_PLAN_INTERMEDIO € al año (__P_PLAN_INTERMEDIO_LLAVES durante __P_CUSTODIA_MESES meses, recogida inicial en Punto Neutral y posibilidad de autorizar entregas a familiares o personas de confianza con PIN 2FA). Plan Empresa: __P_PLAN_EMPRESA, bajo propuesta comercial. El envío urgente por uso cuesta __P_ENVIO_URGENTE €, IVA incluido, y únicamente se factura si el cliente llega a solicitar y confirmar una entrega; si durante los __P_CUSTODIA_MESES meses no necesita ningún envío, no abona ningún importe adicional.</p>
 
-      <h2 id="contratacion-pago">6. Solicitud web, alta presencial y pago</h2>
-      <p>Los botones de los formularios de la web («Solicitar recogida en Punto Neutral» y «Enviar consulta») <strong>no constituyen un pedido en línea con obligación inmediata de pago</strong> en el sentido del artículo 98.2 del TRLGDCU, ni realizan ningún cargo bancario.</p>
-      <p>Tras recibir la solicitud, SecurLlave contacta personalmente con el interesado para acordar día, hora y Punto Neutral en su barrio e informarle del medio de pago habilitado antes de cerrar el alta. El contrato de custodia queda perfeccionado cuando el cliente acepta expresamente el plan y estas condiciones, entrega su llave precintada y firmada en la cita presencial en Punto Neutral y abona el precio anual a SecurLlave.</p>
+      <h2 id="contratacion-pago">6. Contratación y pago online</h2>
+      <p>Los planes Básico e Intermedio se contratan y pagan online con tarjeta (incluidos, cuando estén disponibles, Apple Pay, Google Pay y Link) a través de la pasarela segura <strong>Stripe Checkout</strong>. El botón <strong>«Pagar y contratar»</strong> del formulario de alta es un pedido en línea con obligación inmediata de pago en el sentido del artículo 98.2 del TRLGDCU. Antes de pulsarlo, el cliente debe aceptar expresamente estos términos y la renovación anual automática descrita en el apartado 9.</p>
+      <p>Los precios son anuales e incluyen el IVA del __P_IVA %: Plan Básico, __P_PLAN_BASICO €/año; Plan Intermedio, __P_PLAN_INTERMEDIO €/año. El Plan Empresa se ofrece a medida bajo presupuesto y se contrata por contacto o WhatsApp, sin pago online directo. El envío urgente de llaves (__P_ENVIO_URGENTE €, IVA incluido) solo se cobra si el cliente lo solicita y lo confirma, mediante un enlace de pago independiente de Stripe.</p>
+      <p><strong>SecurLlave no recibe ni almacena los datos de la tarjeta</strong>: el pago se procesa íntegramente en la infraestructura de Stripe Payments Europe, Ltd. Tras confirmarse el pago, SecurLlave contacta con el cliente para acordar día, hora y Punto Neutral de la recogida inicial, donde el cliente precinta y firma su sobre <code>VOID</code>. Por la regla Zero-Address no se solicita la dirección de la vivienda.</p>
+      <p>El formulario «Enviar consulta» y los botones de WhatsApp no realizan ningún cargo. Si el cliente prefiere no pagar online, puede solicitar la recogida en Punto Neutral y acordar el alta con SecurLlave.</p>
 
       <h2 id="protocolo">7. Protocolo de seguridad en 5 Capas y llaves admitidas</h2>
       <p>El cliente participa directamente en la verificación física de su custodia conforme a las siguientes reglas contractuales:</p>
@@ -233,11 +235,11 @@
       </ul>
 
       <h2 id="duracion-baja">9. Duración anual, renovación anual automática con consentimiento expreso y baja</h2>
-      <p>Los planes Básico e Intermedio tienen una duración de <strong>__P_CUSTODIA_MESES meses</strong> desde la confirmación del alta. <strong>El contrato no se renueva automáticamente por silencio:</strong> antes del vencimiento anual, SecurLlave avisará al titular por si desea renovar un nuevo periodo anual, continuando únicamente si media aceptación expresa.</p>
-      <p>La llave pertenece en todo momento al cliente. El titular puede solicitar la <strong>baja anticipada y devolución definitiva</strong> de su sobre cerrado en cualquier momento escribiendo a <a href="mailto:info@securllave.com">info@securllave.com</a> o al <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>: se concertará sin coste adicional de devolución una cita programada en un Punto Neutral de la zona operativa para entregarle su sobre <code>VOID</code> intacto previa validación del PIN 2FA (o proceder a su destrucción inutilizable si el titular así lo instruye por escrito) y suprimir sus datos activos. Fuera del plazo legal de desistimiento del apartado 10, la baja voluntaria anticipada a mitad de año no conlleva devolución prorrateada de la cuota anual ya iniciada, salvo incumplimiento de SecurLlave.</p>
+      <p>Los planes Básico e Intermedio tienen una duración de <strong>__P_CUSTODIA_MESES meses</strong>. Cuando la contratación se realiza online, el cliente acepta expresamente, marcando la casilla correspondiente en el alta, que la suscripción se <strong>renueve automáticamente cada año</strong> al precio vigente, salvo que la cancele antes del vencimiento.</p>
+      <p>Antes de cada renovación anual, SecurLlave avisará al titular con antelación suficiente por correo electrónico, indicando la fecha de renovación, el importe y cómo cancelarla. El titular puede <strong>cancelar la renovación en cualquier momento antes del vencimiento</strong> desde el portal de cliente de Stripe, accesible desde el enlace «Gestionar mi suscripción» de su página de confirmación de compra, o solicitándolo a <a href="mailto:info@securllave.com">info@securllave.com</a> o al <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>. La cancelación surte efecto al final del periodo anual ya abonado, y desde el portal también puede actualizar su método de pago y consultar sus facturas.</p>
+      <p>La llave pertenece en todo momento al cliente. El titular puede solicitar la <strong>baja anticipada y devolución definitiva</strong> de su sobre cerrado en cualquier momento escribiendo a <a href="mailto:info@securllave.com">info@securllave.com</a> o al <a href="tel:+__WA_DIGITS__">__WA_DISPLAY__</a>: se concertará sin coste adicional de devolución una cita programada en un Punto Neutral de la zona operativa para entregarle su sobre <code>VOID</code> intacto previa validación del PIN 2FA (o proceder a su destrucción inutilizable si el titular así lo instruye por escrito) y suprimir sus datos activos. Fuera del plazo legal de desistimiento del apartado 10, la baja voluntaria anticipada a mitad de año no conlleva devolución prorrateada de la cuota anual ya iniciada, salvo incumplimiento de SecurLlave. El derecho de desistimiento de 14 días naturales se regula en el apartado 10, y los reembolsos que correspondan se tramitan a través de Stripe.</p>
 
-      
-<p>El desistimiento de 14 días naturales se tramita con reembolso a través de Stripe.</p><h2 id="desistimiento">10. Derecho de desistimiento (14 días naturales)</h2>
+      <h2 id="desistimiento">10. Derecho de desistimiento (14 días naturales)</h2>
       <p class="callout">Como persona consumidora, usted dispone de un plazo de <strong>14 días naturales</strong> desde la fecha de celebración del contrato de custodia para desistir libremente del mismo, sin necesidad de indicar el motivo y sin penalización alguna, conforme a los artículos 102 y siguientes del TRLGDCU.</p>
       <ul>
         <li>Si usted ejerce el desistimiento antes de que se haya realizado la cita presencial de recogida y precintado en Punto Neutral, se le reembolsará el 100 % de cualquier importe que hubiera abonado.</li>

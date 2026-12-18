@@ -1012,7 +1012,13 @@
                 <span>He leído y acepto los <a href="/terminos">términos y condiciones</a> de la custodia y la regla Zero-Address.</span>
               </label>
 
-              <button class="btn btn-primary btn-block" type="submit">Solicitar recogida en Punto Neutral</button>
+              <label class="checkline">
+                <input type="checkbox" name="aceptacionRenovacion" value="aceptada" required>
+                <span>Acepto la <strong>renovación anual automática</strong> de mi plan al precio vigente, con aviso previo antes de cada renovación. Puedo cancelarla en cualquier momento antes del vencimiento desde el portal de cliente «Gestionar mi suscripción».</span>
+              </label>
+
+              <button class="btn btn-primary btn-block" type="button" id="btn-pagar-contratar">Pagar y contratar</button>
+              <button class="btn btn-outline btn-block" type="submit">Solicitar recogida en Punto Neutral (sin pago online)</button>
               <p class="form-status" role="status"></p>
             </form>
           </article>
@@ -1083,7 +1089,7 @@
   
 <section id="gestionar-suscripcion" aria-label="Gestionar suscripción">
   <h2>Gestionar mi suscripción</h2>
-  <p>Puedes cancelar o cambiar tu tarjeta desde el enlace de tu confirmación de compra o solicitar gestión verificada por WhatsApp (<strong><a href="__WA_URL__" rel="noopener">__WA_DISPLAY__</a></strong>) o correo.</p>
+  <p>Puedes cancelar o cambiar tu tarjeta desde el enlace de tu confirmación de compra o solicitar gestión verificada por WhatsApp (<strong><a href="https://wa.me/__WA_DIGITS__" rel="noopener">__WA_DISPLAY__</a></strong>) o correo.</p>
 </section>
 </main>
 

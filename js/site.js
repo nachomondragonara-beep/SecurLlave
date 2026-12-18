@@ -300,6 +300,10 @@
       return;
     }
 
+    if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
+      return;
+    }
+
     const termsEl = form.querySelector('input[name="terminos"], input[name="aceptacionTerminos"]');
     const renovEl = form.querySelector('input[name="aceptacionRenovacion"]');
     const aceptacionTerminos = termsEl ? Boolean(termsEl.checked) : false;
