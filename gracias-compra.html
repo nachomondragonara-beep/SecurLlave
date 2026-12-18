@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Compra confirmada | SecurLlave</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/cookies.js" defer></script>
+  <script src="/js/whatsapp-number.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="SecurLlave, inicio">
+        <img
+          src="/assets/brand/vectoriales-svg/logo-securllave-dia.svg"
+          alt="SecurLlave — Custodia Segura de Llaves"
+          width="180"
+          height="52"
+          decoding="async"
+        >
+      </a>
+
+      <nav class="nav-desktop" aria-label="Principal">
+        <a href="/#como-funciona">Cómo funciona</a>
+        <a href="/#seguridad">Seguridad</a>
+        <a href="/#planes">Planes</a>
+        <a href="/#empresas">Empresas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-header-cta" href="/">Volver al inicio</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Menú
+        </button>
+      </div>
+    </div>
+
+    <nav id="menu-panel" class="menu-panel" aria-label="Menú móvil">
+      <a href="/">Volver al inicio</a>
+      <a href="/#como-funciona">Cómo funciona</a>
+      <a href="/#seguridad">Seguridad en 5 Capas</a>
+      <a href="/#planes">Planes desde __P_PLAN_BASICO €</a>
+      <a href="/#empresas">Empresas</a>
+      <a href="/#faq">Preguntas frecuentes</a>
+      <a class="menu-cta" href="/#solicitar">Guardar mi llave</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <h1>Pago recibido · Custodia en preparación</h1>
+    <p>Hemos registrado tu contratación anual en Stripe bajo arquitectura Zero-Address.</p>
+    <p>
+      <a href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20acabo%20de%20contratar%20mi%20plan%20de%20custodia%20y%20quiero%20coordinar%20la%20entrega%20en%20Punto%20Neutral%20(origen%3A%20gracias-compra)" rel="noopener">Coordinar entrega por WhatsApp (__WA_DISPLAY__)</a>
+    </p>
+    <p>
+      <button type="button" id="btn-portal-sesion">Gestionar mi suscripción</button>
+    </p>
+    <p>Recuerda que dispones de <strong>14 días naturales de desistimiento</strong> con reembolso gestionado a través de Stripe.</p>
+  </main>
+  <a class="wa-float" href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20acabo%20de%20contratar%20mi%20plan%20de%20custodia%20(origen%3A%20gracias-compra)" aria-label="WhatsApp __WA_DISPLAY__" rel="noopener">WhatsApp</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand brand-logo-footer" href="/" aria-label="SecurLlave, inicio">
+          <img
+            src="/assets/brand/vectoriales-svg/logo-securllave-noche.svg"
+            alt="SecurLlave — Custodia Segura de Llaves"
+            width="180"
+            height="52"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+        <p class="footer-tagline">
+          Custodia física segura de llaves en Madrid con privacidad Zero-Address, sobre precintado VOID con tu firma y entrega en Punto Neutral mediante PIN 2FA.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-heading">Servicio</p>
+        <ul class="footer-links">
+          <li><a href="/#como-funciona">Cómo funciona</a></li>
+          <li><a href="/#seguridad">Seguridad en 5 Capas</a></li>
+          <li><a href="/#planes">Planes desde __P_PLAN_BASICO €/año</a></li>
+          <li><a href="/#empresas">Custodia de llaves para empresas</a></li>
+          <li><a href="/#faq">Preguntas frecuentes</a></li>
+          <li><a href="/#nosotros">Sobre nosotros</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Contacto y legal</p>
+        <ul class="footer-legal">
+          <li><a href="mailto:info@securllave.com">info@securllave.com</a></li>
+          <li><a href="https://wa.me/__WA_DIGITS__?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20custodia%20de%20llaves.%20(origen%3A%20gracias-pie)">WhatsApp: __WA_DISPLAY__</a></li>
+          <li><a href="tel:+__WA_DIGITS__">Teléfono: __WA_DISPLAY__</a></li>
+          <li><a href="/aviso-legal">Aviso legal</a></li>
+          <li><a href="/privacidad">Política de privacidad</a></li>
+          <li><a href="/cookies">Política de cookies</a></li>
+          <li><a href="/terminos">Términos y condiciones</a></li>
+          <li><button type="button" class="footer-cookie" data-cookie-settings>Configurar cookies</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-meta">
+      <p>© 2026 SecurLlave · Ignacio Mondragón Ara · Madrid</p>
+      <p>securllave.com · securllave.es · securllave.app</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('btn-portal-sesion')?.addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget;
+      const sessionId = new URLSearchParams(window.location.search).get('session_id') || '';
+      if (!sessionId) {
+        window.location.href = '/#gestionar-suscripcion';
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/portal', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.url) window.location.href = data.url;
+        else alert('No se pudo abrir el portal de suscripción.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

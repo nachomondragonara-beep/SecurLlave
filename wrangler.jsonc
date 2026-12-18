@@ -37,6 +37,9 @@
   ],
 
   "vars": {
+  "STRIPE_PRICE_BASICO": "price_1UnwUYFTl1myZYiKEWd0zCAx",
+  "STRIPE_PRICE_INTERMEDIO": "price_1UnwUeFTl1myZYiKUii8Rv5O",
+  "STRIPE_PORTAL_RETURN_URL": "https://securllave.com/",
     "ENVIRONMENT": "production"
   },
   // Secretos (no van aquí; se configuran en el panel o con `wrangler secret put`):
