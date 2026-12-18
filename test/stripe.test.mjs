@@ -1,6 +1,91 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeForm, hasStripeConfig, verifyStripeWebhookSignature } from '../lib/stripe.mjs';
+import worker from '../worker/index.mjs';
+
+function createMemoryDb() {
+  const customers = new Map();
+  const orders = new Map();
+  const subscriptions = new Map();
+  const events = new Map();
+  let seq = 1;
+
+  return {
+    _state: { customers, orders, subscriptions, events },
+    prepare(sql) {
+      return {
+        _sql: sql,
+        _params: [],
+        bind(...args) {
+          this._params = args;
+          return this;
+        },
+        async first() {
+          const p = this._params;
+          if (sql.includes('FROM customers WHERE email')) {
+            return customers.get(p[0]) || null;
+          }
+          if (sql.includes('FROM customers WHERE stripe_customer_id')) {
+            return [...customers.values()].find((c) => c.stripe_customer_id === p[0]) || null;
+          }
+          if (sql.includes('FROM stripe_events WHERE event_id')) {
+            return events.has(p[0]) ? { event_id: p[0] } : null;
+          }
+          if (sql.includes('FROM orders o JOIN customers c')) {
+            const o = orders.get(p[0]);
+            if (!o || o.estado !== 'paid') return null;
+            const c = [...customers.values()].find((x) => x.id === o.customer_id);
+            return c ? { stripe_customer_id: c.stripe_customer_id } : null;
+          }
+          return null;
+        },
+        async run() {
+          const p = this._params;
+          if (sql.includes('INSERT OR IGNORE INTO customers')) {
+            if (!customers.has(p[0])) {
+              customers.set(p[0], {
+                id: seq++,
+                email: p[0],
+                nombre: p[1],
+                telefono: p[2],
+                zona: p[3],
+                stripe_customer_id: null,
+              });
+            }
+          } else if (sql.includes('INSERT INTO orders') || sql.includes('INSERT OR IGNORE INTO orders')) {
+            orders.set(p[1], {
+              order_code: p[0],
+              checkout_session_id: p[1],
+              customer_id: p[2],
+              plan: p[3],
+              importe_cent: p[4],
+              estado: 'pending',
+            });
+          } else if (sql.includes('UPDATE customers SET stripe_customer_id')) {
+            const stripeCustId = p[0];
+            const emailArg = [...p].reverse().find((v) => typeof v === 'string' && v.includes('@'));
+            const c = emailArg ? customers.get(emailArg) : null;
+            if (c) c.stripe_customer_id = c.stripe_customer_id || stripeCustId;
+          } else if (sql.includes("estado = 'paid'")) {
+            const sessionId = p.find((v) => typeof v === 'string' && v.startsWith('cs_')) || p[0];
+            const o = orders.get(sessionId);
+            if (o) o.estado = 'paid';
+          } else if (sql.includes('subscriptions')) {
+            subscriptions.set(p[0], {
+              stripe_subscription_id: p[0],
+              customer_id: p[1],
+              plan: p[2],
+              estado: 'active',
+            });
+          } else if (sql.includes('stripe_events')) {
+            events.set(p[0], { event_id: p[0], type: p[1] });
+          }
+          return { success: true };
+        },
+      };
+    },
+  };
+}
 
 test('encodeForm serializa arrays y objetos anidados para Stripe', () => {
   const out = encodeForm({
@@ -41,68 +126,15 @@ test('verifyStripeWebhookSignature valida HMAC-SHA256 y rechaza firma inválida'
     ['sign']
   );
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${nowSec}.${payload}`));
-  const hex = Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  const hex = Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 
   const ok = await verifyStripeWebhookSignature(payload, `t=${nowSec},v1=${hex}`, secret, 300, nowSec);
   assert.equal(ok.valid, true);
 });
 
-import worker from '../worker/index.mjs';
-
-function createMemoryDb() {
-  const customers = new Map();
-  const orders = new Map();
-  const subscriptions = new Map();
-  const events = new Map();
-  let seq = 1;
-
-  return {
-    _state: { customers, orders, subscriptions, events },
-    prepare(sql) {
-      return {
-        _sql: sql,
-        _params: [],
-        bind(...args) { this._params = args; return this; },
-        async first() {
-          const [a] = this._params;
-          if (sql.includes('FROM customers WHERE email')) return customers.get(a) || null;
-          if (sql.includes('FROM customers WHERE stripe_customer_id')) {
-            return [...customers.values()].find((c) => c.stripe_customer_id === a) || null;
-          }
-          if (sql.includes('FROM stripe_events WHERE event_id')) return events.get(a) ? { event_id: a } : null;
-          if (sql.includes('FROM orders o JOIN customers c')) {
-            const o = orders.get(a);
-            if (!o || o.estado !== 'paid') return null;
-            const c = [...customers.values()].find((x) => x.id === o.customer_id);
-            return c ? { stripe_customer_id: c.stripe_customer_id } : null;
-          }
-          return null;
-        },
-        async run() {
-          const p = this._params;
-          if (sql.includes('INSERT OR IGNORE INTO customers')) {
-            if (!customers.has(p[0])) customers.set(p[0], { id: seq++, email: p[0], nombre: p[1], telefono: p[2], zona: p[3], stripe_customer_id: null });
-          } else if (sql.includes('INSERT INTO orders')) {
-            orders.set(p[1], { order_code: p[0], checkout_session_id: p[1], customer_id: p[2], plan: p[3], importe_cent: p[4], estado: 'pending' });
-          } else if (sql.includes('UPDATE customers SET stripe_customer_id')) {
-            const c = customers.get(p[4]);
-            if (c) c.stripe_customer_id = c.stripe_customer_id || p[0];
-          } else if (sql.includes("UPDATE orders SET estado = 'paid'")) {
-            const o = orders.get(p[0]);
-            if (o) o.estado = 'paid';
-          } else if (sql.includes('INSERT INTO subscriptions')) {
-            subscriptions.set(p[0], { stripe_subscription_id: p[0], customer_id: p[1], plan: p[2], estado: 'active' });
-          } else if (sql.includes('INSERT OR IGNORE INTO stripe_events')) {
-            events.set(p[0], { event_id: p[0], type: p[1] });
-          }
-          return { success: true };
-        },
-      };
-    },
-  };
-}
-
-test('worker fetch enruta /api/checkout, /api/stripe/webhook (firma + idempotencia) y /api/portal sin 404', async () => {
+test('worker fetch enruta /api/checkout, /api/stripe/webhook y /api/portal sin 404', async () => {
   const db = createMemoryDb();
   const secret = 'whsec_test_secret';
   const env = {
@@ -116,28 +148,37 @@ test('worker fetch enruta /api/checkout, /api/stripe/webhook (firma + idempotenc
   const origFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
     if (String(url).includes('/checkout/sessions')) {
-      return new Response(JSON.stringify({ id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1' }), { status: 200 });
+      return new Response(
+        JSON.stringify({ id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1' }),
+        { status: 200 }
+      );
     }
     if (String(url).includes('/billing_portal/sessions')) {
-      return new Response(JSON.stringify({ url: 'https://billing.stripe.com/p/session/test' }), { status: 200 });
+      return new Response(
+        JSON.stringify({ url: 'https://billing.stripe.com/p/session/test' }),
+        { status: 200 }
+      );
     }
     return origFetch(url);
   };
 
   try {
-    const checkoutRes = await worker.fetch(new Request('https://securllave.com/api/checkout', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        plan: 'basico',
-        nombre: 'Ana',
-        email: 'ana@example.com',
-        telefono: '+34747010921',
-        zona: 'Madrid',
-        aceptacionTerminos: true,
-        aceptacionRenovacion: true,
+    const checkoutRes = await worker.fetch(
+      new Request('https://securllave.com/api/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          plan: 'basico',
+          nombre: 'Ana',
+          email: 'ana@example.com',
+          telefono: '+34747010921',
+          zona: 'Madrid',
+          aceptacionTerminos: true,
+          aceptacionRenovacion: true,
+        }),
       }),
-    }), env);
+      env
+    );
     assert.notEqual(checkoutRes.status, 404);
     assert.equal(checkoutRes.status, 200);
 
@@ -156,37 +197,57 @@ test('worker fetch enruta /api/checkout, /api/stripe/webhook (firma + idempotenc
       },
     });
     const nowSec = Math.floor(Date.now() / 1000);
-    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    );
     const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${nowSec}.${payload}`));
-    const hex = Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const hex = Array.from(new Uint8Array(sig))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
 
-    const badWh = await worker.fetch(new Request('https://securllave.com/api/stripe/webhook', {
-      method: 'POST',
-      headers: { 'Stripe-Signature': 't=1,v1=bad' },
-      body: payload,
-    }), env);
+    const badWh = await worker.fetch(
+      new Request('https://securllave.com/api/stripe/webhook', {
+        method: 'POST',
+        headers: { 'Stripe-Signature': 't=1,v1=bad' },
+        body: payload,
+      }),
+      env
+    );
     assert.equal(badWh.status, 400);
 
-    const okWh = await worker.fetch(new Request('https://securllave.com/api/stripe/webhook', {
-      method: 'POST',
-      headers: { 'Stripe-Signature': `t=${nowSec},v1=${hex}` },
-      body: payload,
-    }), env);
+    const okWh = await worker.fetch(
+      new Request('https://securllave.com/api/stripe/webhook', {
+        method: 'POST',
+        headers: { 'Stripe-Signature': `t=${nowSec},v1=${hex}` },
+        body: payload,
+      }),
+      env
+    );
     assert.equal(okWh.status, 200);
 
-    const dupWh = await worker.fetch(new Request('https://securllave.com/api/stripe/webhook', {
-      method: 'POST',
-      headers: { 'Stripe-Signature': `t=${nowSec},v1=${hex}` },
-      body: payload,
-    }), env);
+    const dupWh = await worker.fetch(
+      new Request('https://securllave.com/api/stripe/webhook', {
+        method: 'POST',
+        headers: { 'Stripe-Signature': `t=${nowSec},v1=${hex}` },
+        body: payload,
+      }),
+      env
+    );
     const dupJson = await dupWh.json();
     assert.equal(dupJson.duplicate, true);
 
-    const portalRes = await worker.fetch(new Request('https://securllave.com/api/portal', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ session_id: 'cs_test_1' }),
-    }), env);
+    const portalRes = await worker.fetch(
+      new Request('https://securllave.com/api/portal', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session_id: 'cs_test_1' }),
+      }),
+      env
+    );
     assert.notEqual(portalRes.status, 404);
     assert.equal(portalRes.status, 200);
   } finally {
