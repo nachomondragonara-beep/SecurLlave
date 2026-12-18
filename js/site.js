@@ -279,76 +279,64 @@
   });
 })();
 
+
 /* Stripe Checkout & Customer Portal */
 (function initSecurLlaveStripe() {
   document.addEventListener('click', async (event) => {
     const payBtn = event.target.closest('[data-checkout-plan], #btn-pagar-contratar');
-    if (payBtn) {
-      event.preventDefault();
-      const form = payBtn.closest('form') || document.getElementById('alta-custodia') || document;
-      const plan =
-        payBtn.getAttribute('data-checkout-plan') ||
-        form.querySelector('[name="plan"]:checked')?.value ||
-        form.querySelector('[name="plan"]')?.value ||
-        'basico';
-      if (plan === 'empresa') {
-        window.location.href = '#contacto';
-        return;
-      }
-      const consentRenov = form.querySelector('#consent-renovacion-anual, [name="aceptacionRenovacion"]');
-      const consentTerms = form.querySelector('[name="aceptacionTerminos"]');
-      if (consentRenov && !consentRenov.checked) {
-        alert('Debes aceptar la renovación anual automática para continuar.');
-        return;
-      }
-      const payload = {
-        plan,
-        nombre: (form.querySelector('[name="nombre"], [name="name"]')?.value || '').trim(),
-        email: (form.querySelector('[name="email"]')?.value || '').trim(),
-        telefono: (form.querySelector('[name="telefono"], [name="phone"]')?.value || '').trim(),
-        zona: (form.querySelector('[name="zona"], [name="distrito"]')?.value || 'Madrid').trim(),
-        aceptacionTerminos: consentTerms ? Boolean(consentTerms.checked) : true,
-        aceptacionRenovacion: true,
-      };
-      payBtn.disabled = true;
-      try {
-        const res = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (res.ok && data.url) {
-          window.location.href = data.url;
-        } else {
-          alert('No se pudo iniciar el pago online. Puedes continuar por WhatsApp.');
-        }
-      } catch (_) {
-        alert('Error de conexión al iniciar el pago.');
-      } finally {
-        payBtn.disabled = false;
-      }
+    if (!payBtn) return;
+    event.preventDefault();
+    const form = payBtn.closest('form') || document.getElementById('alta-custodia') || document;
+    const select = form.querySelector('select[name="plan"]');
+    const selectedOpt = select?.options?.[select.selectedIndex];
+    const plan =
+      selectedOpt?.getAttribute('data-plan-option') ||
+      payBtn.getAttribute('data-checkout-plan') ||
+      form.querySelector('[name="plan"]:checked')?.value ||
+      'basico';
+
+    if (plan === 'empresa') {
+      window.location.href = '#contacto';
       return;
     }
 
-    const portalTrigger = event.target.closest('[data-open-portal], #gestionar-suscripcion-link');
-    if (portalTrigger) {
-      event.preventDefault();
-      const params = new URLSearchParams(window.location.search);
-      const sessionId = params.get('session_id') || '';
-      const email = sessionId ? '' : (window.prompt('Introduce el email con el que contrataste tu custodia:') || '').trim();
-      if (!sessionId && !email) return;
-      const res = await fetch('/api/portal', {
+    const termsEl = form.querySelector('input[name="terminos"], input[name="aceptacionTerminos"]');
+    const renovEl = form.querySelector('input[name="aceptacionRenovacion"]');
+    const aceptacionTerminos = termsEl ? Boolean(termsEl.checked) : false;
+    const aceptacionRenovacion = renovEl ? Boolean(renovEl.checked) : false;
+
+    if (!aceptacionTerminos || !aceptacionRenovacion) {
+      alert('Debes aceptar los términos y la renovación anual automática para continuar.');
+      return;
+    }
+
+    const payload = {
+      plan,
+      nombre: (form.querySelector('[name="nombre"], [name="name"]')?.value || '').trim(),
+      email: (form.querySelector('[name="email"]')?.value || '').trim(),
+      telefono: (form.querySelector('[name="telefono"], [name="phone"]')?.value || '').trim(),
+      zona: (form.querySelector('[name="zona"], [name="distrito"]')?.value || '').trim(),
+      aceptacionTerminos,
+      aceptacionRenovacion,
+    };
+
+    payBtn.disabled = true;
+    try {
+      const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(sessionId ? { session_id: sessionId } : { email }),
+        body: JSON.stringify(payload),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = await res.json();
       if (res.ok && data.url) {
         window.location.href = data.url;
       } else {
-        alert('No encontramos una suscripción activa asociada a ese dato.');
+        alert('No se pudo iniciar el pago online. Puedes continuar por WhatsApp.');
       }
+    } catch (_) {
+      alert('Error de conexión al iniciar el pago.');
+    } finally {
+      payBtn.disabled = false;
     }
   });
 })();
